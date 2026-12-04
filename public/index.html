@@ -104,34 +104,113 @@
       margin-bottom: 14px;
     }
 
-    /* 1. أنيميشن فك القفل الدوار */
-    .lockpick-track {
+    /* 1. نظام القفل الدائري الصعب (Bobby Pin + Lock Cylinder) */
+    .vault-lock-panel {
+      background: #070b10;
+      border: 1px solid #222c3a;
+      border-radius: 12px;
+      padding: 16px;
+      max-width: 520px;
+      margin: 10px auto;
+    }
+    .vault-lock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #b7c3d1;
+      margin-bottom: 10px;
+    }
+    .vault-lock-stage {
       position: relative;
-      height: 44px;
-      background: #1d1812;
-      border: 1px solid #594a24;
-      border-radius: 10px;
-      margin: 12px 0;
+      width: 240px;
+      height: 240px;
+      margin: 10px auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #18202c 0%, #0b0f15 72%);
+      border: 6px solid #1d2633;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+      touch-action: none;
     }
-    .lock-zone {
+    .vault-cylinder-core {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 18%;
-      left: 41%;
-      background: rgba(46, 204, 113, 0.25);
-      border-left: 2px solid #2ecc71;
-      border-right: 2px solid #2ecc71;
+      inset: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f5b82e, #b87409 85%);
+      border: 3px solid #ffd875;
+      box-shadow: 0 0 22px rgba(245, 184, 46, 0.28);
+      transform-origin: center center;
+      transition: transform 0.04s linear;
     }
-    .lock-pin {
+    .vault-pick-line {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
-      width: 14px;
-      left: 0%;
+      top: 50%;
+      left: 50%;
+      width: 96px;
+      height: 5px;
+      margin-top: -2.5px;
+      background: linear-gradient(90deg, #8f9ba8, #ffffff);
+      border-radius: 999px;
+      transform-origin: 0% 50%;
+      pointer-events: none;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+    }
+    .vault-pick-tip {
+      position: absolute;
+      right: -4px;
+      top: -3px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
       background: #f0c855;
-      border-radius: 6px;
-      box-shadow: 0 0 12px rgba(240, 200, 85, 0.8);
+      border: 1px solid #14120f;
+    }
+    .vault-center-cap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      border-radius: 50%;
+      background: #1a222d;
+      border: 2px solid #95a5b8;
+      z-index: 4;
+    }
+    .vault-alert-box {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid #2e3a4b;
+    }
+    .vault-meter-bar {
+      width: 100%;
+      height: 10px;
+      background: #17202b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .vault-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e74c3c, #f0c855, #2ecc71);
+      transition: width 0.08s linear;
+    }
+    .vault-lock-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #9fb0c4;
     }
 
     /* 2. أنيميشن التهكير وكسر الشفرات الضخمة */
@@ -435,13 +514,13 @@
       <div class="trial-header">
         <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
         <h2>تجربة نظام السرقات</h2>
-        <p>جرّب التهكير بالأكواد، المربعات الخضراء، توصيل الأحبال خلال 20 ثانية، فك القفل، والكسر بدون خصم أدوات أو حفظ مكافآت.</p>
+        <p>جرّب القفل الدائري الصعب، التهكير بالأكواد، المربعات الخضراء، الأحبال خلال 20 ثانية، والكسر بدون خصم أدوات أو حفظ مكافآت.</p>
       </div>
 
       <div class="trial-controls">
         <select id="trial-heist-select">
-          <option value="valentine-bank">سرقة بنك فالنتين (أكواد + ذاكرة خضراء + أحبال 20ث + قفل + كسر)</option>
-          <option value="armadillo-train">سطو قطار أرماديلو (أحبال 20ث + ذاكرة خضراء + أكواد + كسر + هروب)</option>
+          <option value="valentine-bank">سرقة بنك فالنتين (قفل دائري صعب + أكواد + ذاكرة + أحبال + كسر)</option>
+          <option value="armadillo-train">سطو قطار أرماديلو (أحبال 20ث + قفل دائري صعب + أكواد + كسر + هروب)</option>
         </select>
 
         <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
@@ -538,10 +617,10 @@
           heistName: "سرقة بنك فالنتين",
           simulatedLoot: 1500,
           stages: [
-            { type: "hack", title: "المرحلة 1: تهكير الأكواد المشفرة", desc: "ابحث عن الكود المطلوب وسط مجموعة كبيرة من الأكواد واضغط عليه." },
-            { type: "memory", title: "المرحلة 2: ذاكرة المربعات الخضراء", desc: "احفظ أماكن المربعات الخضراء خلال 6 ثوانٍ، ثم اضغط عليها بعد اختفائها (6 محاولات)." },
-            { type: "rope", title: "المرحلة 3: توصيل وتحريك الأحبال عبر الدوائر", desc: "حرّك الدوائر أو صلها لتكوين الشكل المطلوب خلال 20 ثانية فقط قبل قفل النظام." },
-            { type: "lockpick", title: "المرحلة 4: فك قفل الخزنة", desc: "أوقف المؤشر الذهبي داخل المنطقة الخضراء لفك القفل." },
+            { type: "vault-lock", title: "المرحلة 1: قفل الخزنة الدائري الصعب", desc: "حرّك الإبرة بالماوس حول القفل، واستمر بالضغط على (تدوير الأسطوانة / Space) لفتح القفل تدريجياً مع مراقبة التنبيهات والمتانة." },
+            { type: "hack", title: "المرحلة 2: تهكير الأكواد المشفرة", desc: "ابحث عن الكود المطلوب وسط مجموعة كبيرة من الأكواد واضغط عليه." },
+            { type: "memory", title: "المرحلة 3: ذاكرة المربعات الخضراء", desc: "احفظ أماكن المربعات الخضراء خلال 6 ثوانٍ، ثم اضغط عليها بعد اختفائها (6 محاولات)." },
+            { type: "rope", title: "المرحلة 4: توصيل وتحريك الأحبال عبر الدوائر", desc: "كوّن الشكل المطلوب عبر الدوائر خلال 20 ثانية فقط قبل قفل النظام." },
             { type: "breach", title: "المرحلة 5: كسر الباب الحديدي", desc: "اضغط زر الكسر المتكرر حتى يكتمل شريط الكسر 100%." }
           ]
         },
@@ -550,10 +629,11 @@
           simulatedLoot: 2800,
           stages: [
             { type: "rope", title: "المرحلة 1: توصيل وتحريك الأحبال عبر الدوائر", desc: "كوّن الشكل المطلوب عبر الدوائر خلال 20 ثانية وإلا سيقفل النظام التحكم في هذه المرحلة." },
-            { type: "memory", title: "المرحلة 2: مسح المربعات الخضراء", desc: "احفظ مواقع المربعات الخضراء خلال 6 ثوانٍ قبل أن تختفي، ولديك 6 محاولات." },
-            { type: "hack", title: "المرحلة 3: فك شفرة الفرامل والربط", desc: "اختر الكود الصحيح من بين عشرات الأكواد لتعطيل نظام العربة." },
-            { type: "breach", title: "المرحلة 4: كسر أقفال العربة", desc: "وجّه ضربات متتالية لكسر القفل والوصول للغنيمة." },
-            { type: "escape", title: "المرحلة 5: تأمين الغنيمة والهروب", desc: "تحرك بالفرقة حتى تصل إلى نقطة الهروب الآمنة." }
+            { type: "vault-lock", title: "المرحلة 2: قفل عربة الذهب الدائري", desc: "زاوية الفتح دقيقة جداً — راقب التنبيهات أثناء تحريك الإبرة وتدوير الأسطوانة حتى يكتمل الفتح." },
+            { type: "memory", title: "المرحلة 3: مسح المربعات الخضراء", desc: "احفظ مواقع المربعات الخضراء خلال 6 ثوانٍ قبل أن تختفي، ولديك 6 محاولات." },
+            { type: "hack", title: "المرحلة 4: فك شفرة الفرامل والربط", desc: "اختر الكود الصحيح من بين عشرات الأكواد لتعطيل نظام العربة." },
+            { type: "breach", title: "المرحلة 5: كسر أقفال العربة", desc: "وجّه ضربات متتالية لكسر القفل والوصول للغنيمة." },
+            { type: "escape", title: "المرحلة 6: تأمين الغنيمة والهروب", desc: "تحرك بالفرقة حتى تصل إلى نقطة الهروب الآمنة." }
           ]
         }
       };
@@ -581,6 +661,214 @@
         arenaEl.style.display = "block";
         progressFillEl.style.width = `${Math.round(((index + 1) / total) * 100)}%`;
 
+        // 0. نظام القفل الدائري الصعب (Bobby Pin + Cylinder + تنبيهات القرب + طول الفتح + المتانة)
+        if (stage.type === "vault-lock") {
+          const sweetSpotAngle = Math.floor(Math.random() * 360); // الزاوية الصحيحة المخفية (0-359)
+          const sweetTolerance = 7; // ضيقة جداً لزيادة الصعوبة
+          let pinAngle = 0; // زاوية الإبرة بالماوس
+          let turnProgress = 0; // نسبة فتح القفل (0 إلى 100%)
+          let durability = 100; // متانة الأداة
+          let isTurning = false;
+          let lockBroken = false;
+
+          minigameContentEl.innerHTML = `
+            <div class="mini-title">${stage.title}</div>
+            <div class="mini-sub">${stage.desc}</div>
+            <div class="vault-lock-panel">
+              <div class="vault-lock-header">
+                <span>حرّك الماوس داخل الدائرة لتوجيه الإبرة • اضغط واستمر على (تدوير الأسطوانة / Space)</span>
+                <span id="vault-durability">المتانة: 100%</span>
+              </div>
+              <div id="vault-alert-box" class="vault-alert-box warn-text">تنبيه: حرك الإبرة حول القفل لاختبار المقاومة</div>
+              <div id="vault-stage" class="vault-lock-stage">
+                <div id="vault-cylinder" class="vault-cylinder-core"></div>
+                <div id="vault-pick" class="vault-pick-line" style="transform: rotate(0deg);">
+                  <span class="vault-pick-tip"></span>
+                </div>
+                <div class="vault-center-cap"></div>
+              </div>
+              <div class="vault-meter-bar">
+                <div id="vault-progress-fill" class="vault-meter-fill"></div>
+              </div>
+              <div class="vault-lock-footer">
+                <span id="vault-percent-label">نسبة الفتح: 0%</span>
+                <button id="btn-turn-cylinder" type="button" class="btn btn-gold">تدوير الأسطوانة (اضغط واستمر)</button>
+              </div>
+            </div>
+            <div id="mini-feedback" class="mini-feedback warn-text">القفل صعب ويحتاج صبراً — لا تضغط بقوة إذا كان التنبيه يظهر أنك بعيد!</div>
+          `;
+
+          const stageBox = document.getElementById("vault-stage");
+          const pickEl = document.getElementById("vault-pick");
+          const cylEl = document.getElementById("vault-cylinder");
+          const alertBox = document.getElementById("vault-alert-box");
+          const durEl = document.getElementById("vault-durability");
+          const meterFill = document.getElementById("vault-progress-fill");
+          const pctLabel = document.getElementById("vault-percent-label");
+          const turnBtn = document.getElementById("btn-turn-cylinder");
+          const fb = document.getElementById("mini-feedback");
+
+          function angularDiff(a, b) {
+            const diff = Math.abs(a - b) % 360;
+            return diff > 180 ? 360 - diff : diff;
+          }
+
+          function updateProximityAlert() {
+            if (stepCompleted || lockBroken || !alertBox) return;
+            const diff = angularDiff(pinAngle, sweetSpotAngle);
+            if (diff <= sweetTolerance) {
+              alertBox.className = "vault-alert-box ok-text";
+              alertBox.textContent = "تنبيه: ممتاز! وصلت لنقطة الفتح الدقيقة — استمر بالتدوير لفتح القفل!";
+            } else if (diff <= 18) {
+              alertBox.className = "vault-alert-box ok-text";
+              alertBox.textContent = "تنبيه: قريب جداً من النقطة الصحيحة! استمر بالضغط لرفع نسبة الفتح.";
+            } else if (diff <= 42) {
+              alertBox.className = "vault-alert-box warn-text";
+              alertBox.textContent = "تنبيه: تقترب تدريجياً... عدّل زاوية الإبرة قليلاً.";
+            } else {
+              alertBox.className = "vault-alert-box err-text";
+              alertBox.textContent = "تنبيه: بعيد عن نقطة الفتح! تدوير الأسطوانة هنا يستهلك المتانة.";
+            }
+          }
+
+          function updatePinFromPointer(clientX, clientY) {
+            if (stepCompleted || lockBroken || !stageBox || !pickEl) return;
+            const rect = stageBox.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            let deg = (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+            if (deg < 0) deg += 360;
+            pinAngle = Math.round(deg);
+            pickEl.style.transform = `rotate(${pinAngle}deg)`;
+            updateProximityAlert();
+          }
+
+          if (stageBox) {
+            stageBox.addEventListener("pointermove", (e) => {
+              updatePinFromPointer(e.clientX, e.clientY);
+            });
+            stageBox.addEventListener("pointerdown", (e) => {
+              updatePinFromPointer(e.clientX, e.clientY);
+            });
+          }
+
+          const onKeyDown = (e) => {
+            if (stepCompleted || lockBroken || !activeRun) return;
+            const k = e.key.toLowerCase();
+            if (e.code === "Space" || k === "a" || k === "d") {
+              e.preventDefault();
+              isTurning = true;
+            }
+          };
+
+          const onKeyUp = (e) => {
+            const k = e.key.toLowerCase();
+            if (e.code === "Space" || k === "a" || k === "d") {
+              isTurning = false;
+            }
+          };
+
+          window.addEventListener("keydown", onKeyDown);
+          window.addEventListener("keyup", onKeyUp);
+
+          if (turnBtn) {
+            turnBtn.addEventListener("pointerdown", () => {
+              if (!stepCompleted && !lockBroken) isTurning = true;
+            });
+            window.addEventListener("pointerup", () => {
+              isTurning = false;
+            });
+          }
+
+          animTimer = setInterval(() => {
+            if (stepCompleted || lockBroken) {
+              clearAnim();
+              window.removeEventListener("keydown", onKeyDown);
+              window.removeEventListener("keyup", onKeyUp);
+              return;
+            }
+
+            const diff = angularDiff(pinAngle, sweetSpotAngle);
+            // أقصى نسبة فتح مسموحة حسب مدى قرب الإبرة من النقطة الصحيحة
+            const maxAllowedByAngle =
+              diff <= sweetTolerance
+                ? 100
+                : diff <= 18
+                ? Math.max(turnProgress, 55)
+                : diff <= 42
+                ? Math.min(28, turnProgress)
+                : 8;
+
+            if (isTurning) {
+              if (diff <= sweetTolerance) {
+                // يفتح ببطء مقصود ليكون صعباً ويطول قليلاً
+                turnProgress = Math.min(100, +(turnProgress + 1.35).toFixed(2));
+              } else if (diff <= 18) {
+                if (turnProgress < maxAllowedByAngle) {
+                  turnProgress = Math.min(maxAllowedByAngle, +(turnProgress + 1.1).toFixed(2));
+                } else {
+                  durability = Math.max(0, +(durability - 0.55).toFixed(1));
+                }
+              } else {
+                // مقاومة عالية واهتزاز ونقصان المتانة عند الضغط في مكان بعيد
+                durability = Math.max(0, +(durability - 1.25).toFixed(1));
+                if (stageBox) {
+                  stageBox.classList.add("shake-anim");
+                  setTimeout(() => stageBox.classList.remove("shake-anim"), 220);
+                }
+              }
+            } else {
+              // رجوع تدريجي للأسطوانة عند ترك الضغط إذا لم يكتمل الفتح
+              if (turnProgress < 100) {
+                turnProgress = Math.max(0, +(turnProgress - 0.9).toFixed(2));
+              }
+            }
+
+            if (cylEl) {
+              const cylDeg = Math.round((turnProgress / 100) * 85);
+              cylEl.style.transform = `rotate(${cylDeg}deg)`;
+            }
+            if (meterFill) {
+              meterFill.style.width = `${Math.round(turnProgress)}%`;
+            }
+            if (pctLabel) {
+              pctLabel.textContent = `نسبة الفتح: ${Math.round(turnProgress)}%`;
+            }
+            if (durEl) {
+              durEl.textContent = `المتانة: ${Math.round(durability)}%`;
+            }
+
+            if (durability <= 0) {
+              lockBroken = true;
+              isTurning = false;
+              clearAnim();
+              window.removeEventListener("keydown", onKeyDown);
+              window.removeEventListener("keyup", onKeyUp);
+              if (alertBox) {
+                alertBox.className = "vault-alert-box err-text";
+                alertBox.textContent = "تنبيه: انكسرت أداة فتح القفل بسبب الضغط القوي في زاوية خاطئة!";
+              }
+              if (fb) {
+                fb.className = "mini-feedback err-text";
+                fb.textContent = "انتهت المتانة! سيتم إعادة ضبط القفل الدائري لمحاولة جديدة...";
+              }
+              setTimeout(() => {
+                if (!stepCompleted && activeRun) {
+                  renderMinigame(stage, index, total);
+                }
+              }, 1500);
+              return;
+            }
+
+            if (turnProgress >= 100) {
+              window.removeEventListener("keydown", onKeyDown);
+              window.removeEventListener("keyup", onKeyUp);
+              markStepDone("تم فتح القفل الدائري الصعب بالكامل بعد تجاوز المقاومة!");
+            }
+          }, 50);
+          return;
+        }
+
         // 1. لعبة الأحبال والدوائر (20 ثانية ثم يقفل النظام التحكم)
         if (stage.type === "rope") {
           const shapeTarget = ROPE_SHAPES[Math.floor(Math.random() * ROPE_SHAPES.length)];
@@ -588,7 +876,6 @@
           let systemLocked = false;
           let selectedNodeId = null;
 
-          // 8 دوائر مبدئية متصلة بأحبال مثل الصورة
           const nodes = [
             { id: 0, x: 12, y: 52 },
             { id: 1, x: 34, y: 46 },
@@ -930,48 +1217,7 @@
           return;
         }
 
-        // 4. أنيميشن فك القفل الدوار
-        if (stage.type === "lockpick") {
-          minigameContentEl.innerHTML = `
-            <div class="mini-title">${stage.title}</div>
-            <div class="mini-sub">${stage.desc}</div>
-            <div class="lockpick-track">
-              <div class="lock-zone"></div>
-              <div id="lock-pin" class="lock-pin"></div>
-            </div>
-            <button id="btn-stop-lock" type="button" class="btn btn-gold">تثبيت القفل الآن</button>
-            <div id="mini-feedback" class="mini-feedback warn-text">المؤشر يتحرك... ثبّته داخل المنطقة الخضراء</div>
-          `;
-
-          const pin = document.getElementById("lock-pin");
-          const stopBtn = document.getElementById("btn-stop-lock");
-          let pos = 0;
-          let dir = 1;
-
-          animTimer = setInterval(() => {
-            if (!pin || stepCompleted) return;
-            pos += dir * 2.2;
-            if (pos >= 92) { pos = 92; dir = -1; }
-            if (pos <= 0) { pos = 0; dir = 1; }
-            pin.style.left = `${pos}%`;
-          }, 20);
-
-          stopBtn.addEventListener("click", () => {
-            if (stepCompleted) return;
-            if (pos >= 38 && pos <= 58) {
-              markStepDone("تم فك قفل الخزنة بنجاح!");
-            } else {
-              const fb = document.getElementById("mini-feedback");
-              if (fb) {
-                fb.className = "mini-feedback err-text";
-                fb.textContent = "المؤشر خارج المنطقة الخضراء! حاول مرة أخرى.";
-              }
-            }
-          });
-          return;
-        }
-
-        // 5. أنيميشن الكسر والاقتحام
+        // 4. أنيميشن الكسر والاقتحام
         if (stage.type === "breach") {
           minigameContentEl.innerHTML = `
             <div class="mini-title">${stage.title}</div>
@@ -1001,7 +1247,7 @@
           return;
         }
 
-        // 6. أنيميشن التقدم والهروب
+        // 5. أنيميشن التقدم والهروب
         minigameContentEl.innerHTML = `
           <div class="mini-title">${stage.title}</div>
           <div class="mini-sub">${stage.desc}</div>
