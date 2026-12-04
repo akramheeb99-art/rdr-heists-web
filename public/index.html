@@ -11,11 +11,11 @@
   <style>
     .trial-box {
       border: 1px dashed #c59b27;
-      background: rgba(20, 18, 15, 0.88);
+      background: rgba(20, 18, 15, 0.92);
       color: #f5efe6;
-      padding: 18px;
-      border-radius: 12px;
-      margin: 20px 0;
+      padding: 20px;
+      border-radius: 14px;
+      margin: 22px 0;
     }
     .trial-badge {
       display: inline-block;
@@ -55,9 +55,8 @@
       background: #2a251e;
       color: #f5efe6;
     }
-    #btn-next-trial-step:disabled,
-    #btn-finish-trial:disabled {
-      opacity: 0.5;
+    .trial-controls button:disabled {
+      opacity: 0.45;
       cursor: not-allowed;
     }
     .trial-status {
@@ -68,6 +67,159 @@
       font-size: 14px;
       line-height: 1.7;
     }
+
+    /* مسرح الأنيميشن والميني جيم */
+    .trial-arena {
+      margin-top: 16px;
+      background: #120f0c;
+      border: 1px solid #4a3d1c;
+      border-radius: 12px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .trial-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #262018;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .trial-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c59b27, #f0c855);
+      transition: width 0.35s ease;
+    }
+    .mini-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #f0c855;
+      margin-bottom: 6px;
+    }
+    .mini-sub {
+      font-size: 13px;
+      color: #cfc4b0;
+      margin-bottom: 14px;
+    }
+
+    /* 1. أنيميشن فك القفل الدوار */
+    .lockpick-track {
+      position: relative;
+      height: 44px;
+      background: #1d1812;
+      border: 1px solid #594a24;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    .lock-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 18%;
+      left: 41%;
+      background: rgba(46, 204, 113, 0.25);
+      border-left: 2px solid #2ecc71;
+      border-right: 2px solid #2ecc71;
+    }
+    .lock-pin {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 14px;
+      left: 0%;
+      background: #f0c855;
+      border-radius: 6px;
+      box-shadow: 0 0 12px rgba(240, 200, 85, 0.8);
+    }
+
+    /* 2. أنيميشن التهكير وكسر الشفرة */
+    .hack-matrix {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(60px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .hack-cell {
+      padding: 12px 8px;
+      text-align: center;
+      background: #1b1712;
+      border: 1px solid #493c1e;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: bold;
+      color: #e8dec8;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+    .hack-cell:hover {
+      transform: scale(1.04);
+      border-color: #f0c855;
+    }
+    .hack-cell.target-pulse {
+      animation: pulseGlow 0.9s infinite alternate;
+    }
+    @keyframes pulseGlow {
+      from { box-shadow: inset 0 0 0 rgba(240, 200, 85, 0); }
+      to { box-shadow: inset 0 0 14px rgba(240, 200, 85, 0.35); }
+    }
+
+    /* 3. أنيميشن الكسر والاقتحام */
+    .breach-bar-wrap {
+      width: 100%;
+      height: 22px;
+      background: #231d16;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #594a24;
+      margin: 12px 0;
+    }
+    .breach-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d9534f, #f0c855);
+      transition: width 0.2s ease;
+    }
+    .shake-anim {
+      animation: shakeBox 0.25s linear;
+    }
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* 4. أنيميشن التقدم والهروب */
+    .runner-track {
+      position: relative;
+      height: 46px;
+      background: linear-gradient(90deg, #1b1712, #261f16);
+      border-radius: 10px;
+      border: 1px solid #493c1e;
+      margin: 12px 0;
+    }
+    .runner-token {
+      position: absolute;
+      top: 7px;
+      left: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #c59b27;
+      color: #14120f;
+      font-weight: 800;
+      font-size: 12px;
+      transition: left 0.3s ease;
+    }
+    .mini-feedback {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 22px;
+    }
+    .ok-text { color: #2ecc71; }
+    .warn-text { color: #f0c855; }
   </style>
 </head>
 <body>
@@ -109,18 +261,18 @@
       <div id="heistsGrid" class="heists-grid"></div>
     </section>
 
-    <!-- قسم وضع التجربة -->
+    <!-- قسم وضع التجربة التفاعلي -->
     <section id="trial-heist-box" class="trial-box">
       <div class="trial-header">
-        <span class="trial-badge">وضع التجربة (بدون أدوات)</span>
+        <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
         <h2>تجربة نظام السرقات</h2>
-        <p>جرّب مراحل السرقة والنظام بالكامل بدون الحاجة لأدوات، وبدون خصم موارد أو حفظ مكافآت حقيقية.</p>
+        <p>جرّب التهكير وفك القفل والكسر والأنيميشن بالكامل بدون خصم أدوات أو حفظ مكافآت حقيقية.</p>
       </div>
 
       <div class="trial-controls">
         <select id="trial-heist-select">
-          <option value="valentine-bank">سرقة بنك فالنتين (تجريبي)</option>
-          <option value="armadillo-train">سطو قطار أرماديلو (تجريبي)</option>
+          <option value="valentine-bank">سرقة بنك فالنتين (تهكير + فك قفل + كسر)</option>
+          <option value="armadillo-train">سطو قطار أرماديلو (كسر + تهكير + هروب)</option>
         </select>
 
         <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
@@ -129,9 +281,17 @@
       </div>
 
       <div id="trial-status" class="trial-status">الحالة: بانتظار بدء التجربة</div>
+
+      <!-- مسرح الميني جيم والأنيميشن -->
+      <div id="trial-arena" class="trial-arena" style="display:none;">
+        <div class="trial-progress-bar">
+          <div id="trial-progress-fill" class="trial-progress-fill"></div>
+        </div>
+        <div id="trial-minigame-content"></div>
+      </div>
     </section>
 
-    <!-- مسرح تنفيذ السرقة والأنيميشن -->
+    <!-- مسرح تنفيذ السرقة والأنيميشن الأساسي -->
     <section id="heistStage" class="panel stage-panel hidden">
       <div class="stage-header">
         <div>
@@ -162,70 +322,259 @@
       const nextBtn = document.getElementById("btn-next-trial-step");
       const finishBtn = document.getElementById("btn-finish-trial");
       const statusEl = document.getElementById("trial-status");
+      const arenaEl = document.getElementById("trial-arena");
+      const progressFillEl = document.getElementById("trial-progress-fill");
+      const minigameContentEl = document.getElementById("trial-minigame-content");
 
-      if (!selectEl || !startBtn || !nextBtn || !finishBtn || !statusEl) return;
+      if (!selectEl || !startBtn || !nextBtn || !finishBtn || !statusEl || !arenaEl) return;
 
-      function renderTrialState(run, extraMessage = "") {
-        if (!run) {
+      let activeRun = null;
+      let animTimer = null;
+      let stepCompleted = false;
+
+      const SCENARIOS = {
+        "valentine-bank": {
+          heistName: "سرقة بنك فالنتين",
+          simulatedLoot: 1500,
+          stages: [
+            { type: "hack", title: "المرحلة 1: تهكير لوحة الإنذار", desc: "اضغط على الرمز الصحيح الذي يظهر في الهدف لكسر النظام." },
+            { type: "lockpick", title: "المرحلة 2: فك قفل الخزنة", desc: "أوقف المؤشر الذهبي داخل المنطقة الخضراء لفك القفل." },
+            { type: "breach", title: "المرحلة 3: كسر الباب الحديدي", desc: "اضغط زر الكسر المتكرر حتى يكتمل شريط الكسر 100%." }
+          ]
+        },
+        "armadillo-train": {
+          heistName: "سطو قطار أرماديلو",
+          simulatedLoot: 2800,
+          stages: [
+            { type: "breach", title: "المرحلة 1: كسر قفل العربة", desc: "اضغط زر الكسر المتكرر لفتح باب العربة بالقوة." },
+            { type: "hack", title: "المرحلة 2: تهكير نظام الفرامل", desc: "اختر الرمز المطابق للشفرة المطلوبة لتعطيل النظام." },
+            { type: "escape", title: "المرحلة 3: تأمين الغنيمة والهروب", desc: "اضغط زر التقدم والهروب حتى تصل لنقطة الأمان." }
+          ]
+        }
+      };
+
+      function clearAnim() {
+        if (animTimer) {
+          clearInterval(animTimer);
+          animTimer = null;
+        }
+      }
+
+      function markStepDone(msg) {
+        stepCompleted = true;
+        const fb = document.getElementById("mini-feedback");
+        if (fb) {
+          fb.className = "mini-feedback ok-text";
+          fb.textContent = msg + " — يمكنك الآن الضغط على (المرحلة التالية) أو (إنهاء التجربة).";
+        }
+      }
+
+      function renderMinigame(stage, index, total) {
+        clearAnim();
+        stepCompleted = false;
+        arenaEl.style.display = "block";
+        progressFillEl.style.width = `${Math.round(((index + 1) / total) * 100)}%`;
+
+        if (stage.type === "lockpick") {
+          minigameContentEl.innerHTML = `
+            <div class="mini-title">${stage.title}</div>
+            <div class="mini-sub">${stage.desc}</div>
+            <div class="lockpick-track">
+              <div class="lock-zone"></div>
+              <div id="lock-pin" class="lock-pin"></div>
+            </div>
+            <button id="btn-stop-lock" type="button" class="btn btn-gold">تثبيت القفل الآن</button>
+            <div id="mini-feedback" class="mini-feedback warn-text">المؤشر يتحرك... ثبّته داخل المنطقة الخضراء</div>
+          `;
+
+          const pin = document.getElementById("lock-pin");
+          const stopBtn = document.getElementById("btn-stop-lock");
+          let pos = 0;
+          let dir = 1;
+
+          animTimer = setInterval(() => {
+            if (!pin || stepCompleted) return;
+            pos += dir * 2.2;
+            if (pos >= 92) { pos = 92; dir = -1; }
+            if (pos <= 0) { pos = 0; dir = 1; }
+            pin.style.left = `${pos}%`;
+          }, 20);
+
+          stopBtn.addEventListener("click", () => {
+            if (stepCompleted) return;
+            if (pos >= 38 && pos <= 58) {
+              clearAnim();
+              markStepDone("تم فك قفل الخزنة بنجاح!");
+            } else {
+              const fb = document.getElementById("mini-feedback");
+              if (fb) {
+                fb.className = "mini-feedback warn-text";
+                fb.textContent = "المؤشر خارج المنطقة الخضراء! حاول مرة أخرى.";
+              }
+            }
+          });
+          return;
+        }
+
+        if (stage.type === "hack") {
+          const codes = ["A7", "X9", "K4", "M2", "R8", "Z1", "Q6", "B5"];
+          const target = codes[Math.floor(Math.random() * codes.length)];
+          const shuffled = [...codes].sort(() => Math.random() - 0.5);
+
+          minigameContentEl.innerHTML = `
+            <div class="mini-title">${stage.title}</div>
+            <div class="mini-sub">${stage.desc} — الشفرة المطلوبة: <strong style="color:#2ecc71;">${target}</strong></div>
+            <div class="hack-matrix">
+              ${shuffled.map(c => `<button type="button" class="hack-cell target-pulse" data-code="${c}">${c}</button>`).join("")}
+            </div>
+            <div id="mini-feedback" class="mini-feedback warn-text">اختر الشفرة الصحيحة لاختراق النظام</div>
+          `;
+
+          minigameContentEl.querySelectorAll(".hack-cell").forEach(btn => {
+            btn.addEventListener("click", () => {
+              if (stepCompleted) return;
+              const picked = btn.getAttribute("data-code");
+              if (picked === target) {
+                btn.style.background = "rgba(46, 204, 113, 0.25)";
+                btn.style.borderColor = "#2ecc71";
+                markStepDone(`تم اختراق النظام بالشفرة ${target}!`);
+              } else {
+                btn.classList.add("shake-anim");
+                setTimeout(() => btn.classList.remove("shake-anim"), 260);
+                const fb = document.getElementById("mini-feedback");
+                if (fb) {
+                  fb.className = "mini-feedback warn-text";
+                  fb.textContent = `الشفرة ${picked} خاطئة! ابحث عن ${target}`;
+                }
+              }
+            });
+          });
+          return;
+        }
+
+        if (stage.type === "breach") {
+          minigameContentEl.innerHTML = `
+            <div class="mini-title">${stage.title}</div>
+            <div class="mini-sub">${stage.desc}</div>
+            <div class="breach-bar-wrap">
+              <div id="breach-fill" class="breach-bar-fill"></div>
+            </div>
+            <button id="btn-hit-breach" type="button" class="btn btn-gold">اضغط للكسر (0%)</button>
+            <div id="mini-feedback" class="mini-feedback warn-text">وجّه ضربات متتالية لكسر الحاجز</div>
+          `;
+
+          const fill = document.getElementById("breach-fill");
+          const hitBtn = document.getElementById("btn-hit-breach");
+          let power = 0;
+
+          hitBtn.addEventListener("click", () => {
+            if (stepCompleted) return;
+            power = Math.min(100, power + 20);
+            if (fill) fill.style.width = `${power}%`;
+            arenaEl.classList.add("shake-anim");
+            setTimeout(() => arenaEl.classList.remove("shake-anim"), 250);
+            hitBtn.textContent = `اضغط للكسر (${power}%)`;
+            if (power >= 100) {
+              markStepDone("تم كسر الحاجز بنجاح!");
+            }
+          });
+          return;
+        }
+
+        // escape / مسار الهروب
+        minigameContentEl.innerHTML = `
+          <div class="mini-title">${stage.title}</div>
+          <div class="mini-sub">${stage.desc}</div>
+          <div class="runner-track">
+            <div id="runner-token" class="runner-token">الفرقة</div>
+          </div>
+          <button id="btn-move-escape" type="button" class="btn btn-gold">تحريك نحو نقطة الهروب</button>
+          <div id="mini-feedback" class="mini-feedback warn-text">تحرك حتى تصل إلى نهاية المسار</div>
+        `;
+
+        const token = document.getElementById("runner-token");
+        const moveBtn = document.getElementById("btn-move-escape");
+        let leftPct = 2;
+
+        moveBtn.addEventListener("click", () => {
+          if (stepCompleted) return;
+          leftPct = Math.min(82, leftPct + 20);
+          if (token) token.style.left = `${leftPct}%`;
+          if (leftPct >= 82) {
+            markStepDone("تم الوصول إلى نقطة الأمان بالغنيمة!");
+          }
+        });
+      }
+
+      function updateUI(extraMessage = "") {
+        if (!activeRun) {
+          clearAnim();
+          arenaEl.style.display = "none";
+          minigameContentEl.innerHTML = "";
           statusEl.textContent = extraMessage || "الحالة: انتهت التجربة.";
           nextBtn.disabled = true;
           finishBtn.disabled = true;
           return;
         }
-        const stepText = run.steps[run.currentStep] || "مرحلة";
+
+        const currentStage = activeRun.stages[activeRun.currentStep];
         statusEl.innerHTML = `
-          <strong>${run.heistName}</strong> — المرحلة ${run.currentStep + 1} من ${run.totalSteps}: <span>${stepText}</span><br/>
-          <small>غنائم تقديرية (غير محفوظة): $${run.simulatedLoot}</small>
+          <strong>${activeRun.heistName}</strong> — المرحلة ${activeRun.currentStep + 1} من ${activeRun.stages.length}: <span>${currentStage.title}</span><br/>
+          <small>غنائم تقديرية (غير محفوظة): $${activeRun.simulatedLoot} — بدون خصم أدوات</small>
           ${extraMessage ? `<br/><small>${extraMessage}</small>` : ""}
         `;
         nextBtn.disabled = false;
         finishBtn.disabled = false;
+        renderMinigame(currentStage, activeRun.currentStep, activeRun.stages.length);
       }
 
       startBtn.addEventListener("click", async () => {
+        const chosen = selectEl.value;
+        const base = SCENARIOS[chosen] || SCENARIOS["valentine-bank"];
+        activeRun = {
+          heistId: chosen,
+          heistName: base.heistName,
+          simulatedLoot: base.simulatedLoot,
+          currentStep: 0,
+          stages: base.stages
+        };
+
         try {
-          const heistId = selectEl.value;
-          const res = await fetch(`/api/heists/${heistId}/trial/start`, {
+          await fetch(`/api/heists/${chosen}/trial/start`, {
             method: "POST",
             headers: { "Content-Type": "application/json" }
           });
-          const data = await res.json();
-          if (data.ok) {
-            renderTrialState(data.run, data.message);
-          } else {
-            statusEl.textContent = data.message || "تعذر بدء التجربة.";
-          }
-        } catch (err) {
-          statusEl.textContent = "حدث خطأ أثناء الاتصال بالسيرفر.";
-        }
+        } catch (_) {}
+
+        updateUI("بدأ وضع التجربة التفاعلي بنجاح.");
       });
 
       nextBtn.addEventListener("click", async () => {
-        try {
-          const res = await fetch("/api/heists/trial/next-step", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" }
-          });
-          const data = await res.json();
-          if (data.ok) {
-            renderTrialState(data.run);
-          }
-        } catch (err) {
-          statusEl.textContent = "تعذر الانتقال للمرحلة التالية.";
+        if (!activeRun) return;
+        if (activeRun.currentStep < activeRun.stages.length - 1) {
+          activeRun.currentStep += 1;
+          try {
+            await fetch("/api/heists/trial/next-step", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" }
+            });
+          } catch (_) {}
+          updateUI();
+        } else {
+          updateUI("وصلت إلى آخر مرحلة في هذه العملية! يمكنك الضغط على (إنهاء التجربة).");
         }
       });
 
       finishBtn.addEventListener("click", async () => {
         try {
-          const res = await fetch("/api/heists/trial/finish", {
+          await fetch("/api/heists/trial/finish", {
             method: "POST",
             headers: { "Content-Type": "application/json" }
           });
-          const data = await res.json();
-          renderTrialState(null, data.message);
-        } catch (err) {
-          statusEl.textContent = "تعذر إنهاء التجربة.";
-        }
+        } catch (_) {}
+
+        activeRun = null;
+        updateUI("انتهت التجربة بنجاح! لم يتم خصم أدوات أو حفظ مكافآت حقيقية.");
       });
     })();
   </script>
