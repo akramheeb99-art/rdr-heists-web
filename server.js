@@ -1,5 +1,5 @@
 // ==========================================
-// نظام وضع التجربة (Trial / Sandbox Mode)
+// نظام وضع التجربة (ضعه بعد تعريف app وقبل app.listen)
 // ==========================================
 const TRIAL_HEISTS = [
   {
@@ -91,7 +91,8 @@ app.post("/api/heists/trial/finish", (req, res) => {
     ok: true,
     trial: true,
     savedToDatabase: false,
-    message: "انتهت التجربة بنجاح! هذا وضع تجريبي ولم يتم خصم أدوات أو إضافة أموال حقيقية لحسابك.",
+    message:
+      "انتهت التجربة بنجاح! هذا وضع تجريبي ولم يتم خصم أدوات أو إضافة أموال حقيقية لحسابك.",
     summary: trialRun
       ? {
           heistName: trialRun.heistName,
