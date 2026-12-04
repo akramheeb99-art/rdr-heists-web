@@ -3,12 +3,537 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سجل السرقات — 1885</title>
+  <title>سيرفر وينترفيل - نظام اللعب</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #0d0f12;
+      color: #f4efe6;
+      min-height: 100vh;
+    }
+
+    /* الشريط العلوي الجديد + القائمة المنسدلة في الجهة اليمنى */
+    .wf-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 24px;
+      background: rgba(14, 17, 22, 0.96);
+      border-bottom: 1px solid #3c3420;
+      backdrop-filter: blur(8px);
+    }
+    .wf-right-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+    .wf-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1b2029;
+      color: #f0c855;
+      border: 1px solid #6b5828;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+    .wf-menu-btn:hover {
+      background: #262d3a;
+    }
+    .wf-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 240px;
+      background: #151921;
+      border: 1px solid #5c4b22;
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wf-dropdown.open {
+      display: flex;
+    }
+    .wf-drop-item {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #efe9dc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .wf-drop-item:hover,
+    .wf-drop-item.active {
+      background: rgba(197, 155, 39, 0.16);
+      border-color: #c59b27;
+      color: #f0c855;
+    }
+    .wf-title-block h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: #f0c855;
+    }
+    .wf-title-block span {
+      font-size: 12px;
+      color: #a9b4c4;
+    }
+
+    /* الحاوية الرئيسية */
+    .wf-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 50px;
+    }
+    .view-section.hidden {
+      display: none !important;
+    }
+
+    /* المودال العام */
+    .wf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 250;
+    }
+    .wf-modal-backdrop.open {
+      display: flex;
+    }
+    .wf-modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: #141820;
+      border: 1px solid #4e637a;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+    }
+    .wf-modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #7cc4fa;
+    }
+    .wf-modal-card p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #b7c4d4;
+    }
+    .wf-field {
+      margin-bottom: 12px;
+    }
+    .wf-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #d6e1ee;
+    }
+    .wf-field input,
+    .wf-field textarea,
+    .wf-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #344456;
+      background: #0d1117;
+      color: #f4f8fc;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .wf-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-med {
+      background: #1f7ae0;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-med:hover { background: #1864ba; }
+    .btn-med-green {
+      background: #1fa866;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-med-red {
+      background: #c93b3b;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-med-ghost {
+      background: #232a35;
+      color: #d7e0eb;
+      border: 1px solid #3c4859;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* نظام وزارة الصحة */
+    .moh-shell {
+      background: #11161f;
+      border: 1px solid #2a3a4e;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .moh-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #263547;
+      margin-bottom: 16px;
+    }
+    .moh-header h2 {
+      margin: 0;
+      color: #63b3ed;
+      font-size: 22px;
+    }
+    .moh-unit-badge {
+      background: rgba(56, 161, 105, 0.16);
+      border: 1px solid #38a169;
+      color: #68d391;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .moh-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .moh-tab-btn {
+      background: #19212e;
+      color: #cbd5e0;
+      border: 1px solid #314257;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .moh-tab-btn.active {
+      background: #1f7ae0;
+      border-color: #63b3ed;
+      color: #ffffff;
+    }
+    .moh-panel {
+      background: #0c1017;
+      border: 1px solid #233142;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .moh-panel.hidden { display: none; }
+
+    /* سجل التقارير (وضع المشاهدة فقط) */
+    .report-viewer-box {
+      margin-top: 14px;
+      background: #131a24;
+      border: 1px solid #3a526e;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .report-viewer-box input,
+    .report-viewer-box textarea {
+      background: #0b0e14 !important;
+      color: #a0aec0 !important;
+      cursor: default;
+    }
+    .report-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      background: #131923;
+      border: 1px solid #273649;
+      border-radius: 9px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .report-list-item:hover {
+      border-color: #63b3ed;
+    }
+    .report-code-tag {
+      font-family: monospace;
+      font-weight: 800;
+      color: #63b3ed;
+      background: rgba(99, 179, 237, 0.12);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* قائمة المتواجدين */
+    .duty-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .duty-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #131a24;
+      border: 1px solid #2a3e36;
+      border-radius: 9px;
+    }
+
+    /* نظام الإنعاش وجسم الإنسان التفاعلي */
+    .ems-intro-card {
+      background: linear-gradient(135deg, #131b26, #0e141d);
+      border: 1px solid #2c435c;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .ems-body-system {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 0.9fr;
+      gap: 14px;
+      margin-top: 16px;
+      background: #14171f;
+      border: 1px solid #2f3747;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    @media (max-width: 860px) {
+      .ems-body-system {
+        grid-template-columns: 1fr;
+      }
+    }
+    .ems-col-box {
+      background: #1b202b;
+      border: 1px solid #30394a;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .ems-col-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #90cdf4;
+      border-bottom: 1px solid #30394a;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .body-part-card {
+      background: #141821;
+      border: 1px solid #2d3545;
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .body-part-card.has-injury {
+      border-color: #e53e3e;
+      background: rgba(229, 62, 62, 0.08);
+    }
+    .body-part-card.treated {
+      border-color: #38a169;
+      background: rgba(56, 161, 105, 0.08);
+    }
+    .body-part-card:hover {
+      transform: translateX(-2px);
+    }
+    .human-svg-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+    }
+    .human-zone {
+      cursor: pointer;
+      transition: fill 0.2s ease, opacity 0.2s ease;
+    }
+    .human-zone:hover {
+      opacity: 0.85;
+    }
+    .patient-log-box {
+      font-family: monospace;
+      font-size: 12px;
+      color: #cbd5e0;
+      line-height: 1.7;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    /* مسرح العمليات الجراحية المصغرة */
+    .surgery-box {
+      margin-top: 16px;
+      background: #0d1016;
+      border: 1px solid #4a5568;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .skin-wound-stage {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      height: 190px;
+      margin: 12px auto;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 50%, #d89b7c 0%, #b97758 65%, #995c41 100%);
+      border: 2px solid #6b4230;
+      overflow: hidden;
+      user-select: none;
+    }
+    .wound-cut-line {
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      right: 10%;
+      height: 16px;
+      margin-top: -8px;
+      background: linear-gradient(180deg, #5c1616, #8f2424, #4a0f0f);
+      border-radius: 999px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+    .suture-pair {
+      position: absolute;
+      top: 32px;
+      bottom: 32px;
+      width: 34px;
+      margin-left: -17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .suture-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f0c855;
+      border: 2px solid #1a202c;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .suture-dot.active {
+      background: #2ecc71;
+      transform: scale(1.2);
+    }
+    .suture-thread {
+      width: 3px;
+      height: 76px;
+      background: transparent;
+      border-radius: 2px;
+      transition: background 0.2s ease;
+    }
+    .suture-thread.stitched {
+      background: #1a202c;
+      box-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+    }
+
+    .vessel-stage {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      height: 195px;
+      margin: 12px auto;
+      border-radius: 12px;
+      background: radial-gradient(circle, #7a2626 0%, #4d1414 85%);
+      border: 2px solid #a83c3c;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+    }
+    .vessel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vessel-tube {
+      height: 22px;
+      width: 38%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .vessel-artery { background: linear-gradient(90deg, #b83232, #e05252); }
+    .vessel-vein { background: linear-gradient(90deg, #4b3869, #6b5294); }
+    .vessel-gap-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px dashed #f0c855;
+      background: rgba(0, 0, 0, 0.45);
+      color: #f0c855;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .vessel-gap-btn.connected {
+      border-style: solid;
+      border-color: #2ecc71;
+      background: rgba(46, 204, 113, 0.25);
+      color: #9ae6b4;
+    }
+
+    /* أنماط نظام السرقات الكامل المدمج */
     .trial-box {
       border: 1px dashed #c59b27;
       background: rgba(20, 18, 15, 0.92);
@@ -67,8 +592,6 @@
       font-size: 14px;
       line-height: 1.7;
     }
-
-    /* مسرح الأنيميشن والميني جيم */
     .trial-arena {
       margin-top: 16px;
       background: #120f0c;
@@ -104,7 +627,7 @@
       margin-bottom: 14px;
     }
 
-    /* 0. نظام تهكير البصمات (10 بصمات متنوعة + اختيار 3 أجزاء من اليسار لمطابقة اليمين) */
+    /* البصمات */
     .fp-terminal {
       background: #070a09;
       border: 1px solid #2e4238;
@@ -128,23 +651,9 @@
       color: #82b89c;
       margin-bottom: 12px;
     }
-    .fp-clock {
-      color: #ff4b4b;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 1px;
-    }
-    .fp-workspace {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 14px;
-      align-items: stretch;
-    }
-    @media (max-width: 620px) {
-      .fp-workspace {
-        grid-template-columns: 1fr;
-      }
-    }
+    .fp-clock { color: #ff4b4b; font-weight: 800; font-size: 15px; }
+    .fp-workspace { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; }
+    @media (max-width: 620px) { .fp-workspace { grid-template-columns: 1fr; } }
     .fp-panel-box {
       background: #0a0f0d;
       border: 1px solid #263830;
@@ -158,18 +667,13 @@
       text-align: center;
       font-family: monospace;
       font-size: 11px;
-      letter-spacing: 1px;
       color: #8fb8a3;
       background: #131d18;
       padding: 4px 8px;
       border-radius: 5px;
       margin-bottom: 10px;
     }
-    .fp-components-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
+    .fp-components-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .fp-comp-btn {
       position: relative;
       aspect-ratio: 1 / 1;
@@ -178,72 +682,36 @@
       border-radius: 8px;
       padding: 6px;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .fp-comp-btn:hover {
-      border-color: #7ee8b2;
-      transform: scale(1.03);
     }
     .fp-comp-btn.picked {
       border: 2px solid #2ecc71;
       box-shadow: 0 0 14px rgba(46, 204, 113, 0.55);
       background: #13241b;
     }
-    .fp-comp-btn.picked::after {
-      content: "✓";
-      position: absolute;
-      top: 4px;
-      right: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #2ecc71;
-    }
     .fp-target-view {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle, #131c18 0%, #090d0b 80%);
       border: 1px solid #22332b;
       border-radius: 8px;
       padding: 12px;
-      min-height: 220px;
+      min-height: 210px;
     }
-    .fp-target-svg {
-      width: 165px;
-      height: 195px;
-    }
-    .fp-slots-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .fp-target-svg { width: 160px; height: 190px; }
+    .fp-slots-row { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
     .fp-slot {
       width: 44px;
       height: 44px;
       border: 1px solid #354f43;
       border-radius: 6px;
       background: #0d1411;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       padding: 4px;
     }
-    .fp-slot.filled {
-      border-color: #2ecc71;
-      box-shadow: 0 0 8px rgba(46, 204, 113, 0.35);
-    }
-    .fp-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 12px;
-      direction: rtl;
-    }
+    .fp-slot.filled { border-color: #2ecc71; }
+    .fp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; direction: rtl; }
 
-    /* 1. القفل المتحرك الكلاسيكي (تثبيت المؤشر في المنطقة الخضراء) */
+    /* القفل المتحرك + القفل الدائري + الأرقام 12ث + الذاكرة + الأحبال 20ث */
     .lockpick-track {
       position: relative;
       height: 44px;
@@ -254,26 +722,17 @@
     }
     .lock-zone {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 18%;
-      left: 41%;
+      top: 0; bottom: 0; width: 18%; left: 41%;
       background: rgba(46, 204, 113, 0.25);
       border-left: 2px solid #2ecc71;
       border-right: 2px solid #2ecc71;
     }
     .lock-pin {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
-      width: 14px;
-      left: 0%;
+      top: 4px; bottom: 4px; width: 14px; left: 0%;
       background: #f0c855;
       border-radius: 6px;
-      box-shadow: 0 0 12px rgba(240, 200, 85, 0.8);
     }
-
-    /* 2. نظام القفل الدائري الصعب (Bobby Pin + Lock Cylinder) */
     .vault-lock-panel {
       background: #070b10;
       border: 1px solid #222c3a;
@@ -282,71 +741,56 @@
       max-width: 520px;
       margin: 10px auto;
     }
-    .vault-lock-header {
+    .vault-lock-header, .vault-lock-footer {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 12px;
       color: #b7c3d1;
-      margin-bottom: 10px;
     }
     .vault-lock-stage {
       position: relative;
-      width: 240px;
-      height: 240px;
+      width: 230px;
+      height: 230px;
       margin: 10px auto 14px;
       border-radius: 50%;
       background: radial-gradient(circle, #18202c 0%, #0b0f15 72%);
       border: 6px solid #1d2633;
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
       touch-action: none;
     }
     .vault-cylinder-core {
       position: absolute;
-      inset: 34px;
+      inset: 32px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #f5b82e, #b87409 85%);
       border: 3px solid #ffd875;
-      box-shadow: 0 0 22px rgba(245, 184, 46, 0.28);
-      transform-origin: center center;
-      transition: transform 0.04s linear;
     }
     .vault-pick-line {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 96px;
-      height: 5px;
-      margin-top: -2.5px;
+      top: 50%; left: 50%;
+      width: 92px; height: 5px; margin-top: -2.5px;
       background: linear-gradient(90deg, #8f9ba8, #ffffff);
       border-radius: 999px;
       transform-origin: 0% 50%;
       pointer-events: none;
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
     }
     .vault-pick-tip {
       position: absolute;
-      right: -4px;
-      top: -3px;
-      width: 11px;
-      height: 11px;
+      right: -4px; top: -3px;
+      width: 11px; height: 11px;
       border-radius: 50%;
       background: #f0c855;
-      border: 1px solid #14120f;
     }
     .vault-center-cap {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 24px;
-      height: 24px;
-      margin-left: -12px;
-      margin-top: -12px;
+      top: 50%; left: 50%;
+      width: 24px; height: 24px;
+      margin-left: -12px; margin-top: -12px;
       border-radius: 50%;
       background: #1a222d;
       border: 2px solid #95a5b8;
-      z-index: 4;
     }
     .vault-alert-box {
       padding: 9px 12px;
@@ -354,52 +798,35 @@
       font-size: 13px;
       font-weight: 800;
       text-align: center;
-      margin-bottom: 10px;
+      margin: 8px 0;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid #2e3a4b;
     }
-    .vault-meter-bar {
+    .vault-meter-bar, .num-timer-bar, .mem-timer-bar {
       width: 100%;
-      height: 10px;
+      height: 8px;
       background: #17202b;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 10px;
+      margin: 8px 0;
     }
-    .vault-meter-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #e74c3c, #f0c855, #2ecc71);
-      transition: width 0.08s linear;
-    }
-    .vault-lock-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: #9fb0c4;
-    }
-
-    /* 3. لعبة ترتيب الأرقام 1 إلى 16 خلال 12 ثانية */
+    .vault-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e74c3c, #f0c855, #2ecc71); }
     .num-game-wrap {
-      max-width: 440px;
+      max-width: 420px;
       margin: 10px auto;
       background: #101824;
       border: 1px solid #29384d;
       border-radius: 12px;
       padding: 14px;
     }
-    .num-hud {
+    .num-hud, .mem-hud, .rope-top-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
       font-size: 13px;
       font-weight: 800;
-      color: #c8d8eb;
     }
     .num-grid {
       display: grid;
@@ -414,111 +841,16 @@
       background: #2b3c54;
       border: 1px solid #435b7d;
       color: #a9c7eb;
-      font-size: 22px;
-      font-weight: 800;
-      font-family: monospace;
-      cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .num-tile:hover:not(:disabled) {
-      transform: scale(1.04);
-      border-color: #6ea8fe;
-      background: #354a68;
-    }
-    .num-tile.done {
-      background: #192434;
-      border-color: #27364c;
-      color: #556880;
-      cursor: default;
-    }
-    .num-tile.wrong-flash {
-      background: #6e2228;
-      border-color: #e74c3c;
-      color: #ffb3ba;
-      animation: shakeBox 0.22s linear;
-    }
-    .num-timer-bar {
-      width: 100%;
-      height: 7px;
-      background: #1c2838;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .num-timer-fill {
-      height: 100%;
-      width: 100%;
-      background: #2ecc71;
-      transition: width 0.1s linear;
-    }
-
-    /* 4. أنيميشن التهكير وكسر الشفرات الضخمة */
-    .hack-code-banner {
-      display: inline-block;
-      background: #1c1711;
-      border: 1px solid #c59b27;
-      color: #2ecc71;
-      font-family: monospace;
       font-size: 20px;
       font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 8px;
-      letter-spacing: 1px;
-      margin-inline-start: 6px;
-    }
-    .hack-matrix {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(95px, 1fr));
-      gap: 8px;
-      margin: 12px 0;
-    }
-    .hack-cell {
-      padding: 12px 8px;
-      text-align: center;
-      background: #1b1712;
-      border: 1px solid #493c1e;
-      border-radius: 8px;
-      font-family: monospace;
-      font-size: 13px;
-      font-weight: bold;
-      color: #e8dec8;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .hack-cell:hover {
-      transform: scale(1.03);
-      border-color: #f0c855;
-    }
-
-    /* 5. لعبة حفظ المربعات الخضراء المتغيرة في الشكل والحجم */
-    .mem-hud {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .mem-timer-bar {
-      width: 100%;
-      height: 7px;
-      background: #24201a;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-    .mem-timer-fill {
-      height: 100%;
-      width: 100%;
-      background: #2ecc71;
-      transition: width 0.1s linear;
-    }
+    .num-tile.done { background: #192434; color: #556880; cursor: default; }
+    .num-timer-fill, .mem-timer-fill { height: 100%; width: 100%; background: #2ecc71; }
     .mem-grid {
       display: grid;
       gap: 7px;
-      max-width: 410px;
+      max-width: 390px;
       margin: 12px auto;
       padding: 10px;
       background: #181613;
@@ -531,64 +863,14 @@
       background: #3a3835;
       border: 1px solid #4e4b46;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
-    .mem-cell:hover:not(:disabled) {
-      transform: scale(1.05);
-      border-color: #f0c855;
-    }
-    .mem-cell.green-reveal {
-      background: #27c96b;
-      border-color: #6df2a5;
-      box-shadow: 0 0 12px rgba(39, 201, 107, 0.55);
-    }
-    .mem-cell.green-found {
-      background: #2ecc71;
-      border-color: #b7ffd5;
-      box-shadow: 0 0 10px rgba(46, 204, 113, 0.7);
-    }
-    .mem-cell.red-wrong {
-      background: #e74c3c;
-      border-color: #ff9488;
-      box-shadow: 0 0 12px rgba(231, 76, 60, 0.75);
-      animation: shakeBox 0.25s linear;
-    }
-
-    /* 6. لعبة الأحبال والدوائر خلال 20 ثانية ثم قفل النظام */
-    .rope-top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-    .rope-target-pill {
-      background: rgba(46, 204, 113, 0.16);
-      border: 1px solid #2ecc71;
-      color: #6df2a5;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .rope-time-pill {
-      background: rgba(240, 200, 85, 0.15);
-      border: 1px solid #f0c855;
-      color: #f0c855;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .rope-time-pill.locked {
-      background: rgba(231, 76, 60, 0.22);
-      border-color: #e74c3c;
-      color: #ff7b6d;
-    }
+    .mem-cell.green-reveal, .mem-cell.green-found { background: #27c96b; border-color: #6df2a5; }
+    .mem-cell.red-wrong { background: #e74c3c; border-color: #ff9488; }
     .rope-canvas-wrap {
       position: relative;
       width: 100%;
       max-width: 480px;
-      height: 310px;
+      height: 290px;
       margin: 10px auto 14px;
       background-color: #090909;
       background-image:
@@ -598,116 +880,61 @@
       border: 1px solid #2b2b2b;
       border-radius: 10px;
       overflow: hidden;
-      user-select: none;
     }
-    .rope-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
+    .rope-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .rope-node {
       position: absolute;
-      width: 22px;
-      height: 22px;
-      margin-left: -11px;
-      margin-top: -11px;
+      width: 22px; height: 22px;
+      margin-left: -11px; margin-top: -11px;
       border-radius: 50%;
       background: #18c973;
       border: 2px solid #8ff7c4;
-      box-shadow: 0 0 12px rgba(24, 201, 115, 0.75);
       cursor: grab;
       z-index: 2;
-      transition: transform 0.1s ease, box-shadow 0.15s ease;
     }
-    .rope-node:active {
-      cursor: grabbing;
-      transform: scale(1.18);
-    }
-    .rope-node.selected {
-      background: #f0c855;
-      border-color: #fff3c4;
-      box-shadow: 0 0 14px rgba(240, 200, 85, 0.95);
-    }
-    .rope-canvas-wrap.system-locked .rope-node {
-      pointer-events: none;
-      opacity: 0.55;
-      background: #7f8c8d;
-      border-color: #bdc3c7;
-      box-shadow: none;
-    }
-    .rope-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    /* 7. أنيميشن الكسر والاقتحام + الهروب */
+    .rope-node.selected { background: #f0c855; }
+    .rope-canvas-wrap.system-locked .rope-node { pointer-events: none; opacity: 0.5; background: #7f8c8d; }
+    .rope-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
     .breach-bar-wrap {
-      width: 100%;
-      height: 22px;
-      background: #231d16;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid #594a24;
-      margin: 12px 0;
+      width: 100%; height: 22px;
+      background: #231d16; border-radius: 999px;
+      overflow: hidden; border: 1px solid #594a24; margin: 12px 0;
     }
-    .breach-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #d9534f, #f0c855);
-      transition: width 0.2s ease;
-    }
-    .runner-track {
-      position: relative;
-      height: 46px;
-      background: linear-gradient(90deg, #1b1712, #261f16);
-      border-radius: 10px;
-      border: 1px solid #493c1e;
-      margin: 12px 0;
-    }
-    .runner-token {
-      position: absolute;
-      top: 7px;
-      left: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #c59b27;
-      color: #14120f;
-      font-weight: 800;
-      font-size: 12px;
-      transition: left 0.3s ease;
-    }
-    .shake-anim {
-      animation: shakeBox 0.25s linear;
-    }
+    .breach-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #d9534f, #f0c855); }
+    .mini-feedback { margin-top: 10px; font-size: 13px; font-weight: 700; min-height: 22px; }
+    .ok-text { color: #2ecc71; }
+    .warn-text { color: #f0c855; }
+    .err-text { color: #ff6b5b; }
+    .shake-anim { animation: shakeBox 0.25s linear; }
     @keyframes shakeBox {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
       75% { transform: translateX(6px); }
     }
-    .mini-feedback {
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      min-height: 22px;
-    }
-    .ok-text { color: #2ecc71; }
-    .warn-text { color: #f0c855; }
-    .err-text { color: #ff6b5b; }
   </style>
 </head>
 <body>
-  <div class="bg-vignette"></div>
+  <!-- الشريط العلوي: سيرفر وينترفيل - نظام اللعب + القائمة المنسدلة في الجهة اليمنى -->
+  <header class="wf-topbar">
+    <div class="wf-right-group">
+      <button id="wf-menu-toggle" type="button" class="wf-menu-btn">
+        <span>☰ القائمة الرئيسية</span>
+      </button>
 
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-badge">1885</span>
-      <div>
-        <h1>ميدان السرقات والعمليات</h1>
-        <p class="subtitle">نظام العمليات التفاعلي المرتبط بحقيبة الشخصية</p>
+      <div id="wf-dropdown-menu" class="wf-dropdown">
+        <button type="button" class="wf-drop-item active" data-nav="heists">
+          <span>السرقات والعمليات</span>
+          <span>⚔️</span>
+        </button>
+        <button type="button" class="wf-drop-item" data-nav="health">
+          <span>نظام الصحة</span>
+          <span>🏥</span>
+        </button>
+      </div>
+
+      <div class="wf-title-block">
+        <h1>سيرفر وينترفيل - نظام اللعب</h1>
+        <span id="wf-current-section-label">القسم الحالي: نظام السرقات والعمليات</span>
       </div>
     </div>
 
@@ -716,84 +943,876 @@
     </div>
   </header>
 
-  <main class="container">
-    <!-- شريط حالة الشخصية والحقيبة -->
-    <section id="statusPanel" class="panel status-panel hidden">
-      <div class="char-info">
-        <h2 id="charName">الشخصية المفعلة</h2>
-        <span id="charStatusBadge" class="badge">جاهز</span>
-      </div>
-      <div class="inv-preview">
-        <h3>أدوات الحقيبة الحالية</h3>
-        <div id="inventoryList" class="inv-tags"></div>
-      </div>
-    </section>
-
-    <!-- شبكة السرقات الخمس -->
-    <section class="heists-section">
-      <div class="section-head">
-        <h2>اختر العملية</h2>
-        <span class="hint">كل عملية تتكون من عدة مراحل متسلسلة وتتطلب أدوات محددة</span>
-      </div>
-      <div id="heistsGrid" class="heists-grid"></div>
-    </section>
-
-    <!-- قسم وضع التجربة التفاعلي -->
-    <section id="trial-heist-box" class="trial-box">
-      <div class="trial-header">
-        <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
-        <h2>تجربة نظام السرقات</h2>
-        <p>جرّب تهكير البصمات (10 بصمات)، القفل المتحرك، القفل الدائري الصعب، ترتيب الأرقام 12ث، المربعات الخضراء، والأحبال 20ث بدون خصم أدوات.</p>
-      </div>
-
-      <div class="trial-controls">
-        <select id="trial-heist-select">
-          <option value="valentine-bank">سرقة بنك فالنتين (بصمات + قفل متحرك + قفل دائري صعب + أرقام 12ث + ذاكرة + أحبال)</option>
-          <option value="armadillo-train">سطو قطار أرماديلو (بصمات + أحبال 20ث + قفل دائري صعب + قفل متحرك + أرقام 12ث + كسر)</option>
-        </select>
-
-        <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
-        <button id="btn-next-trial-step" type="button" disabled>المرحلة التالية</button>
-        <button id="btn-finish-trial" type="button" disabled>إنهاء التجربة</button>
-      </div>
-
-      <div id="trial-status" class="trial-status">الحالة: بانتظار بدء التجربة</div>
-
-      <!-- مسرح الميني جيم والأنيميشن -->
-      <div id="trial-arena" class="trial-arena" style="display:none;">
-        <div class="trial-progress-bar">
-          <div id="trial-progress-fill" class="trial-progress-fill"></div>
+  <main class="wf-container">
+    <!-- ==================== 1. قسم السرقات الكامل ==================== -->
+    <div id="section-heists" class="view-section">
+      <section id="statusPanel" class="panel status-panel hidden">
+        <div class="char-info">
+          <h2 id="charName">الشخصية المفعلة</h2>
+          <span id="charStatusBadge" class="badge">جاهز</span>
         </div>
-        <div id="trial-minigame-content"></div>
-      </div>
-    </section>
-
-    <!-- مسرح تنفيذ السرقة والأنيميشن الأساسي -->
-    <section id="heistStage" class="panel stage-panel hidden">
-      <div class="stage-header">
-        <div>
-          <span id="stageHeistTitle" class="stage-tag">العملية</span>
-          <h2 id="stageStepTitle">المرحلة 1</h2>
+        <div class="inv-preview">
+          <h3>أدوات الحقيبة الحالية</h3>
+          <div id="inventoryList" class="inv-tags"></div>
         </div>
-        <button id="abortHeistBtn" class="btn btn-danger-outline">انسحاب</button>
+      </section>
+
+      <section class="heists-section">
+        <div class="section-head">
+          <h2>اختر العملية</h2>
+          <span class="hint">كل عملية تتكون من عدة مراحل متسلسلة وتتطلب أدوات محددة</span>
+        </div>
+        <div id="heistsGrid" class="heists-grid"></div>
+      </section>
+
+      <section id="trial-heist-box" class="trial-box">
+        <div class="trial-header">
+          <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
+          <h2>تجربة نظام السرقات</h2>
+          <p>يشمل: تهكير البصمات (10 بصمات)، القفل المتحرك، القفل الدائري الصعب، ترتيب الأرقام 12ث، المربعات الخضراء المتغيرة، والأحبال 20ث.</p>
+        </div>
+
+        <div class="trial-controls">
+          <select id="trial-heist-select">
+            <option value="valentine-bank">سرقة بنك فالنتين (بصمات + قفل متحرك + قفل دائري صعب + أرقام 12ث + ذاكرة + أحبال)</option>
+            <option value="armadillo-train">سطو قطار أرماديلو (بصمات + أحبال 20ث + قفل دائري صعب + قفل متحرك + أرقام 12ث + كسر)</option>
+          </select>
+
+          <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
+          <button id="btn-next-trial-step" type="button" disabled>المرحلة التالية</button>
+          <button id="btn-finish-trial" type="button" disabled>إنهاء التجربة</button>
+        </div>
+
+        <div id="trial-status" class="trial-status">الحالة: بانتظار بدء التجربة</div>
+
+        <div id="trial-arena" class="trial-arena" style="display:none;">
+          <div class="trial-progress-bar">
+            <div id="trial-progress-fill" class="trial-progress-fill"></div>
+          </div>
+          <div id="trial-minigame-content"></div>
+        </div>
+      </section>
+
+      <section id="heistStage" class="panel stage-panel hidden">
+        <div class="stage-header">
+          <div>
+            <span id="stageHeistTitle" class="stage-tag">العملية</span>
+            <h2 id="stageStepTitle">المرحلة 1</h2>
+          </div>
+          <button id="abortHeistBtn" class="btn btn-danger-outline">انسحاب</button>
+        </div>
+        <div class="progress-track">
+          <div id="stageProgressFill" class="progress-fill"></div>
+        </div>
+        <p id="stageDesc" class="stage-desc"></p>
+        <div id="minigameViewport" class="minigame-viewport"></div>
+        <div id="stageFeedback" class="stage-feedback"></div>
+      </section>
+    </div>
+
+    <!-- ==================== 2. قسم نظام وزارة الصحة ==================== -->
+    <div id="section-health" class="view-section hidden">
+      <div class="moh-shell">
+        <div class="moh-header">
+          <div>
+            <h2>نظام وزارة الصحة — حكومة وينترفيل</h2>
+            <span style="font-size:13px;color:#9fb3c8;">البوابة الطبية الرسمية لإدارة البلاغات، المناوبات، والإنعاش الميداني</span>
+          </div>
+          <div id="moh-active-profile" class="moh-unit-badge">المسعف: غير مسجل | اليونت: —</div>
+        </div>
+
+        <div class="moh-nav">
+          <button id="btn-open-unit-modal" type="button" class="moh-tab-btn">1. تسجيل اسم و يونت</button>
+          <button type="button" class="moh-tab-btn active" data-moh-tab="tab-create-report">2. رفع تقرير</button>
+          <button type="button" class="moh-tab-btn" data-moh-tab="tab-reports-log">3. سجل التقارير</button>
+          <button type="button" class="moh-tab-btn" data-moh-tab="tab-duty-list">4. قائمة المتواجدين</button>
+          <button type="button" class="moh-tab-btn" data-moh-tab="tab-revive">5. الإنعاش والجراحة</button>
+        </div>
+
+        <div id="tab-create-report" class="moh-panel">
+          <h3 style="margin-top:0;color:#63b3ed;">استبيان رفع تقرير طبي جديد</h3>
+          <p style="font-size:13px;color:#a0aec0;">سيتم منح التقرير رقماً تسلسلياً تصاعدياً تلقائياً (الرقم القادم: <strong id="next-mr-preview" style="color:#68d391;">MR-0001</strong>)</p>
+
+          <form id="moh-report-form">
+            <div class="wf-field">
+              <label>عنوان التقرير الطبي</label>
+              <input id="rep-title" type="text" placeholder="مثال: إنعاش مصاب بطلق ناري في ساحة وينترفيل" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="wf-field">
+                <label>اسم المصاب / آيدي اللاعب</label>
+                <input id="rep-patient" type="text" placeholder="مثال: ID-1042 / فهد العتيبي" required />
+              </div>
+              <div class="wf-field">
+                <label>نوع الحالة / الإصابة</label>
+                <select id="rep-type">
+                  <option value="طلق ناري ونزيف حاد">طلق ناري ونزيف حاد</option>
+                  <option value="جرح قطعي عميق يحتاج تقطيب">جرح قطعي عميق يحتاج تقطيب</option>
+                  <option value="إغماء وتوقف نبض (إنعاش قلبي)">إغماء وتوقف نبض (إنعاش قلبي)</option>
+                  <option value="كسر مضاعف وحادث سير">كسر مضاعف وحادث سير</option>
+                </select>
+              </div>
+            </div>
+            <div class="wf-field">
+              <label>المسعف المباشر واليونت</label>
+              <input id="rep-medic" type="text" placeholder="يتم تعبئته تلقائياً بعد تسجيل الاسم واليونت" required />
+            </div>
+            <div class="wf-field">
+              <label>تفاصيل الإجراءات الطبية المنفذة</label>
+              <textarea id="rep-details" rows="3" placeholder="اكتب تفاصيل الفحص، إيقاف النزيف، تقطيب الجرح، والأدوية المعطاة..." required></textarea>
+            </div>
+            <button type="submit" class="btn-med-green">اعتماد ورفع التقرير الطبي</button>
+          </form>
+          <div id="rep-submit-msg" class="mini-feedback"></div>
+        </div>
+
+        <div id="tab-reports-log" class="moh-panel hidden">
+          <h3 style="margin-top:0;color:#63b3ed;">سجل التقارير الطبية المعتمدة</h3>
+          <div class="wf-field" style="display:flex;gap:8px;">
+            <input id="search-report-input" type="text" placeholder="ابحث برقم التقرير مثل: MR-0001 أو MR-0002 ..." />
+            <button id="btn-search-report" type="button" class="btn-med">بحث</button>
+          </div>
+
+          <div id="report-readonly-viewer" class="report-viewer-box hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="color:#63b3ed;">معاينة التقرير (وضع المشاهدة فقط — التعديل مغلق)</strong>
+              <span id="view-rep-code" class="report-code-tag">MR-0001</span>
+            </div>
+            <div class="wf-field">
+              <label>عنوان التقرير</label>
+              <input id="view-rep-title" type="text" readonly />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="wf-field">
+                <label>المصاب / الآيدي</label>
+                <input id="view-rep-patient" type="text" readonly />
+              </div>
+              <div class="wf-field">
+                <label>نوع الحالة</label>
+                <input id="view-rep-type" type="text" readonly />
+              </div>
+            </div>
+            <div class="wf-field">
+              <label>المسعف واليونت / وقت الرفع</label>
+              <input id="view-rep-medic" type="text" readonly />
+            </div>
+            <div class="wf-field">
+              <label>التفاصيل الطبية</label>
+              <textarea id="view-rep-details" rows="3" readonly></textarea>
+            </div>
+          </div>
+
+          <h4 style="margin:18px 0 8px;color:#cbd5e0;">جميع التقارير المرفوعة في النظام:</h4>
+          <div id="all-reports-container"></div>
+        </div>
+
+        <div id="tab-duty-list" class="moh-panel hidden">
+          <h3 style="margin-top:0;color:#63b3ed;">قائمة المسعفين المتواجدين في الميدان</h3>
+          <p style="font-size:13px;color:#a0aec0;">عند الضغط على تسجيل دخول يظهر اسمك واليونت المسجلان في القائمة، وعند تسجيل الخروج يتم إزالتك فوراً.</p>
+          <div style="display:flex;gap:10px;margin:12px 0;">
+            <button id="btn-duty-checkin" type="button" class="btn-med-green">تسجيل دخول للمناوبة</button>
+            <button id="btn-duty-checkout" type="button" class="btn-med-red">تسجيل خروج من المناوبة</button>
+          </div>
+          <div id="duty-feedback" class="mini-feedback"></div>
+          <div id="duty-roster-list" class="duty-list"></div>
+        </div>
+
+        <div id="tab-revive" class="moh-panel hidden">
+          <div class="ems-intro-card">
+            <h3 style="margin:0 0 8px;color:#63b3ed;">وحدة الإنعاش والتدخل الجراحي الميداني</h3>
+            <p style="margin:0 0 14px;font-size:13px;color:#cbd5e0;line-height:1.7;">
+              يُستخدم هذا النظام لفحص العلامات الحيوية للمصابين، تحديد مناطق النزيف والكسور والشظايا على مخطط الجسم، وإجراء الخطوات الجراحية الدقيقة (تقطيب الجروح، توصيل الشرايين المقطوعة، استخراج الرصاص، وصدمات الإنعاش) قبل نقل الحالة إلى المستشفى.
+            </p>
+            <button id="btn-start-revive-modal" type="button" class="btn-med-green">إنعاش</button>
+          </div>
+
+          <div id="ems-patient-workspace" class="hidden">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#161e29;padding:10px 14px;border-radius:10px;border:1px solid #32465e;">
+              <div>
+                <strong>المريض قيد الإنعاش:</strong> <span id="ems-target-id" style="color:#68d391;font-weight:800;">—</span>
+              </div>
+              <div id="ems-overall-status" style="font-size:13px;color:#f0c855;font-weight:700;">اضغط على الأعضاء المصابة باللون الأحمر لمعالجتها</div>
+            </div>
+
+            <div class="ems-body-system">
+              <div class="ems-col-box">
+                <div class="ems-col-title">تشخيص أعضاء الجسم (اضغط للعلاج)</div>
+                <div id="ems-parts-cards"></div>
+              </div>
+
+              <div class="ems-col-box human-svg-stage">
+                <div class="ems-col-title" style="width:100%;text-align:center;">مخطط جسم المصاب</div>
+                <svg viewBox="0 0 200 320" style="width:190px;height:290px;">
+                  <circle id="svg-part-head" class="human-zone" cx="100" cy="36" r="22" fill="#cbd5e0" />
+                  <rect id="svg-part-torso" class="human-zone" x="68" y="64" width="64" height="96" rx="14" fill="#cbd5e0" />
+                  <rect id="svg-part-rightArm" class="human-zone" x="38" y="68" width="22" height="88" rx="10" fill="#cbd5e0" />
+                  <rect id="svg-part-leftArm" class="human-zone" x="140" y="68" width="22" height="88" rx="10" fill="#cbd5e0" />
+                  <rect id="svg-part-rightLeg" class="human-zone" x="70" y="166" width="25" height="112" rx="10" fill="#cbd5e0" />
+                  <rect id="svg-part-leftLeg" class="human-zone" x="105" y="166" width="25" height="112" rx="10" fill="#cbd5e0" />
+                </svg>
+                <div style="font-size:12px;color:#a0aec0;margin-top:6px;">الأحمر: إصابة نشطة | الأخضر: تمت المعالجة</div>
+              </div>
+
+              <div class="ems-col-box">
+                <div class="ems-col-title">PATIENT LOG — سجل الإجراءات</div>
+                <div id="ems-patient-log" class="patient-log-box"></div>
+              </div>
+            </div>
+
+            <div id="ems-surgery-stage" class="surgery-box hidden"></div>
+          </div>
+        </div>
       </div>
-
-      <div class="progress-track">
-        <div id="stageProgressFill" class="progress-fill"></div>
-      </div>
-
-      <p id="stageDesc" class="stage-desc"></p>
-
-      <!-- منطقة اللعبة المصغرة والأنيميشن -->
-      <div id="minigameViewport" class="minigame-viewport"></div>
-
-      <div id="stageFeedback" class="stage-feedback"></div>
-    </section>
+    </div>
   </main>
+
+  <!-- الموديلات -->
+  <div id="modal-health-login" class="wf-modal-backdrop">
+    <div class="wf-modal-card">
+      <h3>بوابة الدخول — وزارة الصحة</h3>
+      <p>الوصول مقيد لمنسوبي وزارة الصحة في سيرفر وينترفيل فقط. أدخل البريد الرسمي وكلمة المرور.</p>
+      <div class="wf-field">
+        <label>البريد الإلكتروني الرسمي</label>
+        <input id="moh-login-email" type="email" placeholder="ministry.health@winterfell.gov" />
+      </div>
+      <div class="wf-field">
+        <label>كلمة المرور</label>
+        <input id="moh-login-pass" type="password" placeholder="••••••••••••••" />
+      </div>
+      <div id="moh-login-error" class="mini-feedback err-text"></div>
+      <div class="wf-modal-actions">
+        <button id="btn-cancel-moh-login" type="button" class="btn-med-ghost">إلغاء</button>
+        <button id="btn-submit-moh-login" type="button" class="btn-med">دخول النظام</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-unit-register" class="wf-modal-backdrop">
+    <div class="wf-modal-card">
+      <h3>تسجيل بيانات المسعف واليونت</h3>
+      <p>أدخل اسمك المعتمد ورقم اليونت ليظهر في التقارير وقائمة المتواجدين.</p>
+      <div class="wf-field">
+        <label>الاسم</label>
+        <input id="unit-medic-name" type="text" placeholder="مثال: د. خالد المنصور" />
+      </div>
+      <div class="wf-field">
+        <label>اليونت</label>
+        <input id="unit-medic-code" type="text" placeholder="مثال: EMS-104" />
+      </div>
+      <div class="wf-modal-actions">
+        <button id="btn-cancel-unit" type="button" class="btn-med-ghost">إلغاء</button>
+        <button id="btn-save-unit" type="button" class="btn-med-green">حفظ البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-revive-id" class="wf-modal-backdrop">
+    <div class="wf-modal-card">
+      <h3>بدء إجراء الإنعاش الميداني</h3>
+      <p>ضع آيدي العضو الذي تريد إنعاشه لبدء فحص الجسم وتحديد الإصابات.</p>
+      <div class="wf-field">
+        <label>آيدي العضو المصاب</label>
+        <input id="revive-member-id" type="text" placeholder="مثال: 4821" />
+      </div>
+      <div id="revive-id-err" class="mini-feedback err-text"></div>
+      <div class="wf-modal-actions">
+        <button id="btn-cancel-revive" type="button" class="btn-med-ghost">إلغاء</button>
+        <button id="btn-confirm-revive" type="button" class="btn-med-green">استكمال</button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
   <script>
     (function () {
+      const MOH_EMAIL = "ministry.health@winterfell.gov";
+      const MOH_PASS = "WH-MOH!26#MedCare";
+      let isHealthAuthenticated = false;
+
+      const menuToggleBtn = document.getElementById("wf-menu-toggle");
+      const dropdownMenu = document.getElementById("wf-dropdown-menu");
+      const navItems = Array.from(document.querySelectorAll(".wf-drop-item"));
+      const sectionHeists = document.getElementById("section-heists");
+      const sectionHealth = document.getElementById("section-health");
+      const currentSectionLabel = document.getElementById("wf-current-section-label");
+
+      const loginModal = document.getElementById("modal-health-login");
+      const loginEmailInput = document.getElementById("moh-login-email");
+      const loginPassInput = document.getElementById("moh-login-pass");
+      const loginErrEl = document.getElementById("moh-login-error");
+
+      menuToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle("open");
+      });
+
+      document.addEventListener("click", () => {
+        dropdownMenu.classList.remove("open");
+      });
+
+      function switchMainView(target) {
+        navItems.forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-nav") === target));
+        if (target === "heists") {
+          sectionHeists.classList.remove("hidden");
+          sectionHealth.classList.add("hidden");
+          currentSectionLabel.textContent = "القسم الحالي: نظام السرقات والعمليات";
+        } else {
+          sectionHeists.classList.add("hidden");
+          sectionHealth.classList.remove("hidden");
+          currentSectionLabel.textContent = "القسم الحالي: نظام وزارة الصحة";
+        }
+      }
+
+      navItems.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-nav");
+          dropdownMenu.classList.remove("open");
+          if (target === "heists") {
+            switchMainView("heists");
+          } else if (target === "health") {
+            if (isHealthAuthenticated) {
+              switchMainView("health");
+            } else {
+              loginErrEl.textContent = "";
+              loginEmailInput.value = "";
+              loginPassInput.value = "";
+              loginModal.classList.add("open");
+            }
+          }
+        });
+      });
+
+      document.getElementById("btn-cancel-moh-login").addEventListener("click", () => {
+        loginModal.classList.remove("open");
+      });
+
+      document.getElementById("btn-submit-moh-login").addEventListener("click", () => {
+        const emailVal = loginEmailInput.value.trim();
+        const passVal = loginPassInput.value.trim();
+        if (emailVal === MOH_EMAIL && passVal === MOH_PASS) {
+          isHealthAuthenticated = true;
+          loginModal.classList.remove("open");
+          switchMainView("health");
+        } else {
+          loginErrEl.textContent = "خطأ في البريد الإلكتروني أو كلمة المرور الخاصة بوزارة الصحة!";
+        }
+      });
+
+      let savedMedic = { name: "", unit: "" };
+      let dutyRoster = [
+        { name: "د. سارة العبدالله", unit: "EMS-101", since: "16:05" }
+      ];
+      let medicalReports = [
+        {
+          code: "MR-0001",
+          title: "إسعاف حالة إغماء وانخفاض ضغط",
+          patient: "ID-2091",
+          type: "إغماء وتوقف نبض (إنعاش قلبي)",
+          medic: "د. سارة العبدالله (EMS-101)",
+          details: "تم فحص العلامات الحيوية وإعطاء محلول وريدي واستقرت الحالة.",
+          createdAt: "2026-12-04 16:12"
+        }
+      ];
+
+      function getNextReportCode() {
+        const nextNum = medicalReports.length + 1;
+        return `MR-${String(nextNum).padStart(4, "0")}`;
+      }
+
+      const activeProfileBadge = document.getElementById("moh-active-profile");
+      const nextMrPreview = document.getElementById("next-mr-preview");
+      const repMedicInput = document.getElementById("rep-medic");
+
+      function updateMedicProfileUI() {
+        const label = savedMedic.name
+          ? `المسعف: ${savedMedic.name} | اليونت: ${savedMedic.unit}`
+          : "المسعف: غير مسجل | اليونت: —";
+        activeProfileBadge.textContent = label;
+        if (savedMedic.name) {
+          repMedicInput.value = `${savedMedic.name} (${savedMedic.unit})`;
+        }
+        nextMrPreview.textContent = getNextReportCode();
+      }
+      updateMedicProfileUI();
+
+      const mohTabs = Array.from(document.querySelectorAll(".moh-tab-btn[data-moh-tab]"));
+      const mohPanels = Array.from(document.querySelectorAll(".moh-panel"));
+      mohTabs.forEach(tabBtn => {
+        tabBtn.addEventListener("click", () => {
+          const targetId = tabBtn.getAttribute("data-moh-tab");
+          mohTabs.forEach(b => b.classList.remove("active"));
+          tabBtn.classList.add("active");
+          mohPanels.forEach(p => p.classList.toggle("hidden", p.id !== targetId));
+          if (targetId === "tab-reports-log") renderReportsList();
+          if (targetId === "tab-duty-list") renderDutyRoster();
+        });
+      });
+
+      const unitModal = document.getElementById("modal-unit-register");
+      document.getElementById("btn-open-unit-modal").addEventListener("click", () => {
+        document.getElementById("unit-medic-name").value = savedMedic.name;
+        document.getElementById("unit-medic-code").value = savedMedic.unit;
+        unitModal.classList.add("open");
+      });
+      document.getElementById("btn-cancel-unit").addEventListener("click", () => {
+        unitModal.classList.remove("open");
+      });
+      document.getElementById("btn-save-unit").addEventListener("click", () => {
+        const n = document.getElementById("unit-medic-name").value.trim();
+        const u = document.getElementById("unit-medic-code").value.trim();
+        if (!n || !u) return;
+        savedMedic = { name: n, unit: u };
+        updateMedicProfileUI();
+        unitModal.classList.remove("open");
+      });
+
+      document.getElementById("moh-report-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = getNextReportCode();
+        const newRep = {
+          code,
+          title: document.getElementById("rep-title").value.trim(),
+          patient: document.getElementById("rep-patient").value.trim(),
+          type: document.getElementById("rep-type").value,
+          medic: document.getElementById("rep-medic").value.trim(),
+          details: document.getElementById("rep-details").value.trim(),
+          createdAt: new Date().toLocaleString("ar-SA")
+        };
+        medicalReports.push(newRep);
+        e.target.reset();
+        updateMedicProfileUI();
+        const msg = document.getElementById("rep-submit-msg");
+        msg.className = "mini-feedback ok-text";
+        msg.textContent = `تم اعتماد التقرير بنجاح وحفظه برقم (${code})!`;
+      });
+
+      const readonlyViewer = document.getElementById("report-readonly-viewer");
+      function openReadonlyReport(rep) {
+        if (!rep) return;
+        readonlyViewer.classList.remove("hidden");
+        document.getElementById("view-rep-code").textContent = rep.code;
+        document.getElementById("view-rep-title").value = rep.title;
+        document.getElementById("view-rep-patient").value = rep.patient;
+        document.getElementById("view-rep-type").value = rep.type;
+        document.getElementById("view-rep-medic").value = `${rep.medic} — ${rep.createdAt}`;
+        document.getElementById("view-rep-details").value = rep.details;
+      }
+
+      function renderReportsList(filterCode = "") {
+        const container = document.getElementById("all-reports-container");
+        const q = filterCode.trim().toUpperCase();
+        const filtered = q
+          ? medicalReports.filter(r => r.code.toUpperCase().includes(q))
+          : medicalReports;
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div style="color:#ff6b5b;padding:10px;">لا يوجد تقرير مطابق للرقم (${filterCode}).</div>`;
+          readonlyViewer.classList.add("hidden");
+          return;
+        }
+
+        if (q && filtered.length > 0) {
+          openReadonlyReport(filtered[0]);
+        }
+
+        container.innerHTML = filtered
+          .slice()
+          .reverse()
+          .map(
+            r => `
+            <div class="report-list-item" data-rep-code="${r.code}">
+              <div>
+                <span class="report-code-tag">${r.code}</span>
+                <strong style="margin-inline-start:8px;">${r.title}</strong>
+                <div style="font-size:12px;color:#a0aec0;margin-top:4px;">المصاب: ${r.patient} | المسعف: ${r.medic}</div>
+              </div>
+              <span style="font-size:12px;color:#63b3ed;">معاينة 👁️</span>
+            </div>
+          `
+          )
+          .join("");
+
+        container.querySelectorAll(".report-list-item").forEach(row => {
+          row.addEventListener("click", () => {
+            const code = row.getAttribute("data-rep-code");
+            const found = medicalReports.find(item => item.code === code);
+            openReadonlyReport(found);
+          });
+        });
+      }
+
+      document.getElementById("btn-search-report").addEventListener("click", () => {
+        renderReportsList(document.getElementById("search-report-input").value);
+      });
+      document.getElementById("search-report-input").addEventListener("input", (e) => {
+        renderReportsList(e.target.value);
+      });
+
+      function renderDutyRoster() {
+        const listEl = document.getElementById("duty-roster-list");
+        if (dutyRoster.length === 0) {
+          listEl.innerHTML = `<div style="color:#a0aec0;">لا يوجد مسعفون مسجلون حالياً في الميدان.</div>`;
+          return;
+        }
+        listEl.innerHTML = dutyRoster
+          .map(
+            d => `
+            <div class="duty-row">
+              <div>
+                <strong style="color:#68d391;">● ${d.name}</strong>
+                <span style="margin-inline-start:10px;background:#1e293b;padding:2px 8px;border-radius:6px;font-size:12px;">اليونت: ${d.unit}</span>
+              </div>
+              <span style="font-size:12px;color:#a0aec0;">وقت الدخول: ${d.since}</span>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      document.getElementById("btn-duty-checkin").addEventListener("click", () => {
+        const fb = document.getElementById("duty-feedback");
+        if (!savedMedic.name || !savedMedic.unit) {
+          fb.className = "mini-feedback err-text";
+          fb.textContent = "يرجى أولاً الضغط على (تسجيل اسم و يونت) في الأعلى وحفظ بياناتك!";
+          return;
+        }
+        const exists = dutyRoster.some(d => d.name === savedMedic.name && d.unit === savedMedic.unit);
+        if (!exists) {
+          const now = new Date();
+          const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+          dutyRoster.push({ name: savedMedic.name, unit: savedMedic.unit, since: timeStr });
+        }
+        fb.className = "mini-feedback ok-text";
+        fb.textContent = `تم تسجيل دخول (${savedMedic.name} — ${savedMedic.unit}) في قائمة المتواجدين.`;
+        renderDutyRoster();
+      });
+
+      document.getElementById("btn-duty-checkout").addEventListener("click", () => {
+        const fb = document.getElementById("duty-feedback");
+        if (!savedMedic.name) {
+          fb.className = "mini-feedback warn-text";
+          fb.textContent = "لا يوجد اسم مسجل لتسجيل خروجه.";
+          return;
+        }
+        dutyRoster = dutyRoster.filter(d => !(d.name === savedMedic.name && d.unit === savedMedic.unit));
+        fb.className = "mini-feedback warn-text";
+        fb.textContent = `تم تسجيل خروج (${savedMedic.name}) وإزالته من قائمة المتواجدين.`;
+        renderDutyRoster();
+      });
+
+      const reviveModal = document.getElementById("modal-revive-id");
+      const reviveIdInput = document.getElementById("revive-member-id");
+      const reviveIdErr = document.getElementById("revive-id-err");
+      const emsWorkspace = document.getElementById("ems-patient-workspace");
+      const emsSurgeryStage = document.getElementById("ems-surgery-stage");
+
+      let currentPatientState = null;
+
+      function addPatientLog(text) {
+        const logBox = document.getElementById("ems-patient-log");
+        if (!logBox) return;
+        const now = new Date();
+        const ts = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+        logBox.innerHTML = `<div>[${ts}] ${text}</div>` + logBox.innerHTML;
+      }
+
+      function generateRandomInjuries() {
+        const allTemplates = [
+          { partKey: "head", partLabel: "Head — الرأس", injuryName: "جرح قطعي عميق في الجبهة (يحتاج تقطيب جراحي)", procedureType: "suture" },
+          { partKey: "torso", partLabel: "Torso — الصدر والجذع", injuryName: "نزيف نشط وانقطاع شريان رئيسي (يحتاج إيصال شريان لشريان)", procedureType: "vessels" },
+          { partKey: "rightArm", partLabel: "Right Arm — الذراع الأيمن", injuryName: "استقرار مقذوف رصاصي داخل العضلة (استخراج بالملقط)", procedureType: "bullet" },
+          { partKey: "leftLeg", partLabel: "Left Leg — الساق اليسرى", injuryName: "كسر مضاعف في عظمة الساق (تثبيت جبيرة)", procedureType: "splint" },
+          { partKey: "leftArm", partLabel: "Left Arm — الذراع الأيسر", injuryName: "تمزق سطحي يحتاج تقطيب 4 غرز", procedureType: "suture" }
+        ];
+        const chosen = shuffleArray(allTemplates).slice(0, 3);
+        const partsMap = {
+          head: { label: "Head — الرأس", injury: null, treated: true },
+          torso: { label: "Torso — الصدر والجذع", injury: null, treated: true },
+          rightArm: { label: "Right Arm — الذراع الأيمن", injury: null, treated: true },
+          leftArm: { label: "Left Arm — الذراع الأيسر", injury: null, treated: true },
+          rightLeg: { label: "Right Leg — الساق اليمنى", injury: null, treated: true },
+          leftLeg: { label: "Left Leg — الساق اليسرى", injury: null, treated: true }
+        };
+        chosen.forEach(item => {
+          partsMap[item.partKey] = {
+            label: item.partLabel,
+            injury: item.injuryName,
+            procedureType: item.procedureType,
+            treated: false
+          };
+        });
+        return partsMap;
+      }
+
+      function renderBodyInspection() {
+        if (!currentPatientState) return;
+        const cardsContainer = document.getElementById("ems-parts-cards");
+        const parts = currentPatientState.parts;
+        let remainingInjuries = 0;
+
+        cardsContainer.innerHTML = Object.keys(parts)
+          .map(key => {
+            const p = parts[key];
+            const svgEl = document.getElementById(`svg-part-${key}`);
+            if (p.injury && !p.treated) {
+              remainingInjuries += 1;
+              if (svgEl) svgEl.setAttribute("fill", "#e53e3e");
+            } else if (p.injury && p.treated) {
+              if (svgEl) svgEl.setAttribute("fill", "#38a169");
+            } else {
+              if (svgEl) svgEl.setAttribute("fill", "#cbd5e0");
+            }
+
+            const statusClass = p.injury ? (p.treated ? "treated" : "has-injury") : "";
+            const statusText = p.injury
+              ? p.treated
+                ? `✓ تمت معالجة: ${p.injury}`
+                : `⚠️ ${p.injury}`
+              : "No injuries — سليم";
+
+            return `
+              <div class="body-part-card ${statusClass}" data-body-key="${key}">
+                <div style="font-weight:800;font-size:13px;">${p.label}</div>
+                <div style="font-size:12px;color:${p.injury && !p.treated ? "#feb2b2" : "#a0aec0"};margin-top:3px;">${statusText}</div>
+              </div>
+            `;
+          })
+          .join("");
+
+        cardsContainer.querySelectorAll(".body-part-card").forEach(card => {
+          card.addEventListener("click", () => {
+            openSurgeryForPart(card.getAttribute("data-body-key"));
+          });
+        });
+
+        Object.keys(parts).forEach(key => {
+          const svgEl = document.getElementById(`svg-part-${key}`);
+          if (svgEl) svgEl.onclick = () => openSurgeryForPart(key);
+        });
+
+        const overallEl = document.getElementById("ems-overall-status");
+        if (remainingInjuries === 0) {
+          overallEl.innerHTML = `<span style="color:#68d391;">✓ جميع الإصابات عولجت! اضغط لإتمام إنعاش المريض:</span> <button id="btn-final-cpr" type="button" class="btn-med-green" style="padding:5px 12px;">إعطاء صدمة الإنعاش النهائية</button>`;
+          document.getElementById("btn-final-cpr").addEventListener("click", () => {
+            addPatientLog(`تم إنعاش العضو (ID: ${currentPatientState.memberId}) بنجاح واستعاد وعيه بالكامل!`);
+            overallEl.textContent = `✓ اكتمل إنعاش العضو (${currentPatientState.memberId}) بنجاح!`;
+            emsSurgeryStage.classList.add("hidden");
+          });
+        } else {
+          overallEl.textContent = `متبقي (${remainingInjuries}) إصابات نشطة — اضغط على العضو المصاب لبدء التدخل الجراحي`;
+        }
+      }
+
+      function completePartTreatment(partKey, logMessage) {
+        currentPatientState.parts[partKey].treated = true;
+        addPatientLog(logMessage);
+        emsSurgeryStage.innerHTML = `<div class="ok-text" style="font-weight:800;font-size:15px;">✓ ${logMessage}</div>`;
+        renderBodyInspection();
+      }
+
+      function openSurgeryForPart(partKey) {
+        const part = currentPatientState.parts[partKey];
+        if (!part || !part.injury) {
+          emsSurgeryStage.classList.remove("hidden");
+          emsSurgeryStage.innerHTML = `<div style="color:#a0aec0;">العضو (${part.label}) سليم ولا يحتاج إلى تدخل جراحي.</div>`;
+          return;
+        }
+        if (part.treated) {
+          emsSurgeryStage.classList.remove("hidden");
+          emsSurgeryStage.innerHTML = `<div class="ok-text">تمت معالجة (${part.label}) مسبقاً بنجاح.</div>`;
+          return;
+        }
+
+        emsSurgeryStage.classList.remove("hidden");
+
+        if (part.procedureType === "suture") {
+          let stitchesDone = [false, false, false, false];
+          let activeTopIdx = null;
+
+          emsSurgeryStage.innerHTML = `
+            <div style="font-weight:800;color:#f0c855;">SURGICAL SUTURING — تقطيب الجرح في (${part.label})</div>
+            <div style="font-size:13px;color:#cbd5e0;">اضغط على النقطة الصفراء العلوية ثم النقطة السفلية المقابلة لها لإغلاق الغرز الـ 4.</div>
+            <div class="skin-wound-stage">
+              <div class="wound-cut-line"></div>
+              ${[0, 1, 2, 3]
+                .map(
+                  i => `
+                <div class="suture-pair" style="left:${24 + i * 17}%;">
+                  <button type="button" class="suture-dot" data-st-top="${i}" title="نقطة علوية"></button>
+                  <div id="st-thread-${i}" class="suture-thread"></div>
+                  <button type="button" class="suture-dot" data-st-bot="${i}" title="نقطة سفلية"></button>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+            <div id="surgery-fb" class="mini-feedback warn-text">الغرز المكتملة: 0 / 4</div>
+          `;
+
+          const fb = document.getElementById("surgery-fb");
+          emsSurgeryStage.querySelectorAll("[data-st-top]").forEach(topBtn => {
+            topBtn.addEventListener("click", () => {
+              const idx = Number(topBtn.getAttribute("data-st-top"));
+              if (stitchesDone[idx]) return;
+              activeTopIdx = idx;
+              emsSurgeryStage.querySelectorAll("[data-st-top]").forEach(b => b.classList.remove("active"));
+              topBtn.classList.add("active");
+              fb.textContent = `تم تثبيت الإبرة في النقطة العلوية #${idx + 1} — اضغط الآن النقطة السفلية المقابلة!`;
+            });
+          });
+
+          emsSurgeryStage.querySelectorAll("[data-st-bot]").forEach(botBtn => {
+            botBtn.addEventListener("click", () => {
+              const idx = Number(botBtn.getAttribute("data-st-bot"));
+              if (stitchesDone[idx]) return;
+              if (activeTopIdx !== idx) {
+                fb.className = "mini-feedback err-text";
+                fb.textContent = "اختر النقطة العلوية المقابلة لنفس الغرزة أولاً!";
+                return;
+              }
+              stitchesDone[idx] = true;
+              activeTopIdx = null;
+              botBtn.classList.add("active");
+              document.getElementById(`st-thread-${idx}`).classList.add("stitched");
+              const count = stitchesDone.filter(Boolean).length;
+              fb.className = "mini-feedback ok-text";
+              fb.textContent = `تم شد الغرزة #${idx + 1}! الغرز المكتملة: ${count} / 4`;
+              if (count === 4) {
+                completePartTreatment(partKey, `تم إغلاق وتقطيب الجرح في (${part.label}) بالكامل (4 غرز).`);
+              }
+            });
+          });
+          return;
+        }
+
+        if (part.procedureType === "vessels") {
+          let arteryConnected = false;
+          let veinConnected = false;
+
+          emsSurgeryStage.innerHTML = `
+            <div style="font-weight:800;color:#f0c855;">HEMOSTASIS CONTROL — إيصال الشرايين والأوردة المقطوعة (${part.label})</div>
+            <div style="font-size:13px;color:#cbd5e0;">استخدم الملقط الجراحي لإيصال طرف الشريان الأحمر وطرف الوريد البنفسجي لإيقاف النزيف النشط.</div>
+            <div class="vessel-stage">
+              <div class="vessel-row">
+                <div class="vessel-tube vessel-artery">طرف الشريان الأيسر</div>
+                <button id="btn-connect-artery" type="button" class="vessel-gap-btn">إيصال شريان إلى شريان ✂️</button>
+                <div class="vessel-tube vessel-artery">طرف الشريان الأيمن</div>
+              </div>
+              <div class="vessel-row">
+                <div class="vessel-tube vessel-vein">طرف الوريد الأيسر</div>
+                <button id="btn-connect-vein" type="button" class="vessel-gap-btn">إيصال وريد إلى وريد ✂️</button>
+                <div class="vessel-tube vessel-vein">طرف الوريد الأيمن</div>
+              </div>
+            </div>
+            <div id="surgery-fb" class="mini-feedback warn-text">بانتظار ربط الشريان والوريد لإيقاف النزيف...</div>
+          `;
+
+          const fb = document.getElementById("surgery-fb");
+          const btnArt = document.getElementById("btn-connect-artery");
+          const btnVein = document.getElementById("btn-connect-vein");
+
+          btnArt.addEventListener("click", () => {
+            arteryConnected = true;
+            btnArt.classList.add("connected");
+            btnArt.textContent = "✓ تم توصيل الشريان";
+            if (arteryConnected && veinConnected) {
+              completePartTreatment(partKey, `تم إيصال الشرايين والأوردة وإيقاف النزيف النشط في (${part.label}).`);
+            } else {
+              fb.textContent = "تم ربط الشريان! قم الآن بإيصال الوريد السفلي.";
+            }
+          });
+
+          btnVein.addEventListener("click", () => {
+            veinConnected = true;
+            btnVein.classList.add("connected");
+            btnVein.textContent = "✓ تم توصيل الوريد";
+            if (arteryConnected && veinConnected) {
+              completePartTreatment(partKey, `تم إيصال الشرايين والأوردة وإيقاف النزيف النشط في (${part.label}).`);
+            } else {
+              fb.textContent = "تم ربط الوريد! قم الآن بإيصال الشريان العلوي.";
+            }
+          });
+          return;
+        }
+
+        if (part.procedureType === "bullet") {
+          let extracted = 0;
+          emsSurgeryStage.innerHTML = `
+            <div style="font-weight:800;color:#f0c855;">BULLET EXTRACTION — استخراج الشظايا والرصاص (${part.label})</div>
+            <div style="font-size:13px;color:#cbd5e0;">اضغط لسحب المقذوف الرصاصي بالملقط الجراحي بحذر دون تمزيق الأنسجة.</div>
+            <div style="margin:14px 0;display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn-med bullet-shard">استخراج الشظية #1 🎯</button>
+              <button type="button" class="btn-med bullet-shard">استخراج المقذوف الرئيسي 🎯</button>
+              <button type="button" class="btn-med bullet-shard">تطهير وتعقيم التجويف 🧴</button>
+            </div>
+            <div id="surgery-fb" class="mini-feedback warn-text">الخطوات المنجزة: 0 / 3</div>
+          `;
+          const fb = document.getElementById("surgery-fb");
+          emsSurgeryStage.querySelectorAll(".bullet-shard").forEach(btn => {
+            btn.addEventListener("click", () => {
+              if (btn.disabled) return;
+              btn.disabled = true;
+              btn.style.background = "#2f855a";
+              extracted += 1;
+              fb.textContent = `الخطوات المنجزة: ${extracted} / 3`;
+              if (extracted === 3) {
+                completePartTreatment(partKey, `تم استخراج الرصاص وتعقيم الإصابة في (${part.label}).`);
+              }
+            });
+          });
+          return;
+        }
+
+        let splintProgress = 0;
+        emsSurgeryStage.innerHTML = `
+          <div style="font-weight:800;color:#f0c855;">ORTHOPEDIC SPLINT — ردّ وتثبيت الكسر (${part.label})</div>
+          <div style="font-size:13px;color:#cbd5e0;">اضغط بشكل متتابع لرد العظمة المكسورة ولف الجبيرة الطبية حتى 100%.</div>
+          <div class="breach-bar-wrap">
+            <div id="splint-fill" class="breach-bar-fill"></div>
+          </div>
+          <button id="btn-apply-splint" type="button" class="btn-med-green">تثبيت الجبيرة (0%)</button>
+        `;
+        const fill = document.getElementById("splint-fill");
+        const btnSplint = document.getElementById("btn-apply-splint");
+        btnSplint.addEventListener("click", () => {
+          splintProgress = Math.min(100, splintProgress + 25);
+          fill.style.width = `${splintProgress}%`;
+          btnSplint.textContent = `تثبيت الجبيرة (${splintProgress}%)`;
+          if (splintProgress >= 100) {
+            completePartTreatment(partKey, `تم رد الكسر وتثبيت الجبيرة بنجاح في (${part.label}).`);
+          }
+        });
+      }
+
+      document.getElementById("btn-start-revive-modal").addEventListener("click", () => {
+        reviveIdErr.textContent = "";
+        reviveIdInput.value = "";
+        reviveModal.classList.add("open");
+      });
+
+      document.getElementById("btn-cancel-revive").addEventListener("click", () => {
+        reviveModal.classList.remove("open");
+      });
+
+      document.getElementById("btn-confirm-revive").addEventListener("click", () => {
+        const memberId = reviveIdInput.value.trim();
+        if (!memberId) {
+          reviveIdErr.textContent = "يرجى إدخال آيدي العضو المصاب أولاً!";
+          return;
+        }
+        reviveModal.classList.remove("open");
+        currentPatientState = {
+          memberId,
+          parts: generateRandomInjuries()
+        };
+        document.getElementById("ems-target-id").textContent = `ID-${memberId}`;
+        document.getElementById("ems-patient-log").innerHTML = "";
+        emsSurgeryStage.classList.add("hidden");
+        emsWorkspace.classList.remove("hidden");
+        addPatientLog(`تم فتح ملف الإنعاش للعضو (ID-${memberId}) وفحص العلامات الحيوية.`);
+        renderBodyInspection();
+      });
+
       const selectEl = document.getElementById("trial-heist-select");
       const startBtn = document.getElementById("btn-start-trial");
       const nextBtn = document.getElementById("btn-next-trial-step");
@@ -802,8 +1821,6 @@
       const arenaEl = document.getElementById("trial-arena");
       const progressFillEl = document.getElementById("trial-progress-fill");
       const minigameContentEl = document.getElementById("trial-minigame-content");
-
-      if (!selectEl || !startBtn || !nextBtn || !finishBtn || !statusEl || !arenaEl) return;
 
       let activeRun = null;
       let animTimer = null;
@@ -818,95 +1835,28 @@
         return copy;
       }
 
-      // 10 بصمات متنوعة ومختلفة (كل بصمة مكونة من 3 أجزاء مميزة في الأعلى والوسط والأسفل)
       const FINGERPRINT_PROFILES = [
-        {
-          id: "FP-01",
-          name: "بصمة القوس المزدوج",
-          topPaths: ["M22,42 Q50,10 78,42", "M28,46 Q50,20 72,46", "M35,50 Q50,30 65,50"],
-          midPaths: ["M18,62 Q45,48 52,72", "M54,72 Q62,48 82,62", "M26,68 Q48,58 74,68"],
-          botPaths: ["M22,82 Q50,74 78,82", "M28,90 Q50,84 72,90", "M36,96 Q50,92 64,96"]
-        },
-        {
-          id: "FP-02",
-          name: "بصمة الدوامة المركزية",
-          topPaths: ["M25,38 C32,14 68,14 75,38", "M32,42 C38,24 62,24 68,42", "M40,46 C44,34 56,34 60,46"],
-          midPaths: ["M20,60 C20,44 80,44 80,60", "M30,60 C30,50 70,50 70,60", "M42,60 A8,8 0 1,1 58,60"],
-          botPaths: ["M24,78 C36,92 64,92 76,78", "M32,84 C42,96 58,96 68,84", "M20,70 Q50,84 80,70"]
-        },
-        {
-          id: "FP-03",
-          name: "بصمة الانحراف الأيمن",
-          topPaths: ["M20,44 Q42,12 76,30", "M26,48 Q46,20 74,38", "M34,52 Q48,30 70,44"],
-          midPaths: ["M18,64 L54,52 L82,66", "M22,72 L54,60 L78,74", "M30,78 L54,68 L72,80"],
-          botPaths: ["M24,88 Q54,76 80,90", "M32,94 Q54,84 74,96", "M40,98 L66,94"]
-        },
-        {
-          id: "FP-04",
-          name: "بصمة العقدة الحادة",
-          topPaths: ["M22,40 L50,16 L78,40", "M28,45 L50,25 L72,45", "M35,50 L50,35 L65,50"],
-          midPaths: ["M20,62 Q36,52 50,64 Q64,52 80,62", "M24,70 Q50,56 76,70", "M32,76 Q50,66 68,76"],
-          botPaths: ["M22,86 L50,78 L78,86", "M28,93 L50,86 L72,93", "M38,98 L62,98"]
-        },
-        {
-          id: "FP-05",
-          name: "بصمة الموجة المتدرجة",
-          topPaths: ["M20,36 Q38,16 54,32 T80,34", "M24,43 Q40,24 56,39 T78,42", "M30,49 Q44,34 58,46 T74,49"],
-          midPaths: ["M18,60 Q48,46 82,60", "M22,67 Q48,54 78,67", "M26,74 Q48,62 74,74"],
-          botPaths: ["M22,84 C38,76 62,94 78,84", "M28,91 C42,84 58,98 72,91", "M36,96 L64,95"]
-        },
-        {
-          id: "FP-06",
-          name: "بصمة الحلقة المائلة",
-          topPaths: ["M24,46 C20,18 66,12 76,36", "M30,48 C28,26 62,22 70,42", "M38,50 C38,36 56,34 62,46"],
-          midPaths: ["M20,62 C36,50 64,74 80,58", "M22,70 C38,58 62,80 78,66", "M28,76 Q50,70 72,74"],
-          botPaths: ["M24,86 Q44,96 76,82", "M30,92 Q48,100 70,89", "M38,97 L62,95"]
-        },
-        {
-          id: "FP-07",
-          name: "بصمة الانشطار السفلي",
-          topPaths: ["M22,40 Q50,12 78,40", "M28,45 Q50,22 72,45", "M34,50 Q50,32 66,50"],
-          midPaths: ["M18,62 L46,56 L46,76", "M82,62 L54,56 L54,76", "M26,70 L42,66 M74,70 L58,66"],
-          botPaths: ["M22,84 L44,80 M56,80 L78,84", "M26,91 L44,88 M56,88 L74,91", "M32,97 L68,97"]
-        },
-        {
-          id: "FP-08",
-          name: "بصمة القوس العكسي",
-          topPaths: ["M20,30 Q50,46 80,30", "M24,22 Q50,38 76,22", "M30,15 Q50,28 70,15"],
-          midPaths: ["M18,56 Q50,42 82,56", "M22,64 Q50,52 78,64", "M26,72 Q50,62 74,72"],
-          botPaths: ["M22,84 Q50,96 78,84", "M28,90 Q50,100 72,90", "M36,95 L64,95"]
-        },
-        {
-          id: "FP-09",
-          name: "بصمة الشبكة الحلزونية",
-          topPaths: ["M24,42 A26,22 0 1,1 76,42", "M31,44 A19,16 0 1,1 69,44", "M38,46 A12,10 0 1,1 62,46"],
-          midPaths: ["M20,58 Q36,68 50,58 T80,58", "M22,66 Q38,76 52,66 T78,66", "M28,74 Q50,66 72,74"],
-          botPaths: ["M24,84 Q50,76 76,84", "M30,91 Q50,84 70,91", "M36,97 Q50,92 64,97"]
-        },
-        {
-          id: "FP-10",
-          name: "بصمة الختم الملكي",
-          topPaths: ["M20,44 L36,20 L50,30 L64,20 L80,44", "M28,47 L50,28 L72,47", "M36,51 L50,38 L64,51"],
-          midPaths: ["M18,60 H82", "M22,68 Q50,58 78,68", "M26,75 Q50,66 74,75"],
-          botPaths: ["M22,85 Q50,95 78,85", "M30,92 H70", "M38,97 H62"]
-        }
+        { id: "FP-01", name: "بصمة القوس المزدوج", topPaths: ["M22,42 Q50,10 78,42", "M28,46 Q50,20 72,46", "M35,50 Q50,30 65,50"], midPaths: ["M18,62 Q45,48 52,72", "M54,72 Q62,48 82,62", "M26,68 Q48,58 74,68"], botPaths: ["M22,82 Q50,74 78,82", "M28,90 Q50,84 72,90", "M36,96 Q50,92 64,96"] },
+        { id: "FP-02", name: "بصمة الدوامة المركزية", topPaths: ["M25,38 C32,14 68,14 75,38", "M32,42 C38,24 62,24 68,42", "M40,46 C44,34 56,34 60,46"], midPaths: ["M20,60 C20,44 80,44 80,60", "M30,60 C30,50 70,50 70,60", "M42,60 A8,8 0 1,1 58,60"], botPaths: ["M24,78 C36,92 64,92 76,78", "M32,84 C42,96 58,96 68,84", "M20,70 Q50,84 80,70"] },
+        { id: "FP-03", name: "بصمة الانحراف الأيمن", topPaths: ["M20,44 Q42,12 76,30", "M26,48 Q46,20 74,38", "M34,52 Q48,30 70,44"], midPaths: ["M18,64 L54,52 L82,66", "M22,72 L54,60 L78,74", "M30,78 L54,68 L72,80"], botPaths: ["M24,88 Q54,76 80,90", "M32,94 Q54,84 74,96", "M40,98 L66,94"] },
+        { id: "FP-04", name: "بصمة العقدة الحادة", topPaths: ["M22,40 L50,16 L78,40", "M28,45 L50,25 L72,45", "M35,50 L50,35 L65,50"], midPaths: ["M20,62 Q36,52 50,64 Q64,52 80,62", "M24,70 Q50,56 76,70", "M32,76 Q50,66 68,76"], botPaths: ["M22,86 L50,78 L78,86", "M28,93 L50,86 L72,93", "M38,98 L62,98"] },
+        { id: "FP-05", name: "بصمة الموجة المتدرجة", topPaths: ["M20,36 Q38,16 54,32 T80,34", "M24,43 Q40,24 56,39 T78,42", "M30,49 Q44,34 58,46 T74,49"], midPaths: ["M18,60 Q48,46 82,60", "M22,67 Q48,54 78,67", "M26,74 Q48,62 74,74"], botPaths: ["M22,84 C38,76 62,94 78,84", "M28,91 C42,84 58,98 72,91", "M36,96 L64,95"] },
+        { id: "FP-06", name: "بصمة الحلقة المائلة", topPaths: ["M24,46 C20,18 66,12 76,36", "M30,48 C28,26 62,22 70,42", "M38,50 C38,36 56,34 62,46"], midPaths: ["M20,62 C36,50 64,74 80,58", "M22,70 C38,58 62,80 78,66", "M28,76 Q50,70 72,74"], botPaths: ["M24,86 Q44,96 76,82", "M30,92 Q48,100 70,89", "M38,97 L62,95"] },
+        { id: "FP-07", name: "بصمة الانشطار السفلي", topPaths: ["M22,40 Q50,12 78,40", "M28,45 Q50,22 72,45", "M34,50 Q50,32 66,50"], midPaths: ["M18,62 L46,56 L46,76", "M82,62 L54,56 L54,76", "M26,70 L42,66 M74,70 L58,66"], botPaths: ["M22,84 L44,80 M56,80 L78,84", "M26,91 L44,88 M56,88 L74,91", "M32,97 L68,97"] },
+        { id: "FP-08", name: "بصمة القوس العكسي", topPaths: ["M20,30 Q50,46 80,30", "M24,22 Q50,38 76,22", "M30,15 Q50,28 70,15"], midPaths: ["M18,56 Q50,42 82,56", "M22,64 Q50,52 78,64", "M26,72 Q50,62 74,72"], botPaths: ["M22,84 Q50,96 78,84", "M28,90 Q50,100 72,90", "M36,95 L64,95"] },
+        { id: "FP-09", name: "بصمة الشبكة الحلزونية", topPaths: ["M24,42 A26,22 0 1,1 76,42", "M31,44 A19,16 0 1,1 69,44", "M38,46 A12,10 0 1,1 62,46"], midPaths: ["M20,58 Q36,68 50,58 T80,58", "M22,66 Q38,76 52,66 T78,66", "M28,74 Q50,66 72,74"], botPaths: ["M24,84 Q50,76 76,84", "M30,91 Q50,84 70,91", "M36,97 Q50,92 64,97"] },
+        { id: "FP-10", name: "بصمة الختم الملكي", topPaths: ["M20,44 L36,20 L50,30 L64,20 L80,44", "M28,47 L50,28 L72,47", "M36,51 L50,38 L64,51"], midPaths: ["M18,60 H82", "M22,68 Q50,58 78,68", "M26,75 Q50,66 74,75"], botPaths: ["M22,85 Q50,95 78,85", "M30,92 H70", "M38,97 H62"] }
       ];
 
       function buildFingerprintSVG(topPaths, midPaths, botPaths, strokeColor = "#9ad8ba") {
-        const renderGroup = (paths, yOffset = 0) =>
-          (paths || [])
-            .map(
-              d =>
-                `<path d="${d}" transform="translate(0, ${yOffset})" fill="none" stroke="${strokeColor}" stroke-width="3.2" stroke-linecap="round" />`
-            )
-            .join("");
-
+        const renderGroup = (paths) =>
+          (paths || []).map(d => `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="3.2" stroke-linecap="round" />`).join("");
         return `
           <svg viewBox="0 0 100 110" class="fp-target-svg">
             <rect x="6" y="4" width="88" height="102" rx="44" fill="none" stroke="rgba(154,216,186,0.16)" stroke-width="1.5" stroke-dasharray="4 3" />
-            ${renderGroup(topPaths, 0)}
-            ${renderGroup(midPaths, 0)}
-            ${renderGroup(botPaths, 0)}
+            ${renderGroup(topPaths)}
+            ${renderGroup(midPaths)}
+            ${renderGroup(botPaths)}
           </svg>
         `;
       }
@@ -914,41 +1864,10 @@
       function buildPartThumbnailSVG(paths, viewBoxY, strokeColor = "#d9f7e8") {
         return `
           <svg viewBox="12 ${viewBoxY} 76 36" style="width:100%;height:100%;">
-            ${paths
-              .map(
-                d =>
-                  `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="3.6" stroke-linecap="round" />`
-              )
-              .join("")}
+            ${paths.map(d => `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="3.6" stroke-linecap="round" />`).join("")}
           </svg>
         `;
       }
-
-      const BASE_HACK_CODES = [
-        "1885-A7X9", "1885-K4M2", "1885-R8Z1", "1885-Q6B5", "1885-V3N9", "1885-L7P4",
-        "1885-W2D8", "1885-H5C6", "1885-T9F3", "1885-J1G7", "1885-Y8S2", "1885-E4K9",
-        "0x9F4A", "0x3B8C", "0x7E1D", "0x5A6F", "0xC209", "0x8D44", "0x6F12", "0xA93E",
-        "0x4E77", "0x1C9B", "0xD52A", "0x2F80", "RDR-8842", "RDR-5190", "RDR-3074", "RDR-9921",
-        "RDR-6418", "RDR-2753", "RDR-7309", "RDR-4165", "RDR-1098", "RDR-8532", "RDR-4920", "RDR-6784",
-        "VAULT-901", "VAULT-442", "VAULT-778", "VAULT-129", "VAULT-635", "VAULT-880", "VAULT-314", "VAULT-557",
-        "TRN-1885A", "TRN-1885B", "TRN-1885C", "TRN-1885D", "TRN-1885E", "TRN-1885F", "TRN-1885G", "TRN-1885H",
-        "SEC-X01", "SEC-X02", "SEC-X03", "SEC-X04", "SEC-X05", "SEC-X06", "SEC-X07", "SEC-X08",
-        "SEC-X09", "SEC-X10", "SEC-X11", "SEC-X12", "SEC-Y21", "SEC-Y22", "SEC-Y23", "SEC-Y24",
-        "KEY-771A", "KEY-882B", "KEY-993C", "KEY-114D", "KEY-225E", "KEY-336F", "KEY-447G", "KEY-558H",
-        "CODE-4091", "CODE-5102", "CODE-6213", "CODE-7324", "CODE-8435", "CODE-9546", "CODE-1657", "CODE-2768",
-        "LOCK-A11", "LOCK-B22", "LOCK-C33", "LOCK-D44", "LOCK-E55", "LOCK-F66", "LOCK-G77", "LOCK-H88",
-        "NODE-9001", "NODE-9002", "NODE-9003", "NODE-9004", "NODE-9005", "NODE-9006", "NODE-9007", "NODE-9008",
-        "SAFE-301", "SAFE-302", "SAFE-303", "SAFE-304", "SAFE-305", "SAFE-306", "SAFE-307", "SAFE-308",
-        "BRK-701X", "BRK-702X", "BRK-703X", "BRK-704X", "BRK-705X", "BRK-706X", "BRK-707X", "BRK-708X"
-      ];
-
-      const EXTRA_CODES = [];
-      const prefixes = ["RDR", "VLT", "TRN", "COD", "SYS", "KEY", "HEX", "ARC"];
-      for (let i = 1000; i < 1240; i += 4) {
-        const p = prefixes[i % prefixes.length];
-        EXTRA_CODES.push(`${p}-${i}-${(i * 7) % 99}`);
-      }
-      const MASSIVE_HACK_CODES = Array.from(new Set([...BASE_HACK_CODES, ...EXTRA_CODES]));
 
       const ROPE_SHAPES = [
         { name: "مثلث إغلاق (3 حبال)", minLines: 3, minNodes: 3 },
@@ -1006,27 +1925,21 @@
         arenaEl.style.display = "block";
         progressFillEl.style.width = `${Math.round(((index + 1) / total) * 100)}%`;
 
-        // 0. نظام تهكير البصمات (10 بصمات متنوعة + اختيار 3 خيارات فقط من اليسار لمطابقة اليمين)
         if (stage.type === "fingerprint") {
           const targetFp = FINGERPRINT_PROFILES[Math.floor(Math.random() * FINGERPRINT_PROFILES.length)];
           const otherFps = shuffleArray(FINGERPRINT_PROFILES.filter(fp => fp.id !== targetFp.id));
-
-          // 3 أجزاء صحيحة من البصمة المستهدفة (علوي، أوسط، سفلي)
           const correctParts = [
-            { uid: "c-top", isCorrect: true, slot: "top", paths: targetFp.topPaths, viewBoxY: 12 },
-            { uid: "c-mid", isCorrect: true, slot: "mid", paths: targetFp.midPaths, viewBoxY: 44 },
-            { uid: "c-bot", isCorrect: true, slot: "bot", paths: targetFp.botPaths, viewBoxY: 72 }
+            { uid: "c-top", isCorrect: true, paths: targetFp.topPaths, viewBoxY: 12 },
+            { uid: "c-mid", isCorrect: true, paths: targetFp.midPaths, viewBoxY: 44 },
+            { uid: "c-bot", isCorrect: true, paths: targetFp.botPaths, viewBoxY: 72 }
           ];
-
-          // 5 أجزاء تمويهية من بصمات أخرى ليصبح المجموع 8 خيارات على اليسار
           const decoyParts = [
-            { uid: "d-1", isCorrect: false, slot: "top", paths: otherFps[0].topPaths, viewBoxY: 12 },
-            { uid: "d-2", isCorrect: false, slot: "mid", paths: otherFps[1].midPaths, viewBoxY: 44 },
-            { uid: "d-3", isCorrect: false, slot: "bot", paths: otherFps[2].botPaths, viewBoxY: 72 },
-            { uid: "d-4", isCorrect: false, slot: "top", paths: otherFps[3].topPaths, viewBoxY: 12 },
-            { uid: "d-5", isCorrect: false, slot: "mid", paths: otherFps[4].midPaths, viewBoxY: 44 }
+            { uid: "d-1", isCorrect: false, paths: otherFps[0].topPaths, viewBoxY: 12 },
+            { uid: "d-2", isCorrect: false, paths: otherFps[1].midPaths, viewBoxY: 44 },
+            { uid: "d-3", isCorrect: false, paths: otherFps[2].botPaths, viewBoxY: 72 },
+            { uid: "d-4", isCorrect: false, paths: otherFps[3].topPaths, viewBoxY: 12 },
+            { uid: "d-5", isCorrect: false, paths: otherFps[4].midPaths, viewBoxY: 44 }
           ];
-
           const allEightComponents = shuffleArray([...correctParts, ...decoyParts]);
           let selectedUids = [];
           let attemptsLeft = 3;
@@ -1036,35 +1949,22 @@
             <div class="mini-sub">${stage.desc}</div>
             <div class="fp-terminal">
               <div class="fp-topbar">
-                <span>CLONE TARGET: <strong>${targetFp.id}</strong> (10 بصمات في النظام)</span>
+                <span>CLONE TARGET: <strong>${targetFp.id}</strong> (10 بصمات)</span>
                 <span id="fp-attempts-label" class="fp-clock">المحاولات: ${attemptsLeft} / 3</span>
               </div>
               <div class="fp-workspace">
-                <!-- الجهة اليسرى: 8 أجزاء يختار منها 3 فقط -->
                 <div class="fp-panel-box">
                   <div class="fp-panel-label">COMPONENTS (اختر 3 أجزاء فقط)</div>
-                  <div id="fp-comp-grid" class="fp-components-grid">
-                    ${allEightComponents
-                      .map(
-                        item => `
-                      <button type="button" class="fp-comp-btn" data-uid="${item.uid}" title="جزء بصمة">
-                        ${buildPartThumbnailSVG(item.paths, item.viewBoxY)}
-                      </button>
-                    `
-                      )
-                      .join("")}
+                  <div class="fp-components-grid">
+                    ${allEightComponents.map(item => `<button type="button" class="fp-comp-btn" data-uid="${item.uid}">${buildPartThumbnailSVG(item.paths, item.viewBoxY)}</button>`).join("")}
                   </div>
                 </div>
-
-                <!-- الجهة اليمنى: البصمة المستهدفة الكاملة + خانات التركيب الثلاث -->
                 <div class="fp-panel-box">
                   <div class="fp-panel-label">CLONE TARGET (البصمة المطلوبة)</div>
-                  <div class="fp-target-view">
-                    ${buildFingerprintSVG(targetFp.topPaths, targetFp.midPaths, targetFp.botPaths, "#9ad8ba")}
-                  </div>
+                  <div class="fp-target-view">${buildFingerprintSVG(targetFp.topPaths, targetFp.midPaths, targetFp.botPaths)}</div>
                   <div>
-                    <div class="fp-panel-label" style="margin-top:10px;margin-bottom:4px;">DECYPHERED SIGNALS (3 / 3)</div>
-                    <div id="fp-slots" class="fp-slots-row">
+                    <div class="fp-panel-label" style="margin-top:8px;">DECYPHERED SIGNALS (3 / 3)</div>
+                    <div class="fp-slots-row">
                       <div class="fp-slot"></div>
                       <div class="fp-slot"></div>
                       <div class="fp-slot"></div>
@@ -1083,31 +1983,21 @@
           const compBtns = Array.from(minigameContentEl.querySelectorAll(".fp-comp-btn"));
           const slotEls = Array.from(minigameContentEl.querySelectorAll(".fp-slot"));
           const verifyBtn = document.getElementById("btn-verify-fp");
-          const newFpBtn = document.getElementById("btn-new-fp");
           const attemptsLabel = document.getElementById("fp-attempts-label");
           const fb = document.getElementById("mini-feedback");
 
-          function refreshFpSelectionUI() {
-            compBtns.forEach(btn => {
-              const uid = btn.getAttribute("data-uid");
-              btn.classList.toggle("picked", selectedUids.includes(uid));
-            });
-
+          function refreshFpUI() {
+            compBtns.forEach(b => b.classList.toggle("picked", selectedUids.includes(b.getAttribute("data-uid"))));
             slotEls.forEach((slotEl, i) => {
               const uid = selectedUids[i];
-              if (!uid) {
-                slotEl.classList.remove("filled");
-                slotEl.innerHTML = "";
-              } else {
+              if (!uid) { slotEl.classList.remove("filled"); slotEl.innerHTML = ""; }
+              else {
                 const part = allEightComponents.find(p => p.uid === uid);
                 slotEl.classList.add("filled");
                 slotEl.innerHTML = part ? buildPartThumbnailSVG(part.paths, part.viewBoxY, "#2ecc71") : "";
               }
             });
-
-            if (verifyBtn) {
-              verifyBtn.textContent = `تأكيد تطابق البصمة (${selectedUids.length}/3)`;
-            }
+            verifyBtn.textContent = `تأكيد تطابق البصمة (${selectedUids.length}/3)`;
           }
 
           compBtns.forEach(btn => {
@@ -1116,69 +2006,51 @@
               const uid = btn.getAttribute("data-uid");
               if (selectedUids.includes(uid)) {
                 selectedUids = selectedUids.filter(id => id !== uid);
-                refreshFpSelectionUI();
+                refreshFpUI();
                 return;
               }
               if (selectedUids.length >= 3) {
-                if (fb) {
-                  fb.className = "mini-feedback warn-text";
-                  fb.textContent = "مسموح باختيار 3 أجزاء فقط! ألغِ تحديد أحد الأجزاء أو اضغط (تأكيد تطابق البصمة).";
-                }
+                fb.className = "mini-feedback warn-text";
+                fb.textContent = "مسموح باختيار 3 أجزاء فقط!";
                 return;
               }
               selectedUids.push(uid);
-              refreshFpSelectionUI();
+              refreshFpUI();
             });
           });
 
-          if (verifyBtn) {
-            verifyBtn.addEventListener("click", () => {
-              if (stepCompleted) return;
-              if (selectedUids.length !== 3) {
-                if (fb) {
-                  fb.className = "mini-feedback warn-text";
-                  fb.textContent = "يجب اختيار 3 أجزاء بالضبط من اليسار قبل التأكيد!";
-                }
-                return;
-              }
-
-              const chosenParts = selectedUids.map(uid => allEightComponents.find(p => p.uid === uid));
-              const allCorrect = chosenParts.every(p => p && p.isCorrect);
-
-              if (allCorrect) {
-                markStepDone(`تم استنساخ البصمة (${targetFp.name}) بنجاح من خلال الأجزاء الثلاثة الصحيحة!`);
+          verifyBtn.addEventListener("click", () => {
+            if (stepCompleted) return;
+            if (selectedUids.length !== 3) {
+              fb.className = "mini-feedback warn-text";
+              fb.textContent = "يجب اختيار 3 أجزاء بالضبط قبل التأكيد!";
+              return;
+            }
+            const allCorrect = selectedUids.every(uid => allEightComponents.find(p => p.uid === uid)?.isCorrect);
+            if (allCorrect) {
+              markStepDone(`تم استنساخ البصمة (${targetFp.name}) بنجاح!`);
+            } else {
+              attemptsLeft -= 1;
+              attemptsLabel.textContent = `المحاولات: ${attemptsLeft} / 3`;
+              if (attemptsLeft <= 0) {
+                fb.className = "mini-feedback err-text";
+                fb.textContent = "فشلت المحاولات! جاري تغيير البصمة...";
+                setTimeout(() => { if (!stepCompleted && activeRun) renderMinigame(stage, index, total); }, 1200);
               } else {
-                attemptsLeft -= 1;
-                if (attemptsLabel) attemptsLabel.textContent = `المحاولات: ${attemptsLeft} / 3`;
-                if (attemptsLeft <= 0) {
-                  if (fb) {
-                    fb.className = "mini-feedback err-text";
-                    fb.textContent = "فشلت جميع المحاولات! تم تغيير البصمة تلقائياً لبصمة جديدة...";
-                  }
-                  setTimeout(() => {
-                    if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
-                  }, 1300);
-                } else {
-                  selectedUids = [];
-                  refreshFpSelectionUI();
-                  if (fb) {
-                    fb.className = "mini-feedback err-text";
-                    fb.textContent = `تركيبة خاطئة! تأكد من تطابق خطوط البصمة مع اليمين. متبقي ${attemptsLeft} محاولات.`;
-                  }
-                }
+                selectedUids = [];
+                refreshFpUI();
+                fb.className = "mini-feedback err-text";
+                fb.textContent = `تركيبة خاطئة! متبقي ${attemptsLeft} محاولات.`;
               }
-            });
-          }
+            }
+          });
 
-          if (newFpBtn) {
-            newFpBtn.addEventListener("click", () => {
-              if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
-            });
-          }
+          document.getElementById("btn-new-fp").addEventListener("click", () => {
+            if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
+          });
           return;
         }
 
-        // 1. القفل المتحرك الكلاسيكي (إيقاف المؤشر في المنطقة الخضراء)
         if (stage.type === "lockpick") {
           minigameContentEl.innerHTML = `
             <div class="mini-title">${stage.title}</div>
@@ -1190,12 +2062,8 @@
             <button id="btn-stop-lock" type="button" class="btn btn-gold">تثبيت القفل الآن</button>
             <div id="mini-feedback" class="mini-feedback warn-text">المؤشر يتحرك... ثبّته داخل المنطقة الخضراء</div>
           `;
-
           const pin = document.getElementById("lock-pin");
-          const stopBtn = document.getElementById("btn-stop-lock");
-          let pos = 0;
-          let dir = 1;
-
+          let pos = 0, dir = 1;
           animTimer = setInterval(() => {
             if (!pin || stepCompleted) return;
             pos += dir * 2.2;
@@ -1204,56 +2072,44 @@
             pin.style.left = `${pos}%`;
           }, 20);
 
-          stopBtn.addEventListener("click", () => {
+          document.getElementById("btn-stop-lock").addEventListener("click", () => {
             if (stepCompleted) return;
-            if (pos >= 38 && pos <= 58) {
-              markStepDone("تم تثبيت القفل المتحرك بنجاح!");
-            } else {
+            if (pos >= 38 && pos <= 58) markStepDone("تم تثبيت القفل المتحرك بنجاح!");
+            else {
               const fb = document.getElementById("mini-feedback");
-              if (fb) {
-                fb.className = "mini-feedback err-text";
-                fb.textContent = "المؤشر خارج المنطقة الخضراء! حاول مرة أخرى.";
-              }
+              fb.className = "mini-feedback err-text";
+              fb.textContent = "المؤشر خارج المنطقة الخضراء! حاول مرة أخرى.";
             }
           });
           return;
         }
 
-        // 2. نظام القفل الدائري الصعب (Bobby Pin + Cylinder + تنبيهات القرب + طول الفتح + المتانة)
         if (stage.type === "vault-lock") {
           const sweetSpotAngle = Math.floor(Math.random() * 360);
           const sweetTolerance = 7;
-          let pinAngle = 0;
-          let turnProgress = 0;
-          let durability = 100;
-          let isTurning = false;
-          let lockBroken = false;
+          let pinAngle = 0, turnProgress = 0, durability = 100, isTurning = false, lockBroken = false;
 
           minigameContentEl.innerHTML = `
             <div class="mini-title">${stage.title}</div>
             <div class="mini-sub">${stage.desc}</div>
             <div class="vault-lock-panel">
               <div class="vault-lock-header">
-                <span>حرّك الماوس داخل الدائرة لتوجيه الإبرة • اضغط واستمر على (تدوير الأسطوانة / Space)</span>
+                <span>حرّك الماوس داخل الدائرة • اضغط واستمر (تدوير الأسطوانة / Space)</span>
                 <span id="vault-durability">المتانة: 100%</span>
               </div>
               <div id="vault-alert-box" class="vault-alert-box warn-text">تنبيه: حرك الإبرة حول القفل لاختبار المقاومة</div>
               <div id="vault-stage" class="vault-lock-stage">
                 <div id="vault-cylinder" class="vault-cylinder-core"></div>
-                <div id="vault-pick" class="vault-pick-line" style="transform: rotate(0deg);">
-                  <span class="vault-pick-tip"></span>
-                </div>
+                <div id="vault-pick" class="vault-pick-line" style="transform: rotate(0deg);"><span class="vault-pick-tip"></span></div>
                 <div class="vault-center-cap"></div>
               </div>
-              <div class="vault-meter-bar">
-                <div id="vault-progress-fill" class="vault-meter-fill"></div>
-              </div>
+              <div class="vault-meter-bar"><div id="vault-progress-fill" class="vault-meter-fill"></div></div>
               <div class="vault-lock-footer">
                 <span id="vault-percent-label">نسبة الفتح: 0%</span>
                 <button id="btn-turn-cylinder" type="button" class="btn btn-gold">تدوير الأسطوانة (اضغط واستمر)</button>
               </div>
             </div>
-            <div id="mini-feedback" class="mini-feedback warn-text">القفل صعب ويحتاج صبراً — لا تضغط بقوة إذا كان التنبيه يظهر أنك بعيد!</div>
+            <div id="mini-feedback" class="mini-feedback warn-text">راقب التنبيهات ولا تضغط بقوة في زاوية بعيدة!</div>
           `;
 
           const stageBox = document.getElementById("vault-stage");
@@ -1266,508 +2122,144 @@
           const turnBtn = document.getElementById("btn-turn-cylinder");
           const fb = document.getElementById("mini-feedback");
 
-          function angularDiff(a, b) {
-            const diff = Math.abs(a - b) % 360;
-            return diff > 180 ? 360 - diff : diff;
-          }
+          const angularDiff = (a, b) => {
+            const d = Math.abs(a - b) % 360;
+            return d > 180 ? 360 - d : d;
+          };
 
-          function updateProximityAlert() {
-            if (stepCompleted || lockBroken || !alertBox) return;
-            const diff = angularDiff(pinAngle, sweetSpotAngle);
-            if (diff <= sweetTolerance) {
-              alertBox.className = "vault-alert-box ok-text";
-              alertBox.textContent = "تنبيه: ممتاز! وصلت لنقطة الفتح الدقيقة — استمر بالتدوير لفتح القفل!";
-            } else if (diff <= 18) {
-              alertBox.className = "vault-alert-box ok-text";
-              alertBox.textContent = "تنبيه: قريب جداً من النقطة الصحيحة! استمر بالضغط لرفع نسبة الفتح.";
-            } else if (diff <= 42) {
-              alertBox.className = "vault-alert-box warn-text";
-              alertBox.textContent = "تنبيه: تقترب تدريجياً... عدّل زاوية الإبرة قليلاً.";
-            } else {
-              alertBox.className = "vault-alert-box err-text";
-              alertBox.textContent = "تنبيه: بعيد عن نقطة الفتح! تدوير الأسطوانة هنا يستهلك المتانة.";
-            }
-          }
-
-          function updatePinFromPointer(clientX, clientY) {
-            if (stepCompleted || lockBroken || !stageBox || !pickEl) return;
+          function updatePin(cxClient, cyClient) {
+            if (stepCompleted || lockBroken) return;
             const rect = stageBox.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            let deg = (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+            let deg = (Math.atan2(cyClient - (rect.top + rect.height / 2), cxClient - (rect.left + rect.width / 2)) * 180) / Math.PI;
             if (deg < 0) deg += 360;
             pinAngle = Math.round(deg);
             pickEl.style.transform = `rotate(${pinAngle}deg)`;
-            updateProximityAlert();
+            const diff = angularDiff(pinAngle, sweetSpotAngle);
+            if (diff <= sweetTolerance) { alertBox.className = "vault-alert-box ok-text"; alertBox.textContent = "تنبيه: ممتاز! وصلت لنقطة الفتح الدقيقة!"; }
+            else if (diff <= 18) { alertBox.className = "vault-alert-box ok-text"; alertBox.textContent = "تنبيه: قريب جداً من النقطة الصحيحة!"; }
+            else if (diff <= 42) { alertBox.className = "vault-alert-box warn-text"; alertBox.textContent = "تنبيه: تقترب تدريجياً..."; }
+            else { alertBox.className = "vault-alert-box err-text"; alertBox.textContent = "تنبيه: بعيد عن نقطة الفتح!"; }
           }
 
-          if (stageBox) {
-            stageBox.addEventListener("pointermove", (e) => updatePinFromPointer(e.clientX, e.clientY));
-            stageBox.addEventListener("pointerdown", (e) => updatePinFromPointer(e.clientX, e.clientY));
-          }
-
-          const onKeyDown = (e) => {
-            if (stepCompleted || lockBroken || !activeRun) return;
-            const k = e.key.toLowerCase();
-            if (e.code === "Space" || k === "a" || k === "d") {
-              e.preventDefault();
-              isTurning = true;
-            }
-          };
-
-          const onKeyUp = (e) => {
-            const k = e.key.toLowerCase();
-            if (e.code === "Space" || k === "a" || k === "d") {
-              isTurning = false;
-            }
-          };
-
-          window.addEventListener("keydown", onKeyDown);
-          window.addEventListener("keyup", onKeyUp);
-
-          if (turnBtn) {
-            turnBtn.addEventListener("pointerdown", () => {
-              if (!stepCompleted && !lockBroken) isTurning = true;
-            });
-            window.addEventListener("pointerup", () => {
-              isTurning = false;
-            });
-          }
+          stageBox.addEventListener("pointermove", e => updatePin(e.clientX, e.clientY));
+          stageBox.addEventListener("pointerdown", e => updatePin(e.clientX, e.clientY));
+          turnBtn.addEventListener("pointerdown", () => { if (!stepCompleted && !lockBroken) isTurning = true; });
+          window.addEventListener("pointerup", () => { isTurning = false; });
 
           animTimer = setInterval(() => {
-            if (stepCompleted || lockBroken) {
-              clearAnim();
-              window.removeEventListener("keydown", onKeyDown);
-              window.removeEventListener("keyup", onKeyUp);
-              return;
-            }
-
+            if (stepCompleted || lockBroken) { clearAnim(); return; }
             const diff = angularDiff(pinAngle, sweetSpotAngle);
-            const maxAllowedByAngle =
-              diff <= sweetTolerance
-                ? 100
-                : diff <= 18
-                ? Math.max(turnProgress, 55)
-                : diff <= 42
-                ? Math.min(28, turnProgress)
-                : 8;
-
             if (isTurning) {
-              if (diff <= sweetTolerance) {
-                turnProgress = Math.min(100, +(turnProgress + 1.35).toFixed(2));
-              } else if (diff <= 18) {
-                if (turnProgress < maxAllowedByAngle) {
-                  turnProgress = Math.min(maxAllowedByAngle, +(turnProgress + 1.1).toFixed(2));
-                } else {
-                  durability = Math.max(0, +(durability - 0.55).toFixed(1));
-                }
-              } else {
-                durability = Math.max(0, +(durability - 1.25).toFixed(1));
-                if (stageBox) {
-                  stageBox.classList.add("shake-anim");
-                  setTimeout(() => stageBox.classList.remove("shake-anim"), 220);
-                }
-              }
+              if (diff <= sweetTolerance) turnProgress = Math.min(100, +(turnProgress + 1.4).toFixed(2));
+              else if (diff <= 18) turnProgress = Math.min(55, +(turnProgress + 1.1).toFixed(2));
+              else durability = Math.max(0, +(durability - 1.25).toFixed(1));
             } else if (turnProgress < 100) {
               turnProgress = Math.max(0, +(turnProgress - 0.9).toFixed(2));
             }
-
-            if (cylEl) cylEl.style.transform = `rotate(${Math.round((turnProgress / 100) * 85)}deg)`;
-            if (meterFill) meterFill.style.width = `${Math.round(turnProgress)}%`;
-            if (pctLabel) pctLabel.textContent = `نسبة الفتح: ${Math.round(turnProgress)}%`;
-            if (durEl) durEl.textContent = `المتانة: ${Math.round(durability)}%`;
-
+            cylEl.style.transform = `rotate(${Math.round((turnProgress / 100) * 85)}deg)`;
+            meterFill.style.width = `${Math.round(turnProgress)}%`;
+            pctLabel.textContent = `نسبة الفتح: ${Math.round(turnProgress)}%`;
+            durEl.textContent = `المتانة: ${Math.round(durability)}%`;
             if (durability <= 0) {
-              lockBroken = true;
-              isTurning = false;
-              clearAnim();
-              window.removeEventListener("keydown", onKeyDown);
-              window.removeEventListener("keyup", onKeyUp);
-              if (alertBox) {
-                alertBox.className = "vault-alert-box err-text";
-                alertBox.textContent = "تنبيه: انكسرت أداة فتح القفل بسبب الضغط القوي في زاوية خاطئة!";
-              }
-              if (fb) {
-                fb.className = "mini-feedback err-text";
-                fb.textContent = "انتهت المتانة! سيتم إعادة ضبط القفل الدائري لمحاولة جديدة...";
-              }
-              setTimeout(() => {
-                if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
-              }, 1500);
-              return;
-            }
-
-            if (turnProgress >= 100) {
-              window.removeEventListener("keydown", onKeyDown);
-              window.removeEventListener("keyup", onKeyUp);
-              markStepDone("تم فتح القفل الدائري الصعب بالكامل بعد تجاوز المقاومة!");
+              lockBroken = true; isTurning = false; clearAnim();
+              fb.className = "mini-feedback err-text";
+              fb.textContent = "انكسرت أداة القفل! جاري إعادة الضبط...";
+              setTimeout(() => { if (!stepCompleted && activeRun) renderMinigame(stage, index, total); }, 1400);
+            } else if (turnProgress >= 100) {
+              markStepDone("تم فتح القفل الدائري الصعب بالكامل!");
             }
           }, 50);
           return;
         }
 
-        // 3. لعبة ترتيب الأرقام 1 إلى 16 خلال 12 ثانية فقط
         if (stage.type === "numbers") {
           const numbers = shuffleArray(Array.from({ length: 16 }, (_, i) => i + 1));
-          let expectedNum = 1;
-          let timeLeft = 12.0;
-          let failedTimeout = false;
+          let expectedNum = 1, timeLeft = 12.0, failedTimeout = false;
 
           minigameContentEl.innerHTML = `
             <div class="mini-title">${stage.title}</div>
             <div class="mini-sub">${stage.desc}</div>
             <div class="num-game-wrap">
               <div class="num-hud">
-                <span>ترتيب الأرقام تصاعدياً (1 → 16)</span>
-                <span id="num-next-label" class="ok-text">الرقم المطلوب الآن: 1</span>
+                <span>1 → 16</span>
+                <span id="num-next-label" class="ok-text">المطلوب: 1</span>
                 <span id="num-time-label" class="warn-text">الوقت: 12.0 ث</span>
               </div>
-              <div id="num-grid" class="num-grid">
+              <div class="num-grid">
                 ${numbers.map(n => `<button type="button" class="num-tile" data-num="${n}">${n}</button>`).join("")}
               </div>
-              <div class="num-timer-bar">
-                <div id="num-timer-fill" class="num-timer-fill"></div>
-              </div>
+              <div class="num-timer-bar"><div id="num-timer-fill" class="num-timer-fill"></div></div>
             </div>
-            <div id="mini-feedback" class="mini-feedback warn-text">اضغط الأرقام من 1 إلى 16 بالترتيب — لديك 12 ثانية فقط!</div>
+            <div id="mini-feedback" class="mini-feedback warn-text">اضغط الأرقام من 1 إلى 16 خلال 12 ثانية!</div>
           `;
 
           const nextLabel = document.getElementById("num-next-label");
           const timeLabel = document.getElementById("num-time-label");
           const timerFill = document.getElementById("num-timer-fill");
-          const fb = document.getElementById("mini-feedback");
           const tiles = Array.from(minigameContentEl.querySelectorAll(".num-tile"));
 
           animTimer = setInterval(() => {
-            if (stepCompleted || failedTimeout) {
-              clearAnim();
-              return;
-            }
+            if (stepCompleted || failedTimeout) { clearAnim(); return; }
             timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
-            if (timeLabel) {
-              timeLabel.textContent = `الوقت: ${timeLeft.toFixed(1)} ث`;
-              if (timeLeft <= 4) timeLabel.className = "err-text";
-            }
-            if (timerFill) {
-              timerFill.style.width = `${Math.max(0, (timeLeft / 12.0) * 100)}%`;
-              if (timeLeft <= 4) timerFill.style.background = "#e74c3c";
-            }
+            timeLabel.textContent = `الوقت: ${timeLeft.toFixed(1)} ث`;
+            timerFill.style.width = `${(timeLeft / 12.0) * 100}%`;
             if (timeLeft <= 0) {
-              failedTimeout = true;
-              clearAnim();
+              failedTimeout = true; clearAnim();
               tiles.forEach(t => (t.disabled = true));
-              if (fb) {
-                fb.className = "mini-feedback err-text";
-                fb.textContent = "انتهت الـ 12 ثانية! لم تكتمل الأرقام في الوقت المحدد — جاري خلط أرقام جديدة...";
-              }
-              setTimeout(() => {
-                if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
-              }, 1400);
+              setTimeout(() => { if (!stepCompleted && activeRun) renderMinigame(stage, index, total); }, 1300);
             }
           }, 100);
 
           tiles.forEach(tile => {
             tile.addEventListener("click", () => {
               if (stepCompleted || failedTimeout) return;
-              const val = Number(tile.getAttribute("data-num"));
-              if (val === expectedNum) {
-                tile.classList.add("done");
-                tile.disabled = true;
-                expectedNum += 1;
-                if (expectedNum > 16) {
-                  markStepDone(`رائع! رتبت الأرقام من 1 إلى 16 قبل انتهاء الـ 12 ثانية (متبقي ${timeLeft.toFixed(1)} ثانية)!`);
-                } else {
-                  if (nextLabel) nextLabel.textContent = `الرقم المطلوب الآن: ${expectedNum}`;
-                  if (fb) {
-                    fb.className = "mini-feedback ok-text";
-                    fb.textContent = `ممتاز! الرقم التالي هو ${expectedNum}`;
-                  }
-                }
-              } else {
-                tile.classList.add("wrong-flash");
-                setTimeout(() => tile.classList.remove("wrong-flash"), 240);
-                if (fb) {
-                  fb.className = "mini-feedback err-text";
-                  fb.textContent = `خطأ! ضغطت على ${val} بينما الرقم المطلوب هو ${expectedNum}`;
-                }
+              if (Number(tile.getAttribute("data-num")) === expectedNum) {
+                tile.classList.add("done"); tile.disabled = true; expectedNum += 1;
+                if (expectedNum > 16) markStepDone("تم ترتيب الأرقام من 1 إلى 16 بنجاح!");
+                else nextLabel.textContent = `المطلوب: ${expectedNum}`;
               }
             });
           });
           return;
         }
 
-        // 4. لعبة الأحبال والدوائر (20 ثانية ثم يقفل النظام التحكم)
-        if (stage.type === "rope") {
-          const shapeTarget = ROPE_SHAPES[Math.floor(Math.random() * ROPE_SHAPES.length)];
-          let timeLeft = 20.0;
-          let systemLocked = false;
-          let selectedNodeId = null;
-
-          const nodes = [
-            { id: 0, x: 12, y: 52 },
-            { id: 1, x: 34, y: 46 },
-            { id: 2, x: 78, y: 26 },
-            { id: 3, x: 92, y: 50 },
-            { id: 4, x: 20, y: 86 },
-            { id: 5, x: 48, y: 88 },
-            { id: 6, x: 64, y: 84 },
-            { id: 7, x: 72, y: 72 }
-          ];
-
-          const links = [
-            [0, 2],
-            [2, 3],
-            [3, 0],
-            [1, 5],
-            [5, 4],
-            [6, 7]
-          ];
-
-          minigameContentEl.innerHTML = `
-            <div class="mini-title">${stage.title}</div>
-            <div class="mini-sub">${stage.desc}</div>
-            <div class="rope-top-bar">
-              <span class="rope-target-pill">الشكل المطلوب: ${shapeTarget.name}</span>
-              <span id="rope-timer-pill" class="rope-time-pill">الوقت المتبقي: 20.0 ثانية</span>
-            </div>
-            <div id="rope-canvas" class="rope-canvas-wrap">
-              <svg id="rope-svg" class="rope-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-            </div>
-            <div class="rope-actions">
-              <button id="btn-confirm-rope" type="button" class="btn btn-gold">تأكيد الشكل</button>
-              <button id="btn-reset-rope" type="button" class="btn btn-danger-outline">إعادة ترتيب الأحبال</button>
-            </div>
-            <div id="mini-feedback" class="mini-feedback warn-text">اسحب الدوائر أو اضغط دائرتين لتوصيل حبل بينهما — لديك 20 ثانية فقط!</div>
-          `;
-
-          const canvasEl = document.getElementById("rope-canvas");
-          const svgEl = document.getElementById("rope-svg");
-          const timerPill = document.getElementById("rope-timer-pill");
-          const confirmBtn = document.getElementById("btn-confirm-rope");
-          const resetBtn = document.getElementById("btn-reset-rope");
-          const fb = document.getElementById("mini-feedback");
-
-          function drawRopesAndNodes() {
-            if (!svgEl || !canvasEl) return;
-            svgEl.innerHTML = links
-              .map(([a, b]) => {
-                const n1 = nodes[a];
-                const n2 = nodes[b];
-                return `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="#18c973" stroke-width="0.9" stroke-opacity="0.9" />`;
-              })
-              .join("");
-
-            canvasEl.querySelectorAll(".rope-node").forEach(el => el.remove());
-
-            nodes.forEach(node => {
-              const dot = document.createElement("div");
-              dot.className = `rope-node ${selectedNodeId === node.id ? "selected" : ""}`;
-              dot.style.left = `${node.x}%`;
-              dot.style.top = `${node.y}%`;
-              dot.title = `دائرة #${node.id + 1}`;
-
-              dot.addEventListener("pointerdown", (e) => {
-                if (systemLocked || stepCompleted) return;
-                e.preventDefault();
-
-                const rect = canvasEl.getBoundingClientRect();
-                let moved = false;
-
-                const onMove = (ev) => {
-                  if (systemLocked || stepCompleted) return;
-                  const nx = ((ev.clientX - rect.left) / rect.width) * 100;
-                  const ny = ((ev.clientY - rect.top) / rect.height) * 100;
-                  node.x = Math.max(6, Math.min(94, nx));
-                  node.y = Math.max(8, Math.min(92, ny));
-                  moved = true;
-                  drawRopesAndNodes();
-                };
-
-                const onUp = () => {
-                  window.removeEventListener("pointermove", onMove);
-                  window.removeEventListener("pointerup", onUp);
-                  if (systemLocked || stepCompleted) return;
-
-                  if (!moved) {
-                    if (selectedNodeId === null) {
-                      selectedNodeId = node.id;
-                      drawRopesAndNodes();
-                      if (fb) {
-                        fb.className = "mini-feedback warn-text";
-                        fb.textContent = `تم تحديد الدائرة #${node.id + 1} — اضغط دائرة أخرى لتوصيل حبل أو اسحبها.`;
-                      }
-                    } else if (selectedNodeId === node.id) {
-                      selectedNodeId = null;
-                      drawRopesAndNodes();
-                    } else {
-                      const exists = links.some(
-                        ([a, b]) => (a === selectedNodeId && b === node.id) || (a === node.id && b === selectedNodeId)
-                      );
-                      if (!exists) links.push([selectedNodeId, node.id]);
-                      selectedNodeId = null;
-                      drawRopesAndNodes();
-                      if (fb) {
-                        fb.className = "mini-feedback ok-text";
-                        fb.textContent = `تم توصيل حبل جديد! إجمالي الأحبال الحالية: ${links.length} — اضغط (تأكيد الشكل).`;
-                      }
-                    }
-                  }
-                };
-
-                window.addEventListener("pointermove", onMove);
-                window.addEventListener("pointerup", onUp);
-              });
-
-              canvasEl.appendChild(dot);
-            });
-          }
-
-          drawRopesAndNodes();
-
-          function lockRopeSystem() {
-            systemLocked = true;
-            selectedNodeId = null;
-            drawRopesAndNodes();
-            if (canvasEl) canvasEl.classList.add("system-locked");
-            if (confirmBtn) confirmBtn.disabled = true;
-            if (timerPill) {
-              timerPill.classList.add("locked");
-              timerPill.textContent = "الوقت انتهى — النظام مقفل";
-            }
-            if (fb) {
-              fb.className = "mini-feedback err-text";
-              fb.textContent = "انتهت 20 ثانية! النظام أغلق التحكم في هذه المرحلة. اضغط (إعادة ترتيب الأحبال) لإعادة المحاولة.";
-            }
-          }
-
-          animTimer = setInterval(() => {
-            if (stepCompleted || systemLocked) {
-              clearAnim();
-              return;
-            }
-            timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
-            if (timerPill) timerPill.textContent = `الوقت المتبقي: ${timeLeft.toFixed(1)} ثانية`;
-            if (timeLeft <= 0) {
-              clearAnim();
-              lockRopeSystem();
-            }
-          }, 100);
-
-          confirmBtn.addEventListener("click", () => {
-            if (systemLocked || stepCompleted) return;
-            const involvedNodes = new Set();
-            links.forEach(([a, b]) => {
-              involvedNodes.add(a);
-              involvedNodes.add(b);
-            });
-
-            if (links.length >= shapeTarget.minLines && involvedNodes.size >= shapeTarget.minNodes) {
-              markStepDone(`تم تشكيل (${shapeTarget.name}) بنجاح قبل انتهاء المهلة!`);
-            } else if (fb) {
-              fb.className = "mini-feedback warn-text";
-              fb.textContent = `الشكل غير مكتمل بعد! المطلوب: ${shapeTarget.name}. حرّك الدوائر أو وصّل أحبالاً إضافية.`;
-            }
-          });
-
-          resetBtn.addEventListener("click", () => {
-            if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
-          });
-          return;
-        }
-
-        // 5. لعبة حفظ المربعات الخضراء المتغيرة في الحجم والشكل (5x5 أو 6x6 أو 7x7 + أنماط متنوعة)
         if (stage.type === "memory") {
-          const gridVariants = [
-            { size: 5, greenCount: 7, label: "شبكة 5×5 (نمط متغير)" },
-            { size: 6, greenCount: 8, label: "شبكة 6×6 (نمط موسّع)" },
-            { size: 7, greenCount: 10, label: "شبكة 7×7 (نمط متقدم)" }
-          ];
+          const gridVariants = [{ size: 5, greenCount: 7 }, { size: 6, greenCount: 8 }, { size: 7, greenCount: 10 }];
           const chosenGrid = gridVariants[Math.floor(Math.random() * gridVariants.length)];
-          const gridSize = chosenGrid.size;
-          const totalCells = gridSize * gridSize;
-          const greenCount = chosenGrid.greenCount;
-
-          const patternMode = Math.floor(Math.random() * 3);
+          const totalCells = chosenGrid.size * chosenGrid.size;
           const allIndices = Array.from({ length: totalCells }, (_, i) => i);
-          let greenSet = new Set();
-
-          if (patternMode === 0) {
-            greenSet = new Set(shuffleArray(allIndices).slice(0, greenCount));
-          } else if (patternMode === 1) {
-            const diagPool = [];
-            for (let r = 0; r < gridSize; r++) {
-              diagPool.push(r * gridSize + r);
-              diagPool.push(r * gridSize + (gridSize - 1 - r));
-            }
-            const combined = shuffleArray([...new Set([...diagPool, ...shuffleArray(allIndices)])]);
-            greenSet = new Set(combined.slice(0, greenCount));
-          } else {
-            const borderPool = allIndices.filter(idx => {
-              const r = Math.floor(idx / gridSize);
-              const c = idx % gridSize;
-              return r === 0 || r === gridSize - 1 || c === 0 || c === gridSize - 1;
-            });
-            const combined = shuffleArray([...borderPool, ...shuffleArray(allIndices)]);
-            greenSet = new Set(combined.slice(0, greenCount));
-          }
-
+          const greenSet = new Set(shuffleArray(allIndices).slice(0, chosenGrid.greenCount));
           const foundSet = new Set();
-          let wrongAttempts = 0;
-          const maxWrong = 6;
-          let memorizePhase = true;
-          let secondsLeft = 6.0;
+          let wrongAttempts = 0, memorizePhase = true, secondsLeft = 6.0;
 
           minigameContentEl.innerHTML = `
-            <div class="mini-title">${stage.title} — ${chosenGrid.label}</div>
+            <div class="mini-title">${stage.title} (${chosenGrid.size}×${chosenGrid.size})</div>
             <div class="mini-sub">${stage.desc}</div>
             <div class="mem-hud">
-              <span id="mem-phase-label" class="warn-text">احفظ المربعات الخضراء (${greenCount} مربعات)</span>
-              <span id="mem-sec-label">الوقت المتبقي: 6.0 ثانية</span>
-              <span id="mem-tries-label">الأخطاء: 0 / ${maxWrong}</span>
+              <span id="mem-sec-label">الحفظ: 6.0 ثانية</span>
+              <span id="mem-tries-label">الأخطاء: 0 / 6</span>
             </div>
-            <div class="mem-timer-bar">
-              <div id="mem-timer-fill" class="mem-timer-fill"></div>
-            </div>
-            <div id="mem-grid" class="mem-grid" style="grid-template-columns: repeat(${gridSize}, 1fr);">
+            <div class="mem-timer-bar"><div id="mem-timer-fill" class="mem-timer-fill"></div></div>
+            <div class="mem-grid" style="grid-template-columns: repeat(${chosenGrid.size}, 1fr);">
               ${allIndices.map(i => `<button type="button" class="mem-cell ${greenSet.has(i) ? "green-reveal" : ""}" data-idx="${i}"></button>`).join("")}
             </div>
-            <div id="mini-feedback" class="mini-feedback warn-text">ركّز على أماكن المربعات الخضراء قبل مرور 6 ثوانٍ...</div>
+            <div id="mini-feedback" class="mini-feedback warn-text">احفظ أماكن المربعات الخضراء...</div>
           `;
 
-          const phaseLabel = document.getElementById("mem-phase-label");
           const secLabel = document.getElementById("mem-sec-label");
           const triesLabel = document.getElementById("mem-tries-label");
           const timerFill = document.getElementById("mem-timer-fill");
-          const fb = document.getElementById("mini-feedback");
           const cells = Array.from(minigameContentEl.querySelectorAll(".mem-cell"));
 
-          function hideGreenSquares() {
-            memorizePhase = false;
-            cells.forEach(cell => cell.classList.remove("green-reveal"));
-            if (phaseLabel) {
-              phaseLabel.className = "ok-text";
-              phaseLabel.textContent = "اختفت المربعات! اضغط على أماكن المربعات الخضراء";
-            }
-            if (secLabel) secLabel.textContent = "بدأت مرحلة الاختيار";
-            if (timerFill) timerFill.style.width = "0%";
-            if (fb) {
-              fb.className = "mini-feedback warn-text";
-              fb.textContent = `اضغط على المربعات الخضراء (${foundSet.size}/${greenCount}) — الأخطاء المتبقية: ${maxWrong - wrongAttempts}`;
-            }
-          }
-
           animTimer = setInterval(() => {
-            if (!memorizePhase || stepCompleted) {
-              clearAnim();
-              return;
-            }
+            if (!memorizePhase || stepCompleted) { clearAnim(); return; }
             secondsLeft = Math.max(0, +(secondsLeft - 0.1).toFixed(1));
-            if (secLabel) secLabel.textContent = `الوقت المتبقي: ${secondsLeft.toFixed(1)} ثانية`;
-            if (timerFill) timerFill.style.width = `${Math.max(0, (secondsLeft / 6.0) * 100)}%`;
-
+            secLabel.textContent = `الحفظ: ${secondsLeft.toFixed(1)} ثانية`;
+            timerFill.style.width = `${(secondsLeft / 6.0) * 100}%`;
             if (secondsLeft <= 0) {
-              clearAnim();
-              hideGreenSquares();
+              memorizePhase = false; clearAnim();
+              cells.forEach(c => c.classList.remove("green-reveal"));
+              secLabel.textContent = "اختر المربعات الآن";
             }
           }, 100);
 
@@ -1775,40 +2267,16 @@
             cell.addEventListener("click", () => {
               if (stepCompleted || memorizePhase) return;
               const idx = Number(cell.getAttribute("data-idx"));
-
               if (greenSet.has(idx)) {
-                if (!foundSet.has(idx)) {
-                  foundSet.add(idx);
-                  cell.classList.remove("red-wrong");
-                  cell.classList.add("green-found");
-                }
-                if (foundSet.size === greenSet.size) {
-                  markStepDone(`أحسنت! حددت جميع المربعات الخضراء (${greenCount}/${greenCount}) بأخطاء ${wrongAttempts}/${maxWrong}.`);
-                } else if (fb) {
-                  fb.className = "mini-feedback ok-text";
-                  fb.textContent = `مربع صحيح! (${foundSet.size}/${greenCount}) — الأخطاء: ${wrongAttempts}/${maxWrong}`;
-                }
-              } else {
-                if (!cell.classList.contains("red-wrong")) {
-                  wrongAttempts += 1;
-                  cell.classList.add("red-wrong");
-                }
-                if (triesLabel) triesLabel.textContent = `الأخطاء: ${wrongAttempts} / ${maxWrong}`;
-
-                if (wrongAttempts >= maxWrong) {
-                  cells.forEach((c, i) => {
-                    if (greenSet.has(i)) c.classList.add("green-reveal");
-                  });
-                  if (fb) {
-                    fb.className = "mini-feedback err-text";
-                    fb.textContent = "استنفدت جميع المحاولات (6/6)! تم كشف المربعات الخضراء وسيتم توليد شكل جديد...";
-                  }
-                  setTimeout(() => {
-                    if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
-                  }, 1500);
-                } else if (fb) {
-                  fb.className = "mini-feedback err-text";
-                  fb.textContent = `مربع خاطئ (أحمر)! متبقي لك ${maxWrong - wrongAttempts} محاولات.`;
+                foundSet.add(idx);
+                cell.classList.add("green-found");
+                if (foundSet.size === greenSet.size) markStepDone("حددت جميع المربعات الخضراء بنجاح!");
+              } else if (!cell.classList.contains("red-wrong")) {
+                wrongAttempts += 1;
+                cell.classList.add("red-wrong");
+                triesLabel.textContent = `الأخطاء: ${wrongAttempts} / 6`;
+                if (wrongAttempts >= 6) {
+                  setTimeout(() => { if (!stepCompleted && activeRun) renderMinigame(stage, index, total); }, 1200);
                 }
               }
             });
@@ -1816,102 +2284,96 @@
           return;
         }
 
-        // 6. لعبة تهكير الأكواد الضخمة
-        if (stage.type === "hack") {
-          const poolShuffled = shuffleArray(MASSIVE_HACK_CODES);
-          const choices = poolShuffled.slice(0, 16);
-          const targetCode = choices[Math.floor(Math.random() * choices.length)];
+        if (stage.type === "rope") {
+          const shapeTarget = ROPE_SHAPES[Math.floor(Math.random() * ROPE_SHAPES.length)];
+          let timeLeft = 20.0, systemLocked = false, selectedNodeId = null;
+          const nodes = [
+            { id: 0, x: 14, y: 50 }, { id: 1, x: 36, y: 45 }, { id: 2, x: 78, y: 26 },
+            { id: 3, x: 90, y: 52 }, { id: 4, x: 22, y: 84 }, { id: 5, x: 52, y: 86 }
+          ];
+          const links = [[0, 2], [2, 3], [1, 5]];
 
-          minigameContentEl.innerHTML = `
-            <div class="mini-title">${stage.title}</div>
-            <div class="mini-sub">
-              ${stage.desc}
-              <br/>
-              الكود المطلوب فكه (من بنك يضم ${MASSIVE_HACK_CODES.length} كود):
-              <span class="hack-code-banner">${targetCode}</span>
-            </div>
-            <div class="hack-matrix">
-              ${choices.map(c => `<button type="button" class="hack-cell" data-code="${c}">${c}</button>`).join("")}
-            </div>
-            <div id="mini-feedback" class="mini-feedback warn-text">اختر الكود المطابق من الشبكة لاختراق النظام</div>
-          `;
-
-          const fb = document.getElementById("mini-feedback");
-          minigameContentEl.querySelectorAll(".hack-cell").forEach(btn => {
-            btn.addEventListener("click", () => {
-              if (stepCompleted) return;
-              const picked = btn.getAttribute("data-code");
-              if (picked === targetCode) {
-                btn.style.background = "rgba(46, 204, 113, 0.25)";
-                btn.style.borderColor = "#2ecc71";
-                markStepDone(`تم فك التشفير بنجاح عبر الكود ${targetCode}!`);
-              } else {
-                btn.style.background = "rgba(231, 76, 60, 0.25)";
-                btn.style.borderColor = "#e74c3c";
-                btn.classList.add("shake-anim");
-                setTimeout(() => btn.classList.remove("shake-anim"), 260);
-                if (fb) {
-                  fb.className = "mini-feedback err-text";
-                  fb.textContent = `الكود ${picked} غير مطابق! ابحث عن ${targetCode}`;
-                }
-              }
-            });
-          });
-          return;
-        }
-
-        // 7. أنيميشن الكسر والاقتحام
-        if (stage.type === "breach") {
           minigameContentEl.innerHTML = `
             <div class="mini-title">${stage.title}</div>
             <div class="mini-sub">${stage.desc}</div>
-            <div class="breach-bar-wrap">
-              <div id="breach-fill" class="breach-bar-fill"></div>
+            <div class="rope-top-bar">
+              <span>المطلوب: ${shapeTarget.name}</span>
+              <span id="rope-timer-pill" class="warn-text">الوقت: 20.0 ثانية</span>
             </div>
-            <button id="btn-hit-breach" type="button" class="btn btn-gold">اضغط للكسر (0%)</button>
-            <div id="mini-feedback" class="mini-feedback warn-text">وجّه ضربات متتالية لكسر الحاجز</div>
+            <div id="rope-canvas" class="rope-canvas-wrap">
+              <svg id="rope-svg" class="rope-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="rope-actions">
+              <button id="btn-confirm-rope" type="button" class="btn btn-gold">تأكيد الشكل</button>
+              <button id="btn-reset-rope" type="button" class="btn btn-danger-outline">إعادة</button>
+            </div>
+            <div id="mini-feedback" class="mini-feedback warn-text">اضغط دائرتين لتوصيل حبل أو اسحب الدوائر خلال 20 ثانية!</div>
           `;
 
-          const fill = document.getElementById("breach-fill");
-          const hitBtn = document.getElementById("btn-hit-breach");
-          let power = 0;
+          const canvasEl = document.getElementById("rope-canvas");
+          const svgEl = document.getElementById("rope-svg");
+          const timerPill = document.getElementById("rope-timer-pill");
 
-          hitBtn.addEventListener("click", () => {
-            if (stepCompleted) return;
-            power = Math.min(100, power + 20);
-            if (fill) fill.style.width = `${power}%`;
-            arenaEl.classList.add("shake-anim");
-            setTimeout(() => arenaEl.classList.remove("shake-anim"), 250);
-            hitBtn.textContent = `اضغط للكسر (${power}%)`;
-            if (power >= 100) markStepDone("تم كسر الحاجز بنجاح!");
+          function drawRopes() {
+            svgEl.innerHTML = links.map(([a, b]) => `<line x1="${nodes[a].x}" y1="${nodes[a].y}" x2="${nodes[b].x}" y2="${nodes[b].y}" stroke="#18c973" stroke-width="0.9" />`).join("");
+            canvasEl.querySelectorAll(".rope-node").forEach(el => el.remove());
+            nodes.forEach(n => {
+              const dot = document.createElement("div");
+              dot.className = `rope-node ${selectedNodeId === n.id ? "selected" : ""}`;
+              dot.style.left = `${n.x}%`; dot.style.top = `${n.y}%`;
+              dot.addEventListener("click", () => {
+                if (systemLocked || stepCompleted) return;
+                if (selectedNodeId === null) selectedNodeId = n.id;
+                else if (selectedNodeId !== n.id) { links.push([selectedNodeId, n.id]); selectedNodeId = null; }
+                else selectedNodeId = null;
+                drawRopes();
+              });
+              canvasEl.appendChild(dot);
+            });
+          }
+          drawRopes();
+
+          animTimer = setInterval(() => {
+            if (stepCompleted || systemLocked) { clearAnim(); return; }
+            timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
+            timerPill.textContent = `الوقت: ${timeLeft.toFixed(1)} ثانية`;
+            if (timeLeft <= 0) {
+              systemLocked = true; clearAnim();
+              canvasEl.classList.add("system-locked");
+              timerPill.textContent = "النظام مقفل";
+            }
+          }, 100);
+
+          document.getElementById("btn-confirm-rope").addEventListener("click", () => {
+            if (!systemLocked && !stepCompleted && links.length >= shapeTarget.minLines) {
+              markStepDone(`تم تشكيل (${shapeTarget.name}) بنجاح!`);
+            }
+          });
+          document.getElementById("btn-reset-rope").addEventListener("click", () => {
+            if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
           });
           return;
         }
 
-        // 8. أنيميشن التقدم والهروب
         minigameContentEl.innerHTML = `
           <div class="mini-title">${stage.title}</div>
           <div class="mini-sub">${stage.desc}</div>
-          <div class="runner-track">
-            <div id="runner-token" class="runner-token">الفرقة</div>
-          </div>
-          <button id="btn-move-escape" type="button" class="btn btn-gold">تحريك نحو نقطة الهروب</button>
-          <div id="mini-feedback" class="mini-feedback warn-text">تحرك حتى تصل إلى نهاية المسار</div>
+          <div class="breach-bar-wrap"><div id="breach-fill" class="breach-bar-fill"></div></div>
+          <button id="btn-hit-breach" type="button" class="btn btn-gold">اضغط للكسر (0%)</button>
+          <div id="mini-feedback" class="mini-feedback warn-text">وجّه ضربات متتالية لكسر الحاجز</div>
         `;
-
-        const token = document.getElementById("runner-token");
-        const moveBtn = document.getElementById("btn-move-escape");
-        let leftPct = 2;
-
-        moveBtn.addEventListener("click", () => {
+        let power = 0;
+        const hitBtn = document.getElementById("btn-hit-breach");
+        hitBtn.addEventListener("click", () => {
           if (stepCompleted) return;
-          leftPct = Math.min(82, leftPct + 20);
-          if (token) token.style.left = `${leftPct}%`;
-          if (leftPct >= 82) markStepDone("تم الوصول إلى نقطة الأمان بالغنيمة!");
+          power = Math.min(100, power + 25);
+          document.getElementById("breach-fill").style.width = `${power}%`;
+          hitBtn.textContent = `اضغط للكسر (${power}%)`;
+          if (power >= 100) markStepDone("تم كسر الحاجز وتأمين الغنيمة بنجاح!");
         });
       }
 
-      function updateUI(extraMessage = "") {
+      function updateHeistTrialUI(extraMessage = "") {
         if (!activeRun) {
           clearAnim();
           arenaEl.style.display = "none";
@@ -1921,65 +2383,31 @@
           finishBtn.disabled = true;
           return;
         }
-
         const currentStage = activeRun.stages[activeRun.currentStep];
-        statusEl.innerHTML = `
-          <strong>${activeRun.heistName}</strong> — المرحلة ${activeRun.currentStep + 1} من ${activeRun.stages.length}: <span>${currentStage.title}</span><br/>
-          <small>غنائم تقديرية (غير محفوظة): $${activeRun.simulatedLoot} — بدون خصم أدوات</small>
-          ${extraMessage ? `<br/><small>${extraMessage}</small>` : ""}
-        `;
+        statusEl.innerHTML = `<strong>${activeRun.heistName}</strong> — المرحلة ${activeRun.currentStep + 1} من ${activeRun.stages.length}: <span>${currentStage.title}</span>`;
         nextBtn.disabled = false;
         finishBtn.disabled = false;
         renderMinigame(currentStage, activeRun.currentStep, activeRun.stages.length);
       }
 
-      startBtn.addEventListener("click", async () => {
+      startBtn.addEventListener("click", () => {
         const chosen = selectEl.value;
         const base = SCENARIOS[chosen] || SCENARIOS["valentine-bank"];
-        activeRun = {
-          heistId: chosen,
-          heistName: base.heistName,
-          simulatedLoot: base.simulatedLoot,
-          currentStep: 0,
-          stages: base.stages
-        };
-
-        try {
-          await fetch(`/api/heists/${chosen}/trial/start`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" }
-          });
-        } catch (_) {}
-
-        updateUI("بدأ وضع التجربة التفاعلي بنجاح.");
+        activeRun = { heistId: chosen, heistName: base.heistName, currentStep: 0, stages: base.stages };
+        updateHeistTrialUI();
       });
 
-      nextBtn.addEventListener("click", async () => {
+      nextBtn.addEventListener("click", () => {
         if (!activeRun) return;
         if (activeRun.currentStep < activeRun.stages.length - 1) {
           activeRun.currentStep += 1;
-          try {
-            await fetch("/api/heists/trial/next-step", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" }
-            });
-          } catch (_) {}
-          updateUI();
-        } else {
-          updateUI("وصلت إلى آخر مرحلة في هذه العملية! يمكنك الضغط على (إنهاء التجربة).");
+          updateHeistTrialUI();
         }
       });
 
-      finishBtn.addEventListener("click", async () => {
-        try {
-          await fetch("/api/heists/trial/finish", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" }
-          });
-        } catch (_) {}
-
+      finishBtn.addEventListener("click", () => {
         activeRun = null;
-        updateUI("انتهت التجربة بنجاح! لم يتم خصم أدوات أو حفظ مكافآت حقيقية.");
+        updateHeistTrialUI("انتهت التجربة بنجاح!");
       });
     })();
   </script>
