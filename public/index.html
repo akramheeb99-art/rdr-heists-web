@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سجل السرقات — 1885</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-vignette"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">1885</span>
+      <div>
+        <h1>ميدان السرقات والعمليات</h1>
+        <p class="subtitle">نظام العمليات التفاعلي المرتبط بحقيبة الشخصية</p>
+      </div>
+    </div>
+
+    <div id="authBox" class="auth-box">
+      <a href="/auth/discord" class="btn btn-gold">تسجيل الدخول عبر ديسكورد</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- شريط حالة الشخصية والحقيبة -->
+    <section id="statusPanel" class="panel status-panel hidden">
+      <div class="char-info">
+        <h2 id="charName">الشخصية المفعلة</h2>
+        <span id="charStatusBadge" class="badge">جاهز</span>
+      </div>
+      <div class="inv-preview">
+        <h3>أدوات الحقيبة الحالية</h3>
+        <div id="inventoryList" class="inv-tags"></div>
+      </div>
+    </section>
+
+    <!-- شبكة السرقات الخمس -->
+    <section class="heists-section">
+      <div class="section-head">
+        <h2>اختر العملية</h2>
+        <span class="hint">كل عملية تتكون من عدة مراحل متسلسلة وتتطلب أدوات محددة</span>
+      </div>
+      <div id="heistsGrid" class="heists-grid"></div>
+    </section>
+
+    <!-- مسرح تنفيذ السرقة والأنيميشن -->
+    <section id="heistStage" class="panel stage-panel hidden">
+      <div class="stage-header">
+        <div>
+          <span id="stageHeistTitle" class="stage-tag">العملية</span>
+          <h2 id="stageStepTitle">المرحلة 1</h2>
+        </div>
+        <button id="abortHeistBtn" class="btn btn-danger-outline">انسحاب</button>
+      </div>
+
+      <div class="progress-track">
+        <div id="stageProgressFill" class="progress-fill"></div>
+      </div>
+
+      <p id="stageDesc" class="stage-desc"></p>
+
+      <!-- منطقة اللعبة المصغرة والأنيميشن -->
+      <div id="minigameViewport" class="minigame-viewport"></div>
+
+      <div id="stageFeedback" class="stage-feedback"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
