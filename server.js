@@ -1,8 +1,6 @@
 // ==========================================
 // نظام وضع التجربة (Trial / Sandbox Mode)
 // ==========================================
-
-// قائمة سرقات افتراضية في حال لم تكن محملة من قاعدة البيانات أو ملف خاص
 const TRIAL_HEISTS = [
   {
     id: "valentine-bank",
@@ -20,7 +18,6 @@ const TRIAL_HEISTS = [
   }
 ];
 
-// جلب السرقات المتاحة للتجربة
 app.get("/api/heists/trial-list", (req, res) => {
   return res.json({
     ok: true,
@@ -29,7 +26,6 @@ app.get("/api/heists/trial-list", (req, res) => {
   });
 });
 
-// بدء سرقة في وضع التجربة (بدون التحقق من الأدوات أو خصمها)
 app.post("/api/heists/:id/trial/start", (req, res) => {
   const { id } = req.params;
   const heist = TRIAL_HEISTS.find((h) => h.id === id) || {
@@ -40,8 +36,7 @@ app.post("/api/heists/:id/trial/start", (req, res) => {
     steps: ["بدء العملية", "إتمام المرحلة", "إنهاء التجربة"]
   };
 
-  // حفظ جلسة تجربة مؤقتة في session فقط (ولا تلمس MongoDB أو رصيد اللاعب الحقيقي)
-  req.session.trialRun = {
+  const trialRun = {
     heistId: heist.id,
     heistName: heist.name,
     startedAt: Date.now(),
@@ -52,15 +47,18 @@ app.post("/api/heists/:id/trial/start", (req, res) => {
     noItemsRequired: true
   };
 
+  if (req.session) {
+    req.session.trialRun = trialRun;
+  }
+
   return res.json({
     ok: true,
     trial: true,
     message: `تم بدء "${heist.name}" في وضع التجربة بدون الحاجة لأي أدوات.`,
-    run: req.session.trialRun
+    run: trialRun
   });
 });
 
-// التقدم في مرحلة من مراحل التجربة
 app.post("/api/heists/trial/next-step", (req, res) => {
   const trialRun = req.session?.trialRun;
   if (!trialRun) {
@@ -83,10 +81,11 @@ app.post("/api/heists/trial/next-step", (req, res) => {
   });
 });
 
-// إنهاء السرقة التجريبية (لا يضيف مالاً حقيقياً ولا يخصم أدوات)
 app.post("/api/heists/trial/finish", (req, res) => {
-  const trialRun = req.session?.trialRun;
-  req.session.trialRun = null;
+  const trialRun = req.session?.trialRun || null;
+  if (req.session) {
+    req.session.trialRun = null;
+  }
 
   return res.json({
     ok: true,
