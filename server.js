@@ -1,5 +1,24 @@
+const express = require("express");
+const session = require("express-session");
+const path = require("path");
+
+const app = express();
+const PORT = process.env.PORT || 10000;
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || "rdr-heists-secret-1885",
+    resave: false,
+    saveUninitialized: false
+  })
+);
+
+app.use(express.static(path.join(__dirname, "public")));
+
 // ==========================================
-// نظام وضع التجربة (ضعه بعد تعريف app وقبل app.listen)
+// بيانات السرقات الأساسية والتجريبية
 // ==========================================
 const TRIAL_HEISTS = [
   {
@@ -18,6 +37,7 @@ const TRIAL_HEISTS = [
   }
 ];
 
+// مسار تجريبي لعرض قائمة السرقات التجريبية
 app.get("/api/heists/trial-list", (req, res) => {
   return res.json({
     ok: true,
@@ -26,6 +46,7 @@ app.get("/api/heists/trial-list", (req, res) => {
   });
 });
 
+// مسار بدء تجربة سرقة بدون أدوات أو خصم موارد
 app.post("/api/heists/:id/trial/start", (req, res) => {
   const { id } = req.params;
   const heist = TRIAL_HEISTS.find((h) => h.id === id) || {
@@ -59,6 +80,7 @@ app.post("/api/heists/:id/trial/start", (req, res) => {
   });
 });
 
+// مسار الانتقال للمرحلة التالية في وضع التجربة
 app.post("/api/heists/trial/next-step", (req, res) => {
   const trialRun = req.session?.trialRun;
   if (!trialRun) {
@@ -81,6 +103,7 @@ app.post("/api/heists/trial/next-step", (req, res) => {
   });
 });
 
+// مسار إنهاء التجربة بدون حفظ في قاعدة البيانات
 app.post("/api/heists/trial/finish", (req, res) => {
   const trialRun = req.session?.trialRun || null;
   if (req.session) {
@@ -100,4 +123,11 @@ app.post("/api/heists/trial/finish", (req, res) => {
         }
       : null
   });
+});
+
+// ==========================================
+// تشغيل السيرفر
+// ==========================================
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
