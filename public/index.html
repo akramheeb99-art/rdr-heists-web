@@ -244,7 +244,97 @@
       animation: shakeBox 0.25s linear;
     }
 
-    /* 4. أنيميشن الكسر والاقتحام */
+    /* 4. لعبة الأحبال والدوائر خلال 20 ثانية ثم قفل النظام */
+    .rope-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .rope-target-pill {
+      background: rgba(46, 204, 113, 0.16);
+      border: 1px solid #2ecc71;
+      color: #6df2a5;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .rope-time-pill {
+      background: rgba(240, 200, 85, 0.15);
+      border: 1px solid #f0c855;
+      color: #f0c855;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .rope-time-pill.locked {
+      background: rgba(231, 76, 60, 0.22);
+      border-color: #e74c3c;
+      color: #ff7b6d;
+    }
+    .rope-canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 310px;
+      margin: 10px auto 14px;
+      background-color: #090909;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 10px 10px;
+      border: 1px solid #2b2b2b;
+      border-radius: 10px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .rope-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .rope-node {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      margin-left: -11px;
+      margin-top: -11px;
+      border-radius: 50%;
+      background: #18c973;
+      border: 2px solid #8ff7c4;
+      box-shadow: 0 0 12px rgba(24, 201, 115, 0.75);
+      cursor: grab;
+      z-index: 2;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+    }
+    .rope-node:active {
+      cursor: grabbing;
+      transform: scale(1.18);
+    }
+    .rope-node.selected {
+      background: #f0c855;
+      border-color: #fff3c4;
+      box-shadow: 0 0 14px rgba(240, 200, 85, 0.95);
+    }
+    .rope-canvas-wrap.system-locked .rope-node {
+      pointer-events: none;
+      opacity: 0.55;
+      background: #7f8c8d;
+      border-color: #bdc3c7;
+      box-shadow: none;
+    }
+    .rope-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    /* 5. أنيميشن الكسر والاقتحام */
     .breach-bar-wrap {
       width: 100%;
       height: 22px;
@@ -269,7 +359,7 @@
       75% { transform: translateX(6px); }
     }
 
-    /* 5. أنيميشن التقدم والهروب */
+    /* 6. أنيميشن التقدم والهروب */
     .runner-track {
       position: relative;
       height: 46px;
@@ -345,13 +435,13 @@
       <div class="trial-header">
         <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
         <h2>تجربة نظام السرقات</h2>
-        <p>جرّب التهكير بالأكواد الضخمة، حفظ المربعات الخضراء، فك القفل، والكسر بدون خصم أدوات أو حفظ مكافآت حقيقية.</p>
+        <p>جرّب التهكير بالأكواد، المربعات الخضراء، توصيل الأحبال خلال 20 ثانية، فك القفل، والكسر بدون خصم أدوات أو حفظ مكافآت.</p>
       </div>
 
       <div class="trial-controls">
         <select id="trial-heist-select">
-          <option value="valentine-bank">سرقة بنك فالنتين (أكواد + ذاكرة خضراء + قفل + كسر)</option>
-          <option value="armadillo-train">سطو قطار أرماديلو (ذاكرة خضراء + أكواد + كسر + هروب)</option>
+          <option value="valentine-bank">سرقة بنك فالنتين (أكواد + ذاكرة خضراء + أحبال 20ث + قفل + كسر)</option>
+          <option value="armadillo-train">سطو قطار أرماديلو (أحبال 20ث + ذاكرة خضراء + أكواد + كسر + هروب)</option>
         </select>
 
         <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
@@ -411,7 +501,6 @@
       let animTimer = null;
       let stepCompleted = false;
 
-      // بنك أكواد ضخم جداً + توليد تلقائي لزيادة الكمية أكثر
       const BASE_HACK_CODES = [
         "1885-A7X9", "1885-K4M2", "1885-R8Z1", "1885-Q6B5", "1885-V3N9", "1885-L7P4",
         "1885-W2D8", "1885-H5C6", "1885-T9F3", "1885-J1G7", "1885-Y8S2", "1885-E4K9",
@@ -436,28 +525,35 @@
         const p = prefixes[i % prefixes.length];
         EXTRA_CODES.push(`${p}-${i}-${(i * 7) % 99}`);
       }
-
       const MASSIVE_HACK_CODES = Array.from(new Set([...BASE_HACK_CODES, ...EXTRA_CODES]));
+
+      const ROPE_SHAPES = [
+        { name: "مثلث إغلاق (3 حبال)", minLines: 3, minNodes: 3 },
+        { name: "مسار رباعي (4 حبال)", minLines: 4, minNodes: 4 },
+        { name: "شبكة خماسية (5 حبال)", minLines: 5, minNodes: 5 }
+      ];
 
       const SCENARIOS = {
         "valentine-bank": {
           heistName: "سرقة بنك فالنتين",
           simulatedLoot: 1500,
           stages: [
-            { type: "hack", title: "المرحلة 1: تهكير الأكواد المشفرة", desc: "ابحث عن الكود المطلوب وسط مجموعة كبيرة من الأكواد العشوائية واضغط عليه." },
-            { type: "memory", title: "المرحلة 2: ذاكرة المربعات الخضراء", desc: "احفظ أماكن المربعات الخضراء خلال 6 ثوانٍ، ثم اضغط عليها بعد اختفائها (6 محاولات للخطأ)." },
-            { type: "lockpick", title: "المرحلة 3: فك قفل الخزنة", desc: "أوقف المؤشر الذهبي داخل المنطقة الخضراء لفك القفل." },
-            { type: "breach", title: "المرحلة 4: كسر الباب الحديدي", desc: "اضغط زر الكسر المتكرر حتى يكتمل شريط الكسر 100%." }
+            { type: "hack", title: "المرحلة 1: تهكير الأكواد المشفرة", desc: "ابحث عن الكود المطلوب وسط مجموعة كبيرة من الأكواد واضغط عليه." },
+            { type: "memory", title: "المرحلة 2: ذاكرة المربعات الخضراء", desc: "احفظ أماكن المربعات الخضراء خلال 6 ثوانٍ، ثم اضغط عليها بعد اختفائها (6 محاولات)." },
+            { type: "rope", title: "المرحلة 3: توصيل وتحريك الأحبال عبر الدوائر", desc: "حرّك الدوائر أو صلها لتكوين الشكل المطلوب خلال 20 ثانية فقط قبل قفل النظام." },
+            { type: "lockpick", title: "المرحلة 4: فك قفل الخزنة", desc: "أوقف المؤشر الذهبي داخل المنطقة الخضراء لفك القفل." },
+            { type: "breach", title: "المرحلة 5: كسر الباب الحديدي", desc: "اضغط زر الكسر المتكرر حتى يكتمل شريط الكسر 100%." }
           ]
         },
         "armadillo-train": {
           heistName: "سطو قطار أرماديلو",
           simulatedLoot: 2800,
           stages: [
-            { type: "memory", title: "المرحلة 1: مسح المربعات الخضراء", desc: "احفظ مواقع المربعات الخضراء خلال 6 ثوانٍ قبل أن تختفي، ولديك 6 محاولات." },
-            { type: "hack", title: "المرحلة 2: فك شفرة الفرامل والربط", desc: "اختر الكود الصحيح من بين عشرات الأكواد لتعطيل نظام العربة." },
-            { type: "breach", title: "المرحلة 3: كسر أقفال العربة", desc: "وجّه ضربات متتالية لكسر القفل والوصول للغنيمة." },
-            { type: "escape", title: "المرحلة 4: تأمين الغنيمة والهروب", desc: "تحرك بالفرقة حتى تصل إلى نقطة الهروب الآمنة." }
+            { type: "rope", title: "المرحلة 1: توصيل وتحريك الأحبال عبر الدوائر", desc: "كوّن الشكل المطلوب عبر الدوائر خلال 20 ثانية وإلا سيقفل النظام التحكم في هذه المرحلة." },
+            { type: "memory", title: "المرحلة 2: مسح المربعات الخضراء", desc: "احفظ مواقع المربعات الخضراء خلال 6 ثوانٍ قبل أن تختفي، ولديك 6 محاولات." },
+            { type: "hack", title: "المرحلة 3: فك شفرة الفرامل والربط", desc: "اختر الكود الصحيح من بين عشرات الأكواد لتعطيل نظام العربة." },
+            { type: "breach", title: "المرحلة 4: كسر أقفال العربة", desc: "وجّه ضربات متتالية لكسر القفل والوصول للغنيمة." },
+            { type: "escape", title: "المرحلة 5: تأمين الغنيمة والهروب", desc: "تحرك بالفرقة حتى تصل إلى نقطة الهروب الآمنة." }
           ]
         }
       };
@@ -485,9 +581,197 @@
         arenaEl.style.display = "block";
         progressFillEl.style.width = `${Math.round(((index + 1) / total) * 100)}%`;
 
-        // 1. لعبة حفظ المربعات الخضراء (6 ثوانٍ + 6 محاولات + أحمر عند الخطأ)
+        // 1. لعبة الأحبال والدوائر (20 ثانية ثم يقفل النظام التحكم)
+        if (stage.type === "rope") {
+          const shapeTarget = ROPE_SHAPES[Math.floor(Math.random() * ROPE_SHAPES.length)];
+          let timeLeft = 20.0;
+          let systemLocked = false;
+          let selectedNodeId = null;
+
+          // 8 دوائر مبدئية متصلة بأحبال مثل الصورة
+          const nodes = [
+            { id: 0, x: 12, y: 52 },
+            { id: 1, x: 34, y: 46 },
+            { id: 2, x: 78, y: 26 },
+            { id: 3, x: 92, y: 50 },
+            { id: 4, x: 20, y: 86 },
+            { id: 5, x: 48, y: 88 },
+            { id: 6, x: 64, y: 84 },
+            { id: 7, x: 72, y: 72 }
+          ];
+
+          const links = [
+            [0, 2],
+            [2, 3],
+            [3, 0],
+            [1, 5],
+            [5, 4],
+            [6, 7]
+          ];
+
+          minigameContentEl.innerHTML = `
+            <div class="mini-title">${stage.title}</div>
+            <div class="mini-sub">${stage.desc}</div>
+            <div class="rope-top-bar">
+              <span class="rope-target-pill">الشكل المطلوب: ${shapeTarget.name}</span>
+              <span id="rope-timer-pill" class="rope-time-pill">الوقت المتبقي: 20.0 ثانية</span>
+            </div>
+            <div id="rope-canvas" class="rope-canvas-wrap">
+              <svg id="rope-svg" class="rope-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="rope-actions">
+              <button id="btn-confirm-rope" type="button" class="btn btn-gold">تأكيد الشكل</button>
+              <button id="btn-reset-rope" type="button" class="btn btn-danger-outline">إعادة ترتيب الأحبال</button>
+            </div>
+            <div id="mini-feedback" class="mini-feedback warn-text">اسحب الدوائر أو اضغط دائرتين لتوصيل حبل بينهما — لديك 20 ثانية فقط!</div>
+          `;
+
+          const canvasEl = document.getElementById("rope-canvas");
+          const svgEl = document.getElementById("rope-svg");
+          const timerPill = document.getElementById("rope-timer-pill");
+          const confirmBtn = document.getElementById("btn-confirm-rope");
+          const resetBtn = document.getElementById("btn-reset-rope");
+          const fb = document.getElementById("mini-feedback");
+
+          function drawRopesAndNodes() {
+            if (!svgEl || !canvasEl) return;
+            svgEl.innerHTML = links
+              .map(([a, b]) => {
+                const n1 = nodes[a];
+                const n2 = nodes[b];
+                return `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="#18c973" stroke-width="0.9" stroke-opacity="0.9" />`;
+              })
+              .join("");
+
+            canvasEl.querySelectorAll(".rope-node").forEach(el => el.remove());
+
+            nodes.forEach(node => {
+              const dot = document.createElement("div");
+              dot.className = `rope-node ${selectedNodeId === node.id ? "selected" : ""}`;
+              dot.style.left = `${node.x}%`;
+              dot.style.top = `${node.y}%`;
+              dot.title = `دائرة #${node.id + 1}`;
+
+              dot.addEventListener("pointerdown", (e) => {
+                if (systemLocked || stepCompleted) return;
+                e.preventDefault();
+
+                const rect = canvasEl.getBoundingClientRect();
+                let moved = false;
+
+                const onMove = (ev) => {
+                  if (systemLocked || stepCompleted) return;
+                  const nx = ((ev.clientX - rect.left) / rect.width) * 100;
+                  const ny = ((ev.clientY - rect.top) / rect.height) * 100;
+                  node.x = Math.max(6, Math.min(94, nx));
+                  node.y = Math.max(8, Math.min(92, ny));
+                  moved = true;
+                  drawRopesAndNodes();
+                };
+
+                const onUp = () => {
+                  window.removeEventListener("pointermove", onMove);
+                  window.removeEventListener("pointerup", onUp);
+                  if (systemLocked || stepCompleted) return;
+
+                  if (!moved) {
+                    if (selectedNodeId === null) {
+                      selectedNodeId = node.id;
+                      drawRopesAndNodes();
+                      if (fb) {
+                        fb.className = "mini-feedback warn-text";
+                        fb.textContent = `تم تحديد الدائرة #${node.id + 1} — اضغط دائرة أخرى لتوصيل حبل أو اسحبها.`;
+                      }
+                    } else if (selectedNodeId === node.id) {
+                      selectedNodeId = null;
+                      drawRopesAndNodes();
+                    } else {
+                      const exists = links.some(
+                        ([a, b]) => (a === selectedNodeId && b === node.id) || (a === node.id && b === selectedNodeId)
+                      );
+                      if (!exists) {
+                        links.push([selectedNodeId, node.id]);
+                      }
+                      selectedNodeId = null;
+                      drawRopesAndNodes();
+                      if (fb) {
+                        fb.className = "mini-feedback ok-text";
+                        fb.textContent = `تم توصيل حبل جديد! إجمالي الأحبال الحالية: ${links.length} — اضغط (تأكيد الشكل).`;
+                      }
+                    }
+                  }
+                };
+
+                window.addEventListener("pointermove", onMove);
+                window.addEventListener("pointerup", onUp);
+              });
+
+              canvasEl.appendChild(dot);
+            });
+          }
+
+          drawRopesAndNodes();
+
+          function lockRopeSystem() {
+            systemLocked = true;
+            selectedNodeId = null;
+            drawRopesAndNodes();
+            if (canvasEl) canvasEl.classList.add("system-locked");
+            if (confirmBtn) confirmBtn.disabled = true;
+            if (timerPill) {
+              timerPill.classList.add("locked");
+              timerPill.textContent = "الوقت انتهى — النظام مقفل";
+            }
+            if (fb) {
+              fb.className = "mini-feedback err-text";
+              fb.textContent = "انتهت 20 ثانية! النظام أغلق التحكم في هذه المرحلة. اضغط (إعادة ترتيب الأحبال) لإعادة المحاولة.";
+            }
+          }
+
+          animTimer = setInterval(() => {
+            if (stepCompleted || systemLocked) {
+              clearAnim();
+              return;
+            }
+            timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
+            if (timerPill) {
+              timerPill.textContent = `الوقت المتبقي: ${timeLeft.toFixed(1)} ثانية`;
+            }
+            if (timeLeft <= 0) {
+              clearAnim();
+              lockRopeSystem();
+            }
+          }, 100);
+
+          confirmBtn.addEventListener("click", () => {
+            if (systemLocked || stepCompleted) return;
+            const involvedNodes = new Set();
+            links.forEach(([a, b]) => {
+              involvedNodes.add(a);
+              involvedNodes.add(b);
+            });
+
+            if (links.length >= shapeTarget.minLines && involvedNodes.size >= shapeTarget.minNodes) {
+              markStepDone(`تم تشكيل (${shapeTarget.name}) بنجاح قبل انتهاء المهلة!`);
+            } else {
+              if (fb) {
+                fb.className = "mini-feedback warn-text";
+                fb.textContent = `الشكل غير مكتمل بعد! المطلوب: ${shapeTarget.name}. حرّك الدوائر أو وصّل أحبالاً إضافية.`;
+              }
+            }
+          });
+
+          resetBtn.addEventListener("click", () => {
+            if (!stepCompleted && activeRun) {
+              renderMinigame(stage, index, total);
+            }
+          });
+          return;
+        }
+
+        // 2. لعبة حفظ المربعات الخضراء (6 ثوانٍ + 6 محاولات + أحمر عند الخطأ)
         if (stage.type === "memory") {
-          const totalCells = 36; // شبكة 6x6
+          const totalCells = 36;
           const greenCount = 6;
           const allIndices = Array.from({ length: totalCells }, (_, i) => i);
           const greenSet = new Set(
@@ -580,7 +864,6 @@
                 }
 
                 if (wrongAttempts >= maxWrong) {
-                  // إظهار المربعات الخضراء المتبقية وإعادة جولة جديدة تلقائياً
                   cells.forEach((c, i) => {
                     if (greenSet.has(i)) c.classList.add("green-reveal");
                   });
@@ -603,7 +886,7 @@
           return;
         }
 
-        // 2. لعبة تهكير الأكواد الضخمة (16 كوداً معروضاً من أصل أكثر من 180 كوداً)
+        // 3. لعبة تهكير الأكواد الضخمة
         if (stage.type === "hack") {
           const poolShuffled = [...MASSIVE_HACK_CODES].sort(() => Math.random() - 0.5);
           const choices = poolShuffled.slice(0, 16);
@@ -647,7 +930,7 @@
           return;
         }
 
-        // 3. أنيميشن فك القفل الدوار
+        // 4. أنيميشن فك القفل الدوار
         if (stage.type === "lockpick") {
           minigameContentEl.innerHTML = `
             <div class="mini-title">${stage.title}</div>
@@ -688,7 +971,7 @@
           return;
         }
 
-        // 4. أنيميشن الكسر والاقتحام
+        // 5. أنيميشن الكسر والاقتحام
         if (stage.type === "breach") {
           minigameContentEl.innerHTML = `
             <div class="mini-title">${stage.title}</div>
@@ -718,7 +1001,7 @@
           return;
         }
 
-        // 5. أنيميشن التقدم والهروب
+        // 6. أنيميشن التقدم والهروب
         minigameContentEl.innerHTML = `
           <div class="mini-title">${stage.title}</div>
           <div class="mini-sub">${stage.desc}</div>
