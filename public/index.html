@@ -134,10 +134,23 @@
       box-shadow: 0 0 12px rgba(240, 200, 85, 0.8);
     }
 
-    /* 2. أنيميشن التهكير وكسر الشفرة */
+    /* 2. أنيميشن التهكير وكسر الشفرات الضخمة */
+    .hack-code-banner {
+      display: inline-block;
+      background: #1c1711;
+      border: 1px solid #c59b27;
+      color: #2ecc71;
+      font-family: monospace;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+      letter-spacing: 1px;
+      margin-inline-start: 6px;
+    }
     .hack-matrix {
       display: grid;
-      grid-template-columns: repeat(4, minmax(60px, 1fr));
+      grid-template-columns: repeat(4, minmax(95px, 1fr));
       gap: 8px;
       margin: 12px 0;
     }
@@ -148,14 +161,14 @@
       border: 1px solid #493c1e;
       border-radius: 8px;
       font-family: monospace;
-      font-size: 16px;
+      font-size: 13px;
       font-weight: bold;
       color: #e8dec8;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.2s ease;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
     }
     .hack-cell:hover {
-      transform: scale(1.04);
+      transform: scale(1.03);
       border-color: #f0c855;
     }
     .hack-cell.target-pulse {
@@ -163,10 +176,75 @@
     }
     @keyframes pulseGlow {
       from { box-shadow: inset 0 0 0 rgba(240, 200, 85, 0); }
-      to { box-shadow: inset 0 0 14px rgba(240, 200, 85, 0.35); }
+      to { box-shadow: inset 0 0 14px rgba(240, 200, 85, 0.3); }
     }
 
-    /* 3. أنيميشن الكسر والاقتحام */
+    /* 3. لعبة حفظ المربعات الخضراء (6 ثوانٍ + 6 محاولات + أحمر عند الخطأ) */
+    .mem-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .mem-timer-bar {
+      width: 100%;
+      height: 7px;
+      background: #24201a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .mem-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: #2ecc71;
+      transition: width 0.1s linear;
+    }
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      max-width: 390px;
+      margin: 12px auto;
+      padding: 10px;
+      background: #181613;
+      border: 1px solid #3c3528;
+      border-radius: 10px;
+    }
+    .mem-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      background: #3a3835;
+      border: 1px solid #4e4b46;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .mem-cell:hover:not(:disabled) {
+      transform: scale(1.05);
+      border-color: #f0c855;
+    }
+    .mem-cell.green-reveal {
+      background: #27c96b;
+      border-color: #6df2a5;
+      box-shadow: 0 0 12px rgba(39, 201, 107, 0.55);
+    }
+    .mem-cell.green-found {
+      background: #2ecc71;
+      border-color: #b7ffd5;
+      box-shadow: 0 0 10px rgba(46, 204, 113, 0.7);
+    }
+    .mem-cell.red-wrong {
+      background: #e74c3c;
+      border-color: #ff9488;
+      box-shadow: 0 0 12px rgba(231, 76, 60, 0.75);
+      animation: shakeBox 0.25s linear;
+    }
+
+    /* 4. أنيميشن الكسر والاقتحام */
     .breach-bar-wrap {
       width: 100%;
       height: 22px;
@@ -191,7 +269,7 @@
       75% { transform: translateX(6px); }
     }
 
-    /* 4. أنيميشن التقدم والهروب */
+    /* 5. أنيميشن التقدم والهروب */
     .runner-track {
       position: relative;
       height: 46px;
@@ -220,6 +298,7 @@
     }
     .ok-text { color: #2ecc71; }
     .warn-text { color: #f0c855; }
+    .err-text { color: #ff6b5b; }
   </style>
 </head>
 <body>
@@ -266,13 +345,13 @@
       <div class="trial-header">
         <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
         <h2>تجربة نظام السرقات</h2>
-        <p>جرّب التهكير وفك القفل والكسر والأنيميشن بالكامل بدون خصم أدوات أو حفظ مكافآت حقيقية.</p>
+        <p>جرّب التهكير بالأكواد الضخمة، حفظ المربعات الخضراء، فك القفل، والكسر بدون خصم أدوات أو حفظ مكافآت حقيقية.</p>
       </div>
 
       <div class="trial-controls">
         <select id="trial-heist-select">
-          <option value="valentine-bank">سرقة بنك فالنتين (تهكير + فك قفل + كسر)</option>
-          <option value="armadillo-train">سطو قطار أرماديلو (كسر + تهكير + هروب)</option>
+          <option value="valentine-bank">سرقة بنك فالنتين (أكواد + ذاكرة خضراء + قفل + كسر)</option>
+          <option value="armadillo-train">سطو قطار أرماديلو (ذاكرة خضراء + أكواد + كسر + هروب)</option>
         </select>
 
         <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
@@ -332,23 +411,53 @@
       let animTimer = null;
       let stepCompleted = false;
 
+      // بنك أكواد ضخم جداً + توليد تلقائي لزيادة الكمية أكثر
+      const BASE_HACK_CODES = [
+        "1885-A7X9", "1885-K4M2", "1885-R8Z1", "1885-Q6B5", "1885-V3N9", "1885-L7P4",
+        "1885-W2D8", "1885-H5C6", "1885-T9F3", "1885-J1G7", "1885-Y8S2", "1885-E4K9",
+        "0x9F4A", "0x3B8C", "0x7E1D", "0x5A6F", "0xC209", "0x8D44", "0x6F12", "0xA93E",
+        "0x4E77", "0x1C9B", "0xD52A", "0x2F80", "RDR-8842", "RDR-5190", "RDR-3074", "RDR-9921",
+        "RDR-6418", "RDR-2753", "RDR-7309", "RDR-4165", "RDR-1098", "RDR-8532", "RDR-4920", "RDR-6784",
+        "VAULT-901", "VAULT-442", "VAULT-778", "VAULT-129", "VAULT-635", "VAULT-880", "VAULT-314", "VAULT-557",
+        "TRN-1885A", "TRN-1885B", "TRN-1885C", "TRN-1885D", "TRN-1885E", "TRN-1885F", "TRN-1885G", "TRN-1885H",
+        "SEC-X01", "SEC-X02", "SEC-X03", "SEC-X04", "SEC-X05", "SEC-X06", "SEC-X07", "SEC-X08",
+        "SEC-X09", "SEC-X10", "SEC-X11", "SEC-X12", "SEC-Y21", "SEC-Y22", "SEC-Y23", "SEC-Y24",
+        "KEY-771A", "KEY-882B", "KEY-993C", "KEY-114D", "KEY-225E", "KEY-336F", "KEY-447G", "KEY-558H",
+        "CODE-4091", "CODE-5102", "CODE-6213", "CODE-7324", "CODE-8435", "CODE-9546", "CODE-1657", "CODE-2768",
+        "LOCK-A11", "LOCK-B22", "LOCK-C33", "LOCK-D44", "LOCK-E55", "LOCK-F66", "LOCK-G77", "LOCK-H88",
+        "NODE-9001", "NODE-9002", "NODE-9003", "NODE-9004", "NODE-9005", "NODE-9006", "NODE-9007", "NODE-9008",
+        "SAFE-301", "SAFE-302", "SAFE-303", "SAFE-304", "SAFE-305", "SAFE-306", "SAFE-307", "SAFE-308",
+        "BRK-701X", "BRK-702X", "BRK-703X", "BRK-704X", "BRK-705X", "BRK-706X", "BRK-707X", "BRK-708X"
+      ];
+
+      const EXTRA_CODES = [];
+      const prefixes = ["RDR", "VLT", "TRN", "COD", "SYS", "KEY", "HEX", "ARC"];
+      for (let i = 1000; i < 1240; i += 4) {
+        const p = prefixes[i % prefixes.length];
+        EXTRA_CODES.push(`${p}-${i}-${(i * 7) % 99}`);
+      }
+
+      const MASSIVE_HACK_CODES = Array.from(new Set([...BASE_HACK_CODES, ...EXTRA_CODES]));
+
       const SCENARIOS = {
         "valentine-bank": {
           heistName: "سرقة بنك فالنتين",
           simulatedLoot: 1500,
           stages: [
-            { type: "hack", title: "المرحلة 1: تهكير لوحة الإنذار", desc: "اضغط على الرمز الصحيح الذي يظهر في الهدف لكسر النظام." },
-            { type: "lockpick", title: "المرحلة 2: فك قفل الخزنة", desc: "أوقف المؤشر الذهبي داخل المنطقة الخضراء لفك القفل." },
-            { type: "breach", title: "المرحلة 3: كسر الباب الحديدي", desc: "اضغط زر الكسر المتكرر حتى يكتمل شريط الكسر 100%." }
+            { type: "hack", title: "المرحلة 1: تهكير الأكواد المشفرة", desc: "ابحث عن الكود المطلوب وسط مجموعة كبيرة من الأكواد العشوائية واضغط عليه." },
+            { type: "memory", title: "المرحلة 2: ذاكرة المربعات الخضراء", desc: "احفظ أماكن المربعات الخضراء خلال 6 ثوانٍ، ثم اضغط عليها بعد اختفائها (6 محاولات للخطأ)." },
+            { type: "lockpick", title: "المرحلة 3: فك قفل الخزنة", desc: "أوقف المؤشر الذهبي داخل المنطقة الخضراء لفك القفل." },
+            { type: "breach", title: "المرحلة 4: كسر الباب الحديدي", desc: "اضغط زر الكسر المتكرر حتى يكتمل شريط الكسر 100%." }
           ]
         },
         "armadillo-train": {
           heistName: "سطو قطار أرماديلو",
           simulatedLoot: 2800,
           stages: [
-            { type: "breach", title: "المرحلة 1: كسر قفل العربة", desc: "اضغط زر الكسر المتكرر لفتح باب العربة بالقوة." },
-            { type: "hack", title: "المرحلة 2: تهكير نظام الفرامل", desc: "اختر الرمز المطابق للشفرة المطلوبة لتعطيل النظام." },
-            { type: "escape", title: "المرحلة 3: تأمين الغنيمة والهروب", desc: "اضغط زر التقدم والهروب حتى تصل لنقطة الأمان." }
+            { type: "memory", title: "المرحلة 1: مسح المربعات الخضراء", desc: "احفظ مواقع المربعات الخضراء خلال 6 ثوانٍ قبل أن تختفي، ولديك 6 محاولات." },
+            { type: "hack", title: "المرحلة 2: فك شفرة الفرامل والربط", desc: "اختر الكود الصحيح من بين عشرات الأكواد لتعطيل نظام العربة." },
+            { type: "breach", title: "المرحلة 3: كسر أقفال العربة", desc: "وجّه ضربات متتالية لكسر القفل والوصول للغنيمة." },
+            { type: "escape", title: "المرحلة 4: تأمين الغنيمة والهروب", desc: "تحرك بالفرقة حتى تصل إلى نقطة الهروب الآمنة." }
           ]
         }
       };
@@ -361,6 +470,7 @@
       }
 
       function markStepDone(msg) {
+        clearAnim();
         stepCompleted = true;
         const fb = document.getElementById("mini-feedback");
         if (fb) {
@@ -375,6 +485,169 @@
         arenaEl.style.display = "block";
         progressFillEl.style.width = `${Math.round(((index + 1) / total) * 100)}%`;
 
+        // 1. لعبة حفظ المربعات الخضراء (6 ثوانٍ + 6 محاولات + أحمر عند الخطأ)
+        if (stage.type === "memory") {
+          const totalCells = 36; // شبكة 6x6
+          const greenCount = 6;
+          const allIndices = Array.from({ length: totalCells }, (_, i) => i);
+          const greenSet = new Set(
+            allIndices.sort(() => Math.random() - 0.5).slice(0, greenCount)
+          );
+          const foundSet = new Set();
+          let wrongAttempts = 0;
+          const maxWrong = 6;
+          let memorizePhase = true;
+          let secondsLeft = 6.0;
+
+          minigameContentEl.innerHTML = `
+            <div class="mini-title">${stage.title}</div>
+            <div class="mini-sub">${stage.desc}</div>
+            <div class="mem-hud">
+              <span id="mem-phase-label" class="warn-text">احفظ المربعات الخضراء (${greenCount} مربعات)</span>
+              <span id="mem-sec-label">الوقت المتبقي: 6.0 ثانية</span>
+              <span id="mem-tries-label">الأخطاء: 0 / ${maxWrong}</span>
+            </div>
+            <div class="mem-timer-bar">
+              <div id="mem-timer-fill" class="mem-timer-fill"></div>
+            </div>
+            <div id="mem-grid" class="mem-grid">
+              ${allIndices.map(i => `<button type="button" class="mem-cell ${greenSet.has(i) ? "green-reveal" : ""}" data-idx="${i}"></button>`).join("")}
+            </div>
+            <div id="mini-feedback" class="mini-feedback warn-text">ركّز على أماكن المربعات الخضراء قبل مرور 6 ثوانٍ...</div>
+          `;
+
+          const phaseLabel = document.getElementById("mem-phase-label");
+          const secLabel = document.getElementById("mem-sec-label");
+          const triesLabel = document.getElementById("mem-tries-label");
+          const timerFill = document.getElementById("mem-timer-fill");
+          const fb = document.getElementById("mini-feedback");
+          const cells = Array.from(minigameContentEl.querySelectorAll(".mem-cell"));
+
+          function hideGreenSquares() {
+            memorizePhase = false;
+            cells.forEach(cell => cell.classList.remove("green-reveal"));
+            if (phaseLabel) {
+              phaseLabel.className = "ok-text";
+              phaseLabel.textContent = "اختفت المربعات! اضغط على أماكن المربعات الخضراء";
+            }
+            if (secLabel) secLabel.textContent = "بدأت مرحلة الاختيار";
+            if (timerFill) timerFill.style.width = "0%";
+            if (fb) {
+              fb.className = "mini-feedback warn-text";
+              fb.textContent = `اضغط على المربعات الخضراء (${foundSet.size}/${greenCount}) — الأخطاء المتبقية: ${maxWrong - wrongAttempts}`;
+            }
+          }
+
+          animTimer = setInterval(() => {
+            if (!memorizePhase || stepCompleted) {
+              clearAnim();
+              return;
+            }
+            secondsLeft = Math.max(0, +(secondsLeft - 0.1).toFixed(1));
+            if (secLabel) secLabel.textContent = `الوقت المتبقي: ${secondsLeft.toFixed(1)} ثانية`;
+            if (timerFill) timerFill.style.width = `${Math.max(0, (secondsLeft / 6.0) * 100)}%`;
+
+            if (secondsLeft <= 0) {
+              clearAnim();
+              hideGreenSquares();
+            }
+          }, 100);
+
+          cells.forEach(cell => {
+            cell.addEventListener("click", () => {
+              if (stepCompleted || memorizePhase) return;
+              const idx = Number(cell.getAttribute("data-idx"));
+
+              if (greenSet.has(idx)) {
+                if (!foundSet.has(idx)) {
+                  foundSet.add(idx);
+                  cell.classList.remove("red-wrong");
+                  cell.classList.add("green-found");
+                }
+                if (foundSet.size === greenSet.size) {
+                  markStepDone(`أحسنت! حددت جميع المربعات الخضراء (${greenCount}/${greenCount}) بأخطاء ${wrongAttempts}/${maxWrong}.`);
+                } else if (fb) {
+                  fb.className = "mini-feedback ok-text";
+                  fb.textContent = `مربع صحيح! (${foundSet.size}/${greenCount}) — الأخطاء: ${wrongAttempts}/${maxWrong}`;
+                }
+              } else {
+                if (!cell.classList.contains("red-wrong")) {
+                  wrongAttempts += 1;
+                  cell.classList.add("red-wrong");
+                }
+                if (triesLabel) {
+                  triesLabel.textContent = `الأخطاء: ${wrongAttempts} / ${maxWrong}`;
+                }
+
+                if (wrongAttempts >= maxWrong) {
+                  // إظهار المربعات الخضراء المتبقية وإعادة جولة جديدة تلقائياً
+                  cells.forEach((c, i) => {
+                    if (greenSet.has(i)) c.classList.add("green-reveal");
+                  });
+                  if (fb) {
+                    fb.className = "mini-feedback err-text";
+                    fb.textContent = "استنفدت جميع المحاولات (6/6)! تم كشف المربعات الخضراء وسيتم بدء محاولة جديدة...";
+                  }
+                  setTimeout(() => {
+                    if (!stepCompleted && activeRun) {
+                      renderMinigame(stage, index, total);
+                    }
+                  }, 1500);
+                } else if (fb) {
+                  fb.className = "mini-feedback err-text";
+                  fb.textContent = `مربع خاطئ (أحمر)! متبقي لك ${maxWrong - wrongAttempts} محاولات.`;
+                }
+              }
+            });
+          });
+          return;
+        }
+
+        // 2. لعبة تهكير الأكواد الضخمة (16 كوداً معروضاً من أصل أكثر من 180 كوداً)
+        if (stage.type === "hack") {
+          const poolShuffled = [...MASSIVE_HACK_CODES].sort(() => Math.random() - 0.5);
+          const choices = poolShuffled.slice(0, 16);
+          const targetCode = choices[Math.floor(Math.random() * choices.length)];
+
+          minigameContentEl.innerHTML = `
+            <div class="mini-title">${stage.title}</div>
+            <div class="mini-sub">
+              ${stage.desc}
+              <br/>
+              الكود المطلوب فكه (من بنك يضم ${MASSIVE_HACK_CODES.length} كود):
+              <span class="hack-code-banner">${targetCode}</span>
+            </div>
+            <div class="hack-matrix">
+              ${choices.map(c => `<button type="button" class="hack-cell target-pulse" data-code="${c}">${c}</button>`).join("")}
+            </div>
+            <div id="mini-feedback" class="mini-feedback warn-text">اختر الكود المطابق من الشبكة لاختراق النظام</div>
+          `;
+
+          const fb = document.getElementById("mini-feedback");
+          minigameContentEl.querySelectorAll(".hack-cell").forEach(btn => {
+            btn.addEventListener("click", () => {
+              if (stepCompleted) return;
+              const picked = btn.getAttribute("data-code");
+              if (picked === targetCode) {
+                btn.style.background = "rgba(46, 204, 113, 0.25)";
+                btn.style.borderColor = "#2ecc71";
+                markStepDone(`تم فك التشفير بنجاح عبر الكود ${targetCode}!`);
+              } else {
+                btn.style.background = "rgba(231, 76, 60, 0.25)";
+                btn.style.borderColor = "#e74c3c";
+                btn.classList.add("shake-anim");
+                setTimeout(() => btn.classList.remove("shake-anim"), 260);
+                if (fb) {
+                  fb.className = "mini-feedback err-text";
+                  fb.textContent = `الكود ${picked} غير مطابق! ابحث عن ${targetCode}`;
+                }
+              }
+            });
+          });
+          return;
+        }
+
+        // 3. أنيميشن فك القفل الدوار
         if (stage.type === "lockpick") {
           minigameContentEl.innerHTML = `
             <div class="mini-title">${stage.title}</div>
@@ -403,12 +676,11 @@
           stopBtn.addEventListener("click", () => {
             if (stepCompleted) return;
             if (pos >= 38 && pos <= 58) {
-              clearAnim();
               markStepDone("تم فك قفل الخزنة بنجاح!");
             } else {
               const fb = document.getElementById("mini-feedback");
               if (fb) {
-                fb.className = "mini-feedback warn-text";
+                fb.className = "mini-feedback err-text";
                 fb.textContent = "المؤشر خارج المنطقة الخضراء! حاول مرة أخرى.";
               }
             }
@@ -416,42 +688,7 @@
           return;
         }
 
-        if (stage.type === "hack") {
-          const codes = ["A7", "X9", "K4", "M2", "R8", "Z1", "Q6", "B5"];
-          const target = codes[Math.floor(Math.random() * codes.length)];
-          const shuffled = [...codes].sort(() => Math.random() - 0.5);
-
-          minigameContentEl.innerHTML = `
-            <div class="mini-title">${stage.title}</div>
-            <div class="mini-sub">${stage.desc} — الشفرة المطلوبة: <strong style="color:#2ecc71;">${target}</strong></div>
-            <div class="hack-matrix">
-              ${shuffled.map(c => `<button type="button" class="hack-cell target-pulse" data-code="${c}">${c}</button>`).join("")}
-            </div>
-            <div id="mini-feedback" class="mini-feedback warn-text">اختر الشفرة الصحيحة لاختراق النظام</div>
-          `;
-
-          minigameContentEl.querySelectorAll(".hack-cell").forEach(btn => {
-            btn.addEventListener("click", () => {
-              if (stepCompleted) return;
-              const picked = btn.getAttribute("data-code");
-              if (picked === target) {
-                btn.style.background = "rgba(46, 204, 113, 0.25)";
-                btn.style.borderColor = "#2ecc71";
-                markStepDone(`تم اختراق النظام بالشفرة ${target}!`);
-              } else {
-                btn.classList.add("shake-anim");
-                setTimeout(() => btn.classList.remove("shake-anim"), 260);
-                const fb = document.getElementById("mini-feedback");
-                if (fb) {
-                  fb.className = "mini-feedback warn-text";
-                  fb.textContent = `الشفرة ${picked} خاطئة! ابحث عن ${target}`;
-                }
-              }
-            });
-          });
-          return;
-        }
-
+        // 4. أنيميشن الكسر والاقتحام
         if (stage.type === "breach") {
           minigameContentEl.innerHTML = `
             <div class="mini-title">${stage.title}</div>
@@ -481,7 +718,7 @@
           return;
         }
 
-        // escape / مسار الهروب
+        // 5. أنيميشن التقدم والهروب
         minigameContentEl.innerHTML = `
           <div class="mini-title">${stage.title}</div>
           <div class="mini-sub">${stage.desc}</div>
