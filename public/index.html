@@ -104,77 +104,176 @@
       margin-bottom: 14px;
     }
 
-    /* 0. لعبة ترتيب الأرقام 1 إلى 16 خلال 12 ثانية */
-    .num-game-wrap {
-      max-width: 440px;
-      margin: 10px auto;
-      background: #101824;
-      border: 1px solid #29384d;
+    /* 0. نظام تهكير البصمات (10 بصمات متنوعة + اختيار 3 أجزاء من اليسار لمطابقة اليمين) */
+    .fp-terminal {
+      background: #070a09;
+      border: 1px solid #2e4238;
       border-radius: 12px;
       padding: 14px;
+      max-width: 650px;
+      margin: 10px auto;
+      direction: ltr;
     }
-    .num-hud {
+    .fp-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #c8d8eb;
-    }
-    .num-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-      direction: ltr;
-    }
-    .num-tile {
-      aspect-ratio: 1 / 1;
+      padding: 6px 10px;
+      background: #0d1411;
+      border: 1px solid #263830;
       border-radius: 8px;
-      background: #2b3c54;
-      border: 1px solid #435b7d;
-      color: #a9c7eb;
-      font-size: 22px;
-      font-weight: 800;
       font-family: monospace;
+      font-size: 13px;
+      color: #82b89c;
+      margin-bottom: 12px;
+    }
+    .fp-clock {
+      color: #ff4b4b;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+    .fp-workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 620px) {
+      .fp-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+    .fp-panel-box {
+      background: #0a0f0d;
+      border: 1px solid #263830;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fp-panel-label {
+      text-align: center;
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #8fb8a3;
+      background: #131d18;
+      padding: 4px 8px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .fp-components-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .fp-comp-btn {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #0e1411;
+      border: 1px solid #293b32;
+      border-radius: 8px;
+      padding: 6px;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .num-tile:hover:not(:disabled) {
-      transform: scale(1.04);
-      border-color: #6ea8fe;
-      background: #354a68;
+    .fp-comp-btn:hover {
+      border-color: #7ee8b2;
+      transform: scale(1.03);
     }
-    .num-tile.done {
-      background: #192434;
-      border-color: #27364c;
-      color: #556880;
-      cursor: default;
+    .fp-comp-btn.picked {
+      border: 2px solid #2ecc71;
+      box-shadow: 0 0 14px rgba(46, 204, 113, 0.55);
+      background: #13241b;
     }
-    .num-tile.wrong-flash {
-      background: #6e2228;
-      border-color: #e74c3c;
-      color: #ffb3ba;
-      animation: shakeBox 0.22s linear;
+    .fp-comp-btn.picked::after {
+      content: "✓";
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2ecc71;
     }
-    .num-timer-bar {
-      width: 100%;
-      height: 7px;
-      background: #1c2838;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
+    .fp-target-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #131c18 0%, #090d0b 80%);
+      border: 1px solid #22332b;
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 220px;
     }
-    .num-timer-fill {
-      height: 100%;
-      width: 100%;
-      background: #2ecc71;
-      transition: width 0.1s linear;
+    .fp-target-svg {
+      width: 165px;
+      height: 195px;
+    }
+    .fp-slots-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .fp-slot {
+      width: 44px;
+      height: 44px;
+      border: 1px solid #354f43;
+      border-radius: 6px;
+      background: #0d1411;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+    .fp-slot.filled {
+      border-color: #2ecc71;
+      box-shadow: 0 0 8px rgba(46, 204, 113, 0.35);
+    }
+    .fp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      direction: rtl;
     }
 
-    /* 1. نظام القفل الدائري الصعب (Bobby Pin + Lock Cylinder) */
+    /* 1. القفل المتحرك الكلاسيكي (تثبيت المؤشر في المنطقة الخضراء) */
+    .lockpick-track {
+      position: relative;
+      height: 44px;
+      background: #1d1812;
+      border: 1px solid #594a24;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    .lock-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 18%;
+      left: 41%;
+      background: rgba(46, 204, 113, 0.25);
+      border-left: 2px solid #2ecc71;
+      border-right: 2px solid #2ecc71;
+    }
+    .lock-pin {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 14px;
+      left: 0%;
+      background: #f0c855;
+      border-radius: 6px;
+      box-shadow: 0 0 12px rgba(240, 200, 85, 0.8);
+    }
+
+    /* 2. نظام القفل الدائري الصعب (Bobby Pin + Lock Cylinder) */
     .vault-lock-panel {
       background: #070b10;
       border: 1px solid #222c3a;
@@ -283,7 +382,77 @@
       color: #9fb0c4;
     }
 
-    /* 2. أنيميشن التهكير وكسر الشفرات الضخمة */
+    /* 3. لعبة ترتيب الأرقام 1 إلى 16 خلال 12 ثانية */
+    .num-game-wrap {
+      max-width: 440px;
+      margin: 10px auto;
+      background: #101824;
+      border: 1px solid #29384d;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .num-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #c8d8eb;
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+      direction: ltr;
+    }
+    .num-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      background: #2b3c54;
+      border: 1px solid #435b7d;
+      color: #a9c7eb;
+      font-size: 22px;
+      font-weight: 800;
+      font-family: monospace;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .num-tile:hover:not(:disabled) {
+      transform: scale(1.04);
+      border-color: #6ea8fe;
+      background: #354a68;
+    }
+    .num-tile.done {
+      background: #192434;
+      border-color: #27364c;
+      color: #556880;
+      cursor: default;
+    }
+    .num-tile.wrong-flash {
+      background: #6e2228;
+      border-color: #e74c3c;
+      color: #ffb3ba;
+      animation: shakeBox 0.22s linear;
+    }
+    .num-timer-bar {
+      width: 100%;
+      height: 7px;
+      background: #1c2838;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .num-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: #2ecc71;
+      transition: width 0.1s linear;
+    }
+
+    /* 4. أنيميشن التهكير وكسر الشفرات الضخمة */
     .hack-code-banner {
       display: inline-block;
       background: #1c1711;
@@ -320,15 +489,8 @@
       transform: scale(1.03);
       border-color: #f0c855;
     }
-    .hack-cell.target-pulse {
-      animation: pulseGlow 0.9s infinite alternate;
-    }
-    @keyframes pulseGlow {
-      from { box-shadow: inset 0 0 0 rgba(240, 200, 85, 0); }
-      to { box-shadow: inset 0 0 14px rgba(240, 200, 85, 0.3); }
-    }
 
-    /* 3. لعبة حفظ المربعات الخضراء المتغيرة في الشكل والحجم */
+    /* 5. لعبة حفظ المربعات الخضراء المتغيرة في الشكل والحجم */
     .mem-hud {
       display: flex;
       flex-wrap: wrap;
@@ -392,7 +554,7 @@
       animation: shakeBox 0.25s linear;
     }
 
-    /* 4. لعبة الأحبال والدوائر خلال 20 ثانية ثم قفل النظام */
+    /* 6. لعبة الأحبال والدوائر خلال 20 ثانية ثم قفل النظام */
     .rope-top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -482,7 +644,7 @@
       justify-content: center;
     }
 
-    /* 5. أنيميشن الكسر والاقتحام */
+    /* 7. أنيميشن الكسر والاقتحام + الهروب */
     .breach-bar-wrap {
       width: 100%;
       height: 22px;
@@ -498,16 +660,6 @@
       background: linear-gradient(90deg, #d9534f, #f0c855);
       transition: width 0.2s ease;
     }
-    .shake-anim {
-      animation: shakeBox 0.25s linear;
-    }
-    @keyframes shakeBox {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-
-    /* 6. أنيميشن التقدم والهروب */
     .runner-track {
       position: relative;
       height: 46px;
@@ -527,6 +679,14 @@
       font-weight: 800;
       font-size: 12px;
       transition: left 0.3s ease;
+    }
+    .shake-anim {
+      animation: shakeBox 0.25s linear;
+    }
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
     }
     .mini-feedback {
       margin-top: 10px;
@@ -583,13 +743,13 @@
       <div class="trial-header">
         <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
         <h2>تجربة نظام السرقات</h2>
-        <p>جرّب ترتيب الأرقام خلال 12 ثانية، المربعات الخضراء المتغيرة، القفل الدائري الصعب، الأحبال 20ث، والأكواد بدون خصم أدوات.</p>
+        <p>جرّب تهكير البصمات (10 بصمات)، القفل المتحرك، القفل الدائري الصعب، ترتيب الأرقام 12ث، المربعات الخضراء، والأحبال 20ث بدون خصم أدوات.</p>
       </div>
 
       <div class="trial-controls">
         <select id="trial-heist-select">
-          <option value="valentine-bank">سرقة بنك فالنتين (أرقام 12ث + ذاكرة متغيرة + قفل دائري + أحبال 20ث + أكواد)</option>
-          <option value="armadillo-train">سطو قطار أرماديلو (ذاكرة متغيرة + أرقام 12ث + أحبال 20ث + قفل دائري + كسر)</option>
+          <option value="valentine-bank">سرقة بنك فالنتين (بصمات + قفل متحرك + قفل دائري صعب + أرقام 12ث + ذاكرة + أحبال)</option>
+          <option value="armadillo-train">سطو قطار أرماديلو (بصمات + أحبال 20ث + قفل دائري صعب + قفل متحرك + أرقام 12ث + كسر)</option>
         </select>
 
         <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
@@ -649,7 +809,6 @@
       let animTimer = null;
       let stepCompleted = false;
 
-      // خلط عشوائي حقيقي Fisher-Yates حتى لا تتكرر نفس الأشكال أبداً
       function shuffleArray(arr) {
         const copy = [...arr];
         for (let i = copy.length - 1; i > 0; i--) {
@@ -657,6 +816,112 @@
           [copy[i], copy[j]] = [copy[j], copy[i]];
         }
         return copy;
+      }
+
+      // 10 بصمات متنوعة ومختلفة (كل بصمة مكونة من 3 أجزاء مميزة في الأعلى والوسط والأسفل)
+      const FINGERPRINT_PROFILES = [
+        {
+          id: "FP-01",
+          name: "بصمة القوس المزدوج",
+          topPaths: ["M22,42 Q50,10 78,42", "M28,46 Q50,20 72,46", "M35,50 Q50,30 65,50"],
+          midPaths: ["M18,62 Q45,48 52,72", "M54,72 Q62,48 82,62", "M26,68 Q48,58 74,68"],
+          botPaths: ["M22,82 Q50,74 78,82", "M28,90 Q50,84 72,90", "M36,96 Q50,92 64,96"]
+        },
+        {
+          id: "FP-02",
+          name: "بصمة الدوامة المركزية",
+          topPaths: ["M25,38 C32,14 68,14 75,38", "M32,42 C38,24 62,24 68,42", "M40,46 C44,34 56,34 60,46"],
+          midPaths: ["M20,60 C20,44 80,44 80,60", "M30,60 C30,50 70,50 70,60", "M42,60 A8,8 0 1,1 58,60"],
+          botPaths: ["M24,78 C36,92 64,92 76,78", "M32,84 C42,96 58,96 68,84", "M20,70 Q50,84 80,70"]
+        },
+        {
+          id: "FP-03",
+          name: "بصمة الانحراف الأيمن",
+          topPaths: ["M20,44 Q42,12 76,30", "M26,48 Q46,20 74,38", "M34,52 Q48,30 70,44"],
+          midPaths: ["M18,64 L54,52 L82,66", "M22,72 L54,60 L78,74", "M30,78 L54,68 L72,80"],
+          botPaths: ["M24,88 Q54,76 80,90", "M32,94 Q54,84 74,96", "M40,98 L66,94"]
+        },
+        {
+          id: "FP-04",
+          name: "بصمة العقدة الحادة",
+          topPaths: ["M22,40 L50,16 L78,40", "M28,45 L50,25 L72,45", "M35,50 L50,35 L65,50"],
+          midPaths: ["M20,62 Q36,52 50,64 Q64,52 80,62", "M24,70 Q50,56 76,70", "M32,76 Q50,66 68,76"],
+          botPaths: ["M22,86 L50,78 L78,86", "M28,93 L50,86 L72,93", "M38,98 L62,98"]
+        },
+        {
+          id: "FP-05",
+          name: "بصمة الموجة المتدرجة",
+          topPaths: ["M20,36 Q38,16 54,32 T80,34", "M24,43 Q40,24 56,39 T78,42", "M30,49 Q44,34 58,46 T74,49"],
+          midPaths: ["M18,60 Q48,46 82,60", "M22,67 Q48,54 78,67", "M26,74 Q48,62 74,74"],
+          botPaths: ["M22,84 C38,76 62,94 78,84", "M28,91 C42,84 58,98 72,91", "M36,96 L64,95"]
+        },
+        {
+          id: "FP-06",
+          name: "بصمة الحلقة المائلة",
+          topPaths: ["M24,46 C20,18 66,12 76,36", "M30,48 C28,26 62,22 70,42", "M38,50 C38,36 56,34 62,46"],
+          midPaths: ["M20,62 C36,50 64,74 80,58", "M22,70 C38,58 62,80 78,66", "M28,76 Q50,70 72,74"],
+          botPaths: ["M24,86 Q44,96 76,82", "M30,92 Q48,100 70,89", "M38,97 L62,95"]
+        },
+        {
+          id: "FP-07",
+          name: "بصمة الانشطار السفلي",
+          topPaths: ["M22,40 Q50,12 78,40", "M28,45 Q50,22 72,45", "M34,50 Q50,32 66,50"],
+          midPaths: ["M18,62 L46,56 L46,76", "M82,62 L54,56 L54,76", "M26,70 L42,66 M74,70 L58,66"],
+          botPaths: ["M22,84 L44,80 M56,80 L78,84", "M26,91 L44,88 M56,88 L74,91", "M32,97 L68,97"]
+        },
+        {
+          id: "FP-08",
+          name: "بصمة القوس العكسي",
+          topPaths: ["M20,30 Q50,46 80,30", "M24,22 Q50,38 76,22", "M30,15 Q50,28 70,15"],
+          midPaths: ["M18,56 Q50,42 82,56", "M22,64 Q50,52 78,64", "M26,72 Q50,62 74,72"],
+          botPaths: ["M22,84 Q50,96 78,84", "M28,90 Q50,100 72,90", "M36,95 L64,95"]
+        },
+        {
+          id: "FP-09",
+          name: "بصمة الشبكة الحلزونية",
+          topPaths: ["M24,42 A26,22 0 1,1 76,42", "M31,44 A19,16 0 1,1 69,44", "M38,46 A12,10 0 1,1 62,46"],
+          midPaths: ["M20,58 Q36,68 50,58 T80,58", "M22,66 Q38,76 52,66 T78,66", "M28,74 Q50,66 72,74"],
+          botPaths: ["M24,84 Q50,76 76,84", "M30,91 Q50,84 70,91", "M36,97 Q50,92 64,97"]
+        },
+        {
+          id: "FP-10",
+          name: "بصمة الختم الملكي",
+          topPaths: ["M20,44 L36,20 L50,30 L64,20 L80,44", "M28,47 L50,28 L72,47", "M36,51 L50,38 L64,51"],
+          midPaths: ["M18,60 H82", "M22,68 Q50,58 78,68", "M26,75 Q50,66 74,75"],
+          botPaths: ["M22,85 Q50,95 78,85", "M30,92 H70", "M38,97 H62"]
+        }
+      ];
+
+      function buildFingerprintSVG(topPaths, midPaths, botPaths, strokeColor = "#9ad8ba") {
+        const renderGroup = (paths, yOffset = 0) =>
+          (paths || [])
+            .map(
+              d =>
+                `<path d="${d}" transform="translate(0, ${yOffset})" fill="none" stroke="${strokeColor}" stroke-width="3.2" stroke-linecap="round" />`
+            )
+            .join("");
+
+        return `
+          <svg viewBox="0 0 100 110" class="fp-target-svg">
+            <rect x="6" y="4" width="88" height="102" rx="44" fill="none" stroke="rgba(154,216,186,0.16)" stroke-width="1.5" stroke-dasharray="4 3" />
+            ${renderGroup(topPaths, 0)}
+            ${renderGroup(midPaths, 0)}
+            ${renderGroup(botPaths, 0)}
+          </svg>
+        `;
+      }
+
+      function buildPartThumbnailSVG(paths, viewBoxY, strokeColor = "#d9f7e8") {
+        return `
+          <svg viewBox="12 ${viewBoxY} 76 36" style="width:100%;height:100%;">
+            ${paths
+              .map(
+                d =>
+                  `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="3.6" stroke-linecap="round" />`
+              )
+              .join("")}
+          </svg>
+        `;
       }
 
       const BASE_HACK_CODES = [
@@ -696,23 +961,24 @@
           heistName: "سرقة بنك فالنتين",
           simulatedLoot: 1500,
           stages: [
-            { type: "numbers", title: "المرحلة 1: ترتيب الأرقام (1 إلى 16) خلال 12 ثانية", desc: "اضغط على الأرقام بالترتيب التصاعدي من 1 إلى 16 قبل انتهاء الـ 12 ثانية!" },
-            { type: "memory", title: "المرحلة 2: ذاكرة المربعات الخضراء المتغيرة", desc: "تتغير الشبكة وتوزيع المربعات الخضراء في كل مرة! احفظها خلال 6 ثوانٍ ولديك 6 محاولات." },
+            { type: "fingerprint", title: "المرحلة 1: تهكير واستنساخ البصمة", desc: "طابق البصمة الظاهرة في اليمين باختيار 3 أجزاء صحيحة فقط من الشبكة في اليسار." },
+            { type: "lockpick", title: "المرحلة 2: فك القفل المتحرك", desc: "أوقف المؤشر الذهبي المتحرك داخل المنطقة الخضراء بضغطة دقيقة." },
             { type: "vault-lock", title: "المرحلة 3: قفل الخزنة الدائري الصعب", desc: "حرّك الإبرة بالماوس واستمر بالضغط على (تدوير الأسطوانة / Space) مع مراقبة التنبيهات." },
-            { type: "rope", title: "المرحلة 4: توصيل وتحريك الأحبال عبر الدوائر", desc: "كوّن الشكل المطلوب عبر الدوائر خلال 20 ثانية فقط قبل قفل النظام." },
-            { type: "hack", title: "المرحلة 5: تهكير الأكواد المشفرة", desc: "ابحث عن الكود المطلوب وسط مجموعة كبيرة من الأكواد واضغط عليه." },
-            { type: "breach", title: "المرحلة 6: كسر الباب الحديدي", desc: "اضغط زر الكسر المتكرر حتى يكتمل شريط الكسر 100%." }
+            { type: "numbers", title: "المرحلة 4: ترتيب الأرقام (1 إلى 16) خلال 12 ثانية", desc: "اضغط الأرقام تصاعدياً من 1 إلى 16 قبل انتهاء الـ 12 ثانية." },
+            { type: "memory", title: "المرحلة 5: ذاكرة المربعات الخضراء المتغيرة", desc: "احفظ أماكن المربعات الخضراء خلال 6 ثوانٍ ولديك 6 محاولات." },
+            { type: "rope", title: "المرحلة 6: توصيل وتحريك الأحبال عبر الدوائر", desc: "كوّن الشكل المطلوب عبر الدوائر خلال 20 ثانية فقط قبل قفل النظام." }
           ]
         },
         "armadillo-train": {
           heistName: "سطو قطار أرماديلو",
           simulatedLoot: 2800,
           stages: [
-            { type: "memory", title: "المرحلة 1: مسح المربعات الخضراء المتغيرة", desc: "شبكة وأنماط متجددة في كل جولة — احفظ مواقع المربعات الخضراء خلال 6 ثوانٍ (6 محاولات)." },
-            { type: "numbers", title: "المرحلة 2: تسلسل أرقام الفرامل (1 إلى 16)", desc: "رتّب الأرقام تصاعدياً من 1 إلى 16 خلال 12 ثانية فقط!" },
-            { type: "rope", title: "المرحلة 3: توصيل وتحريك الأحبال عبر الدوائر", desc: "كوّن الشكل المطلوب عبر الدوائر خلال 20 ثانية وإلا سيقفل النظام التحكم." },
-            { type: "vault-lock", title: "المرحلة 4: قفل عربة الذهب الدائري", desc: "زاوية الفتح دقيقة جداً — راقب التنبيهات أثناء تحريك الإبرة وتدوير الأسطوانة." },
-            { type: "escape", title: "المرحلة 5: تأمين الغنيمة والهروب", desc: "تحرك بالفرقة حتى تصل إلى نقطة الهروب الآمنة." }
+            { type: "fingerprint", title: "المرحلة 1: اختراق بصمة مقصورة القيادة", desc: "اختر 3 أجزاء من القائمة اليسرى لتطابق تركيبة البصمة المستهدفة في اليمين." },
+            { type: "rope", title: "المرحلة 2: توصيل وتحريك الأحبال عبر الدوائر", desc: "كوّن الشكل المطلوب عبر الدوائر خلال 20 ثانية وإلا سيقفل النظام التحكم." },
+            { type: "vault-lock", title: "المرحلة 3: قفل عربة الذهب الدائري الصعب", desc: "زاوية الفتح دقيقة جداً — راقب التنبيهات أثناء تحريك الإبرة وتدوير الأسطوانة." },
+            { type: "lockpick", title: "المرحلة 4: قفل صندوق السبائك المتحرك", desc: "ثبّت القفل المتحرك داخل المنطقة الخضراء." },
+            { type: "numbers", title: "المرحلة 5: تسلسل أرقام الفرامل (1 إلى 16)", desc: "رتّب الأرقام تصاعدياً من 1 إلى 16 خلال 12 ثانية فقط!" },
+            { type: "breach", title: "المرحلة 6: كسر الباب وتأمين الغنيمة", desc: "وجّه ضربات متتالية لكسر الباب والهروب بالغنيمة." }
           ]
         }
       };
@@ -740,99 +1006,220 @@
         arenaEl.style.display = "block";
         progressFillEl.style.width = `${Math.round(((index + 1) / total) * 100)}%`;
 
-        // 0. لعبة ترتيب الأرقام 1 إلى 16 خلال 12 ثانية فقط
-        if (stage.type === "numbers") {
-          const numbers = shuffleArray(Array.from({ length: 16 }, (_, i) => i + 1));
-          let expectedNum = 1;
-          let timeLeft = 12.0;
-          let failedTimeout = false;
+        // 0. نظام تهكير البصمات (10 بصمات متنوعة + اختيار 3 خيارات فقط من اليسار لمطابقة اليمين)
+        if (stage.type === "fingerprint") {
+          const targetFp = FINGERPRINT_PROFILES[Math.floor(Math.random() * FINGERPRINT_PROFILES.length)];
+          const otherFps = shuffleArray(FINGERPRINT_PROFILES.filter(fp => fp.id !== targetFp.id));
+
+          // 3 أجزاء صحيحة من البصمة المستهدفة (علوي، أوسط، سفلي)
+          const correctParts = [
+            { uid: "c-top", isCorrect: true, slot: "top", paths: targetFp.topPaths, viewBoxY: 12 },
+            { uid: "c-mid", isCorrect: true, slot: "mid", paths: targetFp.midPaths, viewBoxY: 44 },
+            { uid: "c-bot", isCorrect: true, slot: "bot", paths: targetFp.botPaths, viewBoxY: 72 }
+          ];
+
+          // 5 أجزاء تمويهية من بصمات أخرى ليصبح المجموع 8 خيارات على اليسار
+          const decoyParts = [
+            { uid: "d-1", isCorrect: false, slot: "top", paths: otherFps[0].topPaths, viewBoxY: 12 },
+            { uid: "d-2", isCorrect: false, slot: "mid", paths: otherFps[1].midPaths, viewBoxY: 44 },
+            { uid: "d-3", isCorrect: false, slot: "bot", paths: otherFps[2].botPaths, viewBoxY: 72 },
+            { uid: "d-4", isCorrect: false, slot: "top", paths: otherFps[3].topPaths, viewBoxY: 12 },
+            { uid: "d-5", isCorrect: false, slot: "mid", paths: otherFps[4].midPaths, viewBoxY: 44 }
+          ];
+
+          const allEightComponents = shuffleArray([...correctParts, ...decoyParts]);
+          let selectedUids = [];
+          let attemptsLeft = 3;
 
           minigameContentEl.innerHTML = `
-            <div class="mini-title">${stage.title}</div>
+            <div class="mini-title">${stage.title} — ${targetFp.name} (${targetFp.id})</div>
             <div class="mini-sub">${stage.desc}</div>
-            <div class="num-game-wrap">
-              <div class="num-hud">
-                <span>ترتيب الأرقام تصاعدياً (1 → 16)</span>
-                <span id="num-next-label" class="ok-text">الرقم المطلوب الآن: 1</span>
-                <span id="num-time-label" class="warn-text">الوقت: 12.0 ث</span>
+            <div class="fp-terminal">
+              <div class="fp-topbar">
+                <span>CLONE TARGET: <strong>${targetFp.id}</strong> (10 بصمات في النظام)</span>
+                <span id="fp-attempts-label" class="fp-clock">المحاولات: ${attemptsLeft} / 3</span>
               </div>
-              <div id="num-grid" class="num-grid">
-                ${numbers.map(n => `<button type="button" class="num-tile" data-num="${n}">${n}</button>`).join("")}
-              </div>
-              <div class="num-timer-bar">
-                <div id="num-timer-fill" class="num-timer-fill"></div>
+              <div class="fp-workspace">
+                <!-- الجهة اليسرى: 8 أجزاء يختار منها 3 فقط -->
+                <div class="fp-panel-box">
+                  <div class="fp-panel-label">COMPONENTS (اختر 3 أجزاء فقط)</div>
+                  <div id="fp-comp-grid" class="fp-components-grid">
+                    ${allEightComponents
+                      .map(
+                        item => `
+                      <button type="button" class="fp-comp-btn" data-uid="${item.uid}" title="جزء بصمة">
+                        ${buildPartThumbnailSVG(item.paths, item.viewBoxY)}
+                      </button>
+                    `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+
+                <!-- الجهة اليمنى: البصمة المستهدفة الكاملة + خانات التركيب الثلاث -->
+                <div class="fp-panel-box">
+                  <div class="fp-panel-label">CLONE TARGET (البصمة المطلوبة)</div>
+                  <div class="fp-target-view">
+                    ${buildFingerprintSVG(targetFp.topPaths, targetFp.midPaths, targetFp.botPaths, "#9ad8ba")}
+                  </div>
+                  <div>
+                    <div class="fp-panel-label" style="margin-top:10px;margin-bottom:4px;">DECYPHERED SIGNALS (3 / 3)</div>
+                    <div id="fp-slots" class="fp-slots-row">
+                      <div class="fp-slot"></div>
+                      <div class="fp-slot"></div>
+                      <div class="fp-slot"></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div id="mini-feedback" class="mini-feedback warn-text">اضغط الأرقام من 1 إلى 16 بالترتيب — لديك 12 ثانية فقط!</div>
+            <div class="fp-actions">
+              <button id="btn-verify-fp" type="button" class="btn btn-gold">تأكيد تطابق البصمة (0/3)</button>
+              <button id="btn-new-fp" type="button" class="btn btn-danger-outline">تبديل البصمة</button>
+            </div>
+            <div id="mini-feedback" class="mini-feedback warn-text">اختر 3 أجزاء من القائمة في اليسار تطابق البصمة في اليمين ثم اضغط تأكيد.</div>
           `;
 
-          const nextLabel = document.getElementById("num-next-label");
-          const timeLabel = document.getElementById("num-time-label");
-          const timerFill = document.getElementById("num-timer-fill");
+          const compBtns = Array.from(minigameContentEl.querySelectorAll(".fp-comp-btn"));
+          const slotEls = Array.from(minigameContentEl.querySelectorAll(".fp-slot"));
+          const verifyBtn = document.getElementById("btn-verify-fp");
+          const newFpBtn = document.getElementById("btn-new-fp");
+          const attemptsLabel = document.getElementById("fp-attempts-label");
           const fb = document.getElementById("mini-feedback");
-          const tiles = Array.from(minigameContentEl.querySelectorAll(".num-tile"));
 
-          animTimer = setInterval(() => {
-            if (stepCompleted || failedTimeout) {
-              clearAnim();
-              return;
-            }
-            timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
-            if (timeLabel) {
-              timeLabel.textContent = `الوقت: ${timeLeft.toFixed(1)} ث`;
-              if (timeLeft <= 4) timeLabel.className = "err-text";
-            }
-            if (timerFill) {
-              timerFill.style.width = `${Math.max(0, (timeLeft / 12.0) * 100)}%`;
-              if (timeLeft <= 4) timerFill.style.background = "#e74c3c";
-            }
-            if (timeLeft <= 0) {
-              failedTimeout = true;
-              clearAnim();
-              tiles.forEach(t => (t.disabled = true));
-              if (fb) {
-                fb.className = "mini-feedback err-text";
-                fb.textContent = "انتهت الـ 12 ثانية! لم تكتمل الأرقام في الوقت المحدد — جاري خلط أرقام جديدة...";
-              }
-              setTimeout(() => {
-                if (!stepCompleted && activeRun) {
-                  renderMinigame(stage, index, total);
-                }
-              }, 1400);
-            }
-          }, 100);
+          function refreshFpSelectionUI() {
+            compBtns.forEach(btn => {
+              const uid = btn.getAttribute("data-uid");
+              btn.classList.toggle("picked", selectedUids.includes(uid));
+            });
 
-          tiles.forEach(tile => {
-            tile.addEventListener("click", () => {
-              if (stepCompleted || failedTimeout) return;
-              const val = Number(tile.getAttribute("data-num"));
-              if (val === expectedNum) {
-                tile.classList.add("done");
-                tile.disabled = true;
-                expectedNum += 1;
-                if (expectedNum > 16) {
-                  markStepDone(`رائع! رتبت الأرقام من 1 إلى 16 قبل انتهاء الـ 12 ثانية (متبقي ${timeLeft.toFixed(1)} ثانية)!`);
-                } else {
-                  if (nextLabel) nextLabel.textContent = `الرقم المطلوب الآن: ${expectedNum}`;
-                  if (fb) {
-                    fb.className = "mini-feedback ok-text";
-                    fb.textContent = `ممتاز! الرقم التالي هو ${expectedNum}`;
-                  }
-                }
+            slotEls.forEach((slotEl, i) => {
+              const uid = selectedUids[i];
+              if (!uid) {
+                slotEl.classList.remove("filled");
+                slotEl.innerHTML = "";
               } else {
-                tile.classList.add("wrong-flash");
-                setTimeout(() => tile.classList.remove("wrong-flash"), 240);
+                const part = allEightComponents.find(p => p.uid === uid);
+                slotEl.classList.add("filled");
+                slotEl.innerHTML = part ? buildPartThumbnailSVG(part.paths, part.viewBoxY, "#2ecc71") : "";
+              }
+            });
+
+            if (verifyBtn) {
+              verifyBtn.textContent = `تأكيد تطابق البصمة (${selectedUids.length}/3)`;
+            }
+          }
+
+          compBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+              if (stepCompleted) return;
+              const uid = btn.getAttribute("data-uid");
+              if (selectedUids.includes(uid)) {
+                selectedUids = selectedUids.filter(id => id !== uid);
+                refreshFpSelectionUI();
+                return;
+              }
+              if (selectedUids.length >= 3) {
                 if (fb) {
-                  fb.className = "mini-feedback err-text";
-                  fb.textContent = `خطأ! ضغطت على ${val} بينما الرقم المطلوب هو ${expectedNum}`;
+                  fb.className = "mini-feedback warn-text";
+                  fb.textContent = "مسموح باختيار 3 أجزاء فقط! ألغِ تحديد أحد الأجزاء أو اضغط (تأكيد تطابق البصمة).";
+                }
+                return;
+              }
+              selectedUids.push(uid);
+              refreshFpSelectionUI();
+            });
+          });
+
+          if (verifyBtn) {
+            verifyBtn.addEventListener("click", () => {
+              if (stepCompleted) return;
+              if (selectedUids.length !== 3) {
+                if (fb) {
+                  fb.className = "mini-feedback warn-text";
+                  fb.textContent = "يجب اختيار 3 أجزاء بالضبط من اليسار قبل التأكيد!";
+                }
+                return;
+              }
+
+              const chosenParts = selectedUids.map(uid => allEightComponents.find(p => p.uid === uid));
+              const allCorrect = chosenParts.every(p => p && p.isCorrect);
+
+              if (allCorrect) {
+                markStepDone(`تم استنساخ البصمة (${targetFp.name}) بنجاح من خلال الأجزاء الثلاثة الصحيحة!`);
+              } else {
+                attemptsLeft -= 1;
+                if (attemptsLabel) attemptsLabel.textContent = `المحاولات: ${attemptsLeft} / 3`;
+                if (attemptsLeft <= 0) {
+                  if (fb) {
+                    fb.className = "mini-feedback err-text";
+                    fb.textContent = "فشلت جميع المحاولات! تم تغيير البصمة تلقائياً لبصمة جديدة...";
+                  }
+                  setTimeout(() => {
+                    if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
+                  }, 1300);
+                } else {
+                  selectedUids = [];
+                  refreshFpSelectionUI();
+                  if (fb) {
+                    fb.className = "mini-feedback err-text";
+                    fb.textContent = `تركيبة خاطئة! تأكد من تطابق خطوط البصمة مع اليمين. متبقي ${attemptsLeft} محاولات.`;
+                  }
                 }
               }
             });
+          }
+
+          if (newFpBtn) {
+            newFpBtn.addEventListener("click", () => {
+              if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
+            });
+          }
+          return;
+        }
+
+        // 1. القفل المتحرك الكلاسيكي (إيقاف المؤشر في المنطقة الخضراء)
+        if (stage.type === "lockpick") {
+          minigameContentEl.innerHTML = `
+            <div class="mini-title">${stage.title}</div>
+            <div class="mini-sub">${stage.desc}</div>
+            <div class="lockpick-track">
+              <div class="lock-zone"></div>
+              <div id="lock-pin" class="lock-pin"></div>
+            </div>
+            <button id="btn-stop-lock" type="button" class="btn btn-gold">تثبيت القفل الآن</button>
+            <div id="mini-feedback" class="mini-feedback warn-text">المؤشر يتحرك... ثبّته داخل المنطقة الخضراء</div>
+          `;
+
+          const pin = document.getElementById("lock-pin");
+          const stopBtn = document.getElementById("btn-stop-lock");
+          let pos = 0;
+          let dir = 1;
+
+          animTimer = setInterval(() => {
+            if (!pin || stepCompleted) return;
+            pos += dir * 2.2;
+            if (pos >= 92) { pos = 92; dir = -1; }
+            if (pos <= 0) { pos = 0; dir = 1; }
+            pin.style.left = `${pos}%`;
+          }, 20);
+
+          stopBtn.addEventListener("click", () => {
+            if (stepCompleted) return;
+            if (pos >= 38 && pos <= 58) {
+              markStepDone("تم تثبيت القفل المتحرك بنجاح!");
+            } else {
+              const fb = document.getElementById("mini-feedback");
+              if (fb) {
+                fb.className = "mini-feedback err-text";
+                fb.textContent = "المؤشر خارج المنطقة الخضراء! حاول مرة أخرى.";
+              }
+            }
           });
           return;
         }
 
-        // 1. نظام القفل الدائري الصعب (Bobby Pin + Cylinder + تنبيهات القرب + طول الفتح + المتانة)
+        // 2. نظام القفل الدائري الصعب (Bobby Pin + Cylinder + تنبيهات القرب + طول الفتح + المتانة)
         if (stage.type === "vault-lock") {
           const sweetSpotAngle = Math.floor(Math.random() * 360);
           const sweetTolerance = 7;
@@ -1019,7 +1406,97 @@
           return;
         }
 
-        // 2. لعبة الأحبال والدوائر (20 ثانية ثم يقفل النظام التحكم)
+        // 3. لعبة ترتيب الأرقام 1 إلى 16 خلال 12 ثانية فقط
+        if (stage.type === "numbers") {
+          const numbers = shuffleArray(Array.from({ length: 16 }, (_, i) => i + 1));
+          let expectedNum = 1;
+          let timeLeft = 12.0;
+          let failedTimeout = false;
+
+          minigameContentEl.innerHTML = `
+            <div class="mini-title">${stage.title}</div>
+            <div class="mini-sub">${stage.desc}</div>
+            <div class="num-game-wrap">
+              <div class="num-hud">
+                <span>ترتيب الأرقام تصاعدياً (1 → 16)</span>
+                <span id="num-next-label" class="ok-text">الرقم المطلوب الآن: 1</span>
+                <span id="num-time-label" class="warn-text">الوقت: 12.0 ث</span>
+              </div>
+              <div id="num-grid" class="num-grid">
+                ${numbers.map(n => `<button type="button" class="num-tile" data-num="${n}">${n}</button>`).join("")}
+              </div>
+              <div class="num-timer-bar">
+                <div id="num-timer-fill" class="num-timer-fill"></div>
+              </div>
+            </div>
+            <div id="mini-feedback" class="mini-feedback warn-text">اضغط الأرقام من 1 إلى 16 بالترتيب — لديك 12 ثانية فقط!</div>
+          `;
+
+          const nextLabel = document.getElementById("num-next-label");
+          const timeLabel = document.getElementById("num-time-label");
+          const timerFill = document.getElementById("num-timer-fill");
+          const fb = document.getElementById("mini-feedback");
+          const tiles = Array.from(minigameContentEl.querySelectorAll(".num-tile"));
+
+          animTimer = setInterval(() => {
+            if (stepCompleted || failedTimeout) {
+              clearAnim();
+              return;
+            }
+            timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
+            if (timeLabel) {
+              timeLabel.textContent = `الوقت: ${timeLeft.toFixed(1)} ث`;
+              if (timeLeft <= 4) timeLabel.className = "err-text";
+            }
+            if (timerFill) {
+              timerFill.style.width = `${Math.max(0, (timeLeft / 12.0) * 100)}%`;
+              if (timeLeft <= 4) timerFill.style.background = "#e74c3c";
+            }
+            if (timeLeft <= 0) {
+              failedTimeout = true;
+              clearAnim();
+              tiles.forEach(t => (t.disabled = true));
+              if (fb) {
+                fb.className = "mini-feedback err-text";
+                fb.textContent = "انتهت الـ 12 ثانية! لم تكتمل الأرقام في الوقت المحدد — جاري خلط أرقام جديدة...";
+              }
+              setTimeout(() => {
+                if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
+              }, 1400);
+            }
+          }, 100);
+
+          tiles.forEach(tile => {
+            tile.addEventListener("click", () => {
+              if (stepCompleted || failedTimeout) return;
+              const val = Number(tile.getAttribute("data-num"));
+              if (val === expectedNum) {
+                tile.classList.add("done");
+                tile.disabled = true;
+                expectedNum += 1;
+                if (expectedNum > 16) {
+                  markStepDone(`رائع! رتبت الأرقام من 1 إلى 16 قبل انتهاء الـ 12 ثانية (متبقي ${timeLeft.toFixed(1)} ثانية)!`);
+                } else {
+                  if (nextLabel) nextLabel.textContent = `الرقم المطلوب الآن: ${expectedNum}`;
+                  if (fb) {
+                    fb.className = "mini-feedback ok-text";
+                    fb.textContent = `ممتاز! الرقم التالي هو ${expectedNum}`;
+                  }
+                }
+              } else {
+                tile.classList.add("wrong-flash");
+                setTimeout(() => tile.classList.remove("wrong-flash"), 240);
+                if (fb) {
+                  fb.className = "mini-feedback err-text";
+                  fb.textContent = `خطأ! ضغطت على ${val} بينما الرقم المطلوب هو ${expectedNum}`;
+                }
+              }
+            });
+          });
+          return;
+        }
+
+        // 4. لعبة الأحبال والدوائر (20 ثانية ثم يقفل النظام التحكم)
         if (stage.type === "rope") {
           const shapeTarget = ROPE_SHAPES[Math.floor(Math.random() * ROPE_SHAPES.length)];
           let timeLeft = 20.0;
@@ -1198,7 +1675,7 @@
           return;
         }
 
-        // 3. لعبة حفظ المربعات الخضراء المتغيرة في الحجم والشكل (5x5 أو 6x6 أو 7x7 + أنماط متنوعة)
+        // 5. لعبة حفظ المربعات الخضراء المتغيرة في الحجم والشكل (5x5 أو 6x6 أو 7x7 + أنماط متنوعة)
         if (stage.type === "memory") {
           const gridVariants = [
             { size: 5, greenCount: 7, label: "شبكة 5×5 (نمط متغير)" },
@@ -1210,16 +1687,13 @@
           const totalCells = gridSize * gridSize;
           const greenCount = chosenGrid.greenCount;
 
-          // توليد شكل مختلف في كل جولة (عشوائي كامل، قطري+عشوائي، أطراف+مركز)
           const patternMode = Math.floor(Math.random() * 3);
           const allIndices = Array.from({ length: totalCells }, (_, i) => i);
           let greenSet = new Set();
 
           if (patternMode === 0) {
-            // توزيع عشوائي شامل بـ Fisher-Yates
             greenSet = new Set(shuffleArray(allIndices).slice(0, greenCount));
           } else if (patternMode === 1) {
-            // نمط أقطار متقاطعة مع نقاط متغيرة
             const diagPool = [];
             for (let r = 0; r < gridSize; r++) {
               diagPool.push(r * gridSize + r);
@@ -1228,7 +1702,6 @@
             const combined = shuffleArray([...new Set([...diagPool, ...shuffleArray(allIndices)])]);
             greenSet = new Set(combined.slice(0, greenCount));
           } else {
-            // نمط زوايا وأطراف متغيرة
             const borderPool = allIndices.filter(idx => {
               const r = Math.floor(idx / gridSize);
               const c = idx % gridSize;
@@ -1343,7 +1816,7 @@
           return;
         }
 
-        // 4. لعبة تهكير الأكواد الضخمة
+        // 6. لعبة تهكير الأكواد الضخمة
         if (stage.type === "hack") {
           const poolShuffled = shuffleArray(MASSIVE_HACK_CODES);
           const choices = poolShuffled.slice(0, 16);
@@ -1358,7 +1831,7 @@
               <span class="hack-code-banner">${targetCode}</span>
             </div>
             <div class="hack-matrix">
-              ${choices.map(c => `<button type="button" class="hack-cell target-pulse" data-code="${c}">${c}</button>`).join("")}
+              ${choices.map(c => `<button type="button" class="hack-cell" data-code="${c}">${c}</button>`).join("")}
             </div>
             <div id="mini-feedback" class="mini-feedback warn-text">اختر الكود المطابق من الشبكة لاختراق النظام</div>
           `;
@@ -1387,7 +1860,7 @@
           return;
         }
 
-        // 5. أنيميشن الكسر والاقتحام
+        // 7. أنيميشن الكسر والاقتحام
         if (stage.type === "breach") {
           minigameContentEl.innerHTML = `
             <div class="mini-title">${stage.title}</div>
@@ -1415,7 +1888,7 @@
           return;
         }
 
-        // 6. أنيميشن التقدم والهروب
+        // 8. أنيميشن التقدم والهروب
         minigameContentEl.innerHTML = `
           <div class="mini-title">${stage.title}</div>
           <div class="mini-sub">${stage.desc}</div>
