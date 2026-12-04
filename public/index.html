@@ -104,6 +104,76 @@
       margin-bottom: 14px;
     }
 
+    /* 0. لعبة ترتيب الأرقام 1 إلى 16 خلال 12 ثانية */
+    .num-game-wrap {
+      max-width: 440px;
+      margin: 10px auto;
+      background: #101824;
+      border: 1px solid #29384d;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .num-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #c8d8eb;
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+      direction: ltr;
+    }
+    .num-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      background: #2b3c54;
+      border: 1px solid #435b7d;
+      color: #a9c7eb;
+      font-size: 22px;
+      font-weight: 800;
+      font-family: monospace;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .num-tile:hover:not(:disabled) {
+      transform: scale(1.04);
+      border-color: #6ea8fe;
+      background: #354a68;
+    }
+    .num-tile.done {
+      background: #192434;
+      border-color: #27364c;
+      color: #556880;
+      cursor: default;
+    }
+    .num-tile.wrong-flash {
+      background: #6e2228;
+      border-color: #e74c3c;
+      color: #ffb3ba;
+      animation: shakeBox 0.22s linear;
+    }
+    .num-timer-bar {
+      width: 100%;
+      height: 7px;
+      background: #1c2838;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .num-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: #2ecc71;
+      transition: width 0.1s linear;
+    }
+
     /* 1. نظام القفل الدائري الصعب (Bobby Pin + Lock Cylinder) */
     .vault-lock-panel {
       background: #070b10;
@@ -258,7 +328,7 @@
       to { box-shadow: inset 0 0 14px rgba(240, 200, 85, 0.3); }
     }
 
-    /* 3. لعبة حفظ المربعات الخضراء (6 ثوانٍ + 6 محاولات + أحمر عند الخطأ) */
+    /* 3. لعبة حفظ المربعات الخضراء المتغيرة في الشكل والحجم */
     .mem-hud {
       display: flex;
       flex-wrap: wrap;
@@ -285,9 +355,8 @@
     }
     .mem-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
       gap: 7px;
-      max-width: 390px;
+      max-width: 410px;
       margin: 12px auto;
       padding: 10px;
       background: #181613;
@@ -514,13 +583,13 @@
       <div class="trial-header">
         <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
         <h2>تجربة نظام السرقات</h2>
-        <p>جرّب القفل الدائري الصعب، التهكير بالأكواد، المربعات الخضراء، الأحبال خلال 20 ثانية، والكسر بدون خصم أدوات أو حفظ مكافآت.</p>
+        <p>جرّب ترتيب الأرقام خلال 12 ثانية، المربعات الخضراء المتغيرة، القفل الدائري الصعب، الأحبال 20ث، والأكواد بدون خصم أدوات.</p>
       </div>
 
       <div class="trial-controls">
         <select id="trial-heist-select">
-          <option value="valentine-bank">سرقة بنك فالنتين (قفل دائري صعب + أكواد + ذاكرة + أحبال + كسر)</option>
-          <option value="armadillo-train">سطو قطار أرماديلو (أحبال 20ث + قفل دائري صعب + أكواد + كسر + هروب)</option>
+          <option value="valentine-bank">سرقة بنك فالنتين (أرقام 12ث + ذاكرة متغيرة + قفل دائري + أحبال 20ث + أكواد)</option>
+          <option value="armadillo-train">سطو قطار أرماديلو (ذاكرة متغيرة + أرقام 12ث + أحبال 20ث + قفل دائري + كسر)</option>
         </select>
 
         <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
@@ -580,6 +649,16 @@
       let animTimer = null;
       let stepCompleted = false;
 
+      // خلط عشوائي حقيقي Fisher-Yates حتى لا تتكرر نفس الأشكال أبداً
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
       const BASE_HACK_CODES = [
         "1885-A7X9", "1885-K4M2", "1885-R8Z1", "1885-Q6B5", "1885-V3N9", "1885-L7P4",
         "1885-W2D8", "1885-H5C6", "1885-T9F3", "1885-J1G7", "1885-Y8S2", "1885-E4K9",
@@ -617,23 +696,23 @@
           heistName: "سرقة بنك فالنتين",
           simulatedLoot: 1500,
           stages: [
-            { type: "vault-lock", title: "المرحلة 1: قفل الخزنة الدائري الصعب", desc: "حرّك الإبرة بالماوس حول القفل، واستمر بالضغط على (تدوير الأسطوانة / Space) لفتح القفل تدريجياً مع مراقبة التنبيهات والمتانة." },
-            { type: "hack", title: "المرحلة 2: تهكير الأكواد المشفرة", desc: "ابحث عن الكود المطلوب وسط مجموعة كبيرة من الأكواد واضغط عليه." },
-            { type: "memory", title: "المرحلة 3: ذاكرة المربعات الخضراء", desc: "احفظ أماكن المربعات الخضراء خلال 6 ثوانٍ، ثم اضغط عليها بعد اختفائها (6 محاولات)." },
+            { type: "numbers", title: "المرحلة 1: ترتيب الأرقام (1 إلى 16) خلال 12 ثانية", desc: "اضغط على الأرقام بالترتيب التصاعدي من 1 إلى 16 قبل انتهاء الـ 12 ثانية!" },
+            { type: "memory", title: "المرحلة 2: ذاكرة المربعات الخضراء المتغيرة", desc: "تتغير الشبكة وتوزيع المربعات الخضراء في كل مرة! احفظها خلال 6 ثوانٍ ولديك 6 محاولات." },
+            { type: "vault-lock", title: "المرحلة 3: قفل الخزنة الدائري الصعب", desc: "حرّك الإبرة بالماوس واستمر بالضغط على (تدوير الأسطوانة / Space) مع مراقبة التنبيهات." },
             { type: "rope", title: "المرحلة 4: توصيل وتحريك الأحبال عبر الدوائر", desc: "كوّن الشكل المطلوب عبر الدوائر خلال 20 ثانية فقط قبل قفل النظام." },
-            { type: "breach", title: "المرحلة 5: كسر الباب الحديدي", desc: "اضغط زر الكسر المتكرر حتى يكتمل شريط الكسر 100%." }
+            { type: "hack", title: "المرحلة 5: تهكير الأكواد المشفرة", desc: "ابحث عن الكود المطلوب وسط مجموعة كبيرة من الأكواد واضغط عليه." },
+            { type: "breach", title: "المرحلة 6: كسر الباب الحديدي", desc: "اضغط زر الكسر المتكرر حتى يكتمل شريط الكسر 100%." }
           ]
         },
         "armadillo-train": {
           heistName: "سطو قطار أرماديلو",
           simulatedLoot: 2800,
           stages: [
-            { type: "rope", title: "المرحلة 1: توصيل وتحريك الأحبال عبر الدوائر", desc: "كوّن الشكل المطلوب عبر الدوائر خلال 20 ثانية وإلا سيقفل النظام التحكم في هذه المرحلة." },
-            { type: "vault-lock", title: "المرحلة 2: قفل عربة الذهب الدائري", desc: "زاوية الفتح دقيقة جداً — راقب التنبيهات أثناء تحريك الإبرة وتدوير الأسطوانة حتى يكتمل الفتح." },
-            { type: "memory", title: "المرحلة 3: مسح المربعات الخضراء", desc: "احفظ مواقع المربعات الخضراء خلال 6 ثوانٍ قبل أن تختفي، ولديك 6 محاولات." },
-            { type: "hack", title: "المرحلة 4: فك شفرة الفرامل والربط", desc: "اختر الكود الصحيح من بين عشرات الأكواد لتعطيل نظام العربة." },
-            { type: "breach", title: "المرحلة 5: كسر أقفال العربة", desc: "وجّه ضربات متتالية لكسر القفل والوصول للغنيمة." },
-            { type: "escape", title: "المرحلة 6: تأمين الغنيمة والهروب", desc: "تحرك بالفرقة حتى تصل إلى نقطة الهروب الآمنة." }
+            { type: "memory", title: "المرحلة 1: مسح المربعات الخضراء المتغيرة", desc: "شبكة وأنماط متجددة في كل جولة — احفظ مواقع المربعات الخضراء خلال 6 ثوانٍ (6 محاولات)." },
+            { type: "numbers", title: "المرحلة 2: تسلسل أرقام الفرامل (1 إلى 16)", desc: "رتّب الأرقام تصاعدياً من 1 إلى 16 خلال 12 ثانية فقط!" },
+            { type: "rope", title: "المرحلة 3: توصيل وتحريك الأحبال عبر الدوائر", desc: "كوّن الشكل المطلوب عبر الدوائر خلال 20 ثانية وإلا سيقفل النظام التحكم." },
+            { type: "vault-lock", title: "المرحلة 4: قفل عربة الذهب الدائري", desc: "زاوية الفتح دقيقة جداً — راقب التنبيهات أثناء تحريك الإبرة وتدوير الأسطوانة." },
+            { type: "escape", title: "المرحلة 5: تأمين الغنيمة والهروب", desc: "تحرك بالفرقة حتى تصل إلى نقطة الهروب الآمنة." }
           ]
         }
       };
@@ -661,13 +740,105 @@
         arenaEl.style.display = "block";
         progressFillEl.style.width = `${Math.round(((index + 1) / total) * 100)}%`;
 
-        // 0. نظام القفل الدائري الصعب (Bobby Pin + Cylinder + تنبيهات القرب + طول الفتح + المتانة)
+        // 0. لعبة ترتيب الأرقام 1 إلى 16 خلال 12 ثانية فقط
+        if (stage.type === "numbers") {
+          const numbers = shuffleArray(Array.from({ length: 16 }, (_, i) => i + 1));
+          let expectedNum = 1;
+          let timeLeft = 12.0;
+          let failedTimeout = false;
+
+          minigameContentEl.innerHTML = `
+            <div class="mini-title">${stage.title}</div>
+            <div class="mini-sub">${stage.desc}</div>
+            <div class="num-game-wrap">
+              <div class="num-hud">
+                <span>ترتيب الأرقام تصاعدياً (1 → 16)</span>
+                <span id="num-next-label" class="ok-text">الرقم المطلوب الآن: 1</span>
+                <span id="num-time-label" class="warn-text">الوقت: 12.0 ث</span>
+              </div>
+              <div id="num-grid" class="num-grid">
+                ${numbers.map(n => `<button type="button" class="num-tile" data-num="${n}">${n}</button>`).join("")}
+              </div>
+              <div class="num-timer-bar">
+                <div id="num-timer-fill" class="num-timer-fill"></div>
+              </div>
+            </div>
+            <div id="mini-feedback" class="mini-feedback warn-text">اضغط الأرقام من 1 إلى 16 بالترتيب — لديك 12 ثانية فقط!</div>
+          `;
+
+          const nextLabel = document.getElementById("num-next-label");
+          const timeLabel = document.getElementById("num-time-label");
+          const timerFill = document.getElementById("num-timer-fill");
+          const fb = document.getElementById("mini-feedback");
+          const tiles = Array.from(minigameContentEl.querySelectorAll(".num-tile"));
+
+          animTimer = setInterval(() => {
+            if (stepCompleted || failedTimeout) {
+              clearAnim();
+              return;
+            }
+            timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
+            if (timeLabel) {
+              timeLabel.textContent = `الوقت: ${timeLeft.toFixed(1)} ث`;
+              if (timeLeft <= 4) timeLabel.className = "err-text";
+            }
+            if (timerFill) {
+              timerFill.style.width = `${Math.max(0, (timeLeft / 12.0) * 100)}%`;
+              if (timeLeft <= 4) timerFill.style.background = "#e74c3c";
+            }
+            if (timeLeft <= 0) {
+              failedTimeout = true;
+              clearAnim();
+              tiles.forEach(t => (t.disabled = true));
+              if (fb) {
+                fb.className = "mini-feedback err-text";
+                fb.textContent = "انتهت الـ 12 ثانية! لم تكتمل الأرقام في الوقت المحدد — جاري خلط أرقام جديدة...";
+              }
+              setTimeout(() => {
+                if (!stepCompleted && activeRun) {
+                  renderMinigame(stage, index, total);
+                }
+              }, 1400);
+            }
+          }, 100);
+
+          tiles.forEach(tile => {
+            tile.addEventListener("click", () => {
+              if (stepCompleted || failedTimeout) return;
+              const val = Number(tile.getAttribute("data-num"));
+              if (val === expectedNum) {
+                tile.classList.add("done");
+                tile.disabled = true;
+                expectedNum += 1;
+                if (expectedNum > 16) {
+                  markStepDone(`رائع! رتبت الأرقام من 1 إلى 16 قبل انتهاء الـ 12 ثانية (متبقي ${timeLeft.toFixed(1)} ثانية)!`);
+                } else {
+                  if (nextLabel) nextLabel.textContent = `الرقم المطلوب الآن: ${expectedNum}`;
+                  if (fb) {
+                    fb.className = "mini-feedback ok-text";
+                    fb.textContent = `ممتاز! الرقم التالي هو ${expectedNum}`;
+                  }
+                }
+              } else {
+                tile.classList.add("wrong-flash");
+                setTimeout(() => tile.classList.remove("wrong-flash"), 240);
+                if (fb) {
+                  fb.className = "mini-feedback err-text";
+                  fb.textContent = `خطأ! ضغطت على ${val} بينما الرقم المطلوب هو ${expectedNum}`;
+                }
+              }
+            });
+          });
+          return;
+        }
+
+        // 1. نظام القفل الدائري الصعب (Bobby Pin + Cylinder + تنبيهات القرب + طول الفتح + المتانة)
         if (stage.type === "vault-lock") {
-          const sweetSpotAngle = Math.floor(Math.random() * 360); // الزاوية الصحيحة المخفية (0-359)
-          const sweetTolerance = 7; // ضيقة جداً لزيادة الصعوبة
-          let pinAngle = 0; // زاوية الإبرة بالماوس
-          let turnProgress = 0; // نسبة فتح القفل (0 إلى 100%)
-          let durability = 100; // متانة الأداة
+          const sweetSpotAngle = Math.floor(Math.random() * 360);
+          const sweetTolerance = 7;
+          let pinAngle = 0;
+          let turnProgress = 0;
+          let durability = 100;
           let isTurning = false;
           let lockBroken = false;
 
@@ -744,12 +915,8 @@
           }
 
           if (stageBox) {
-            stageBox.addEventListener("pointermove", (e) => {
-              updatePinFromPointer(e.clientX, e.clientY);
-            });
-            stageBox.addEventListener("pointerdown", (e) => {
-              updatePinFromPointer(e.clientX, e.clientY);
-            });
+            stageBox.addEventListener("pointermove", (e) => updatePinFromPointer(e.clientX, e.clientY));
+            stageBox.addEventListener("pointerdown", (e) => updatePinFromPointer(e.clientX, e.clientY));
           }
 
           const onKeyDown = (e) => {
@@ -789,7 +956,6 @@
             }
 
             const diff = angularDiff(pinAngle, sweetSpotAngle);
-            // أقصى نسبة فتح مسموحة حسب مدى قرب الإبرة من النقطة الصحيحة
             const maxAllowedByAngle =
               diff <= sweetTolerance
                 ? 100
@@ -801,7 +967,6 @@
 
             if (isTurning) {
               if (diff <= sweetTolerance) {
-                // يفتح ببطء مقصود ليكون صعباً ويطول قليلاً
                 turnProgress = Math.min(100, +(turnProgress + 1.35).toFixed(2));
               } else if (diff <= 18) {
                 if (turnProgress < maxAllowedByAngle) {
@@ -810,33 +975,20 @@
                   durability = Math.max(0, +(durability - 0.55).toFixed(1));
                 }
               } else {
-                // مقاومة عالية واهتزاز ونقصان المتانة عند الضغط في مكان بعيد
                 durability = Math.max(0, +(durability - 1.25).toFixed(1));
                 if (stageBox) {
                   stageBox.classList.add("shake-anim");
                   setTimeout(() => stageBox.classList.remove("shake-anim"), 220);
                 }
               }
-            } else {
-              // رجوع تدريجي للأسطوانة عند ترك الضغط إذا لم يكتمل الفتح
-              if (turnProgress < 100) {
-                turnProgress = Math.max(0, +(turnProgress - 0.9).toFixed(2));
-              }
+            } else if (turnProgress < 100) {
+              turnProgress = Math.max(0, +(turnProgress - 0.9).toFixed(2));
             }
 
-            if (cylEl) {
-              const cylDeg = Math.round((turnProgress / 100) * 85);
-              cylEl.style.transform = `rotate(${cylDeg}deg)`;
-            }
-            if (meterFill) {
-              meterFill.style.width = `${Math.round(turnProgress)}%`;
-            }
-            if (pctLabel) {
-              pctLabel.textContent = `نسبة الفتح: ${Math.round(turnProgress)}%`;
-            }
-            if (durEl) {
-              durEl.textContent = `المتانة: ${Math.round(durability)}%`;
-            }
+            if (cylEl) cylEl.style.transform = `rotate(${Math.round((turnProgress / 100) * 85)}deg)`;
+            if (meterFill) meterFill.style.width = `${Math.round(turnProgress)}%`;
+            if (pctLabel) pctLabel.textContent = `نسبة الفتح: ${Math.round(turnProgress)}%`;
+            if (durEl) durEl.textContent = `المتانة: ${Math.round(durability)}%`;
 
             if (durability <= 0) {
               lockBroken = true;
@@ -853,9 +1005,7 @@
                 fb.textContent = "انتهت المتانة! سيتم إعادة ضبط القفل الدائري لمحاولة جديدة...";
               }
               setTimeout(() => {
-                if (!stepCompleted && activeRun) {
-                  renderMinigame(stage, index, total);
-                }
+                if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
               }, 1500);
               return;
             }
@@ -869,7 +1019,7 @@
           return;
         }
 
-        // 1. لعبة الأحبال والدوائر (20 ثانية ثم يقفل النظام التحكم)
+        // 2. لعبة الأحبال والدوائر (20 ثانية ثم يقفل النظام التحكم)
         if (stage.type === "rope") {
           const shapeTarget = ROPE_SHAPES[Math.floor(Math.random() * ROPE_SHAPES.length)];
           let timeLeft = 20.0;
@@ -976,9 +1126,7 @@
                       const exists = links.some(
                         ([a, b]) => (a === selectedNodeId && b === node.id) || (a === node.id && b === selectedNodeId)
                       );
-                      if (!exists) {
-                        links.push([selectedNodeId, node.id]);
-                      }
+                      if (!exists) links.push([selectedNodeId, node.id]);
                       selectedNodeId = null;
                       drawRopesAndNodes();
                       if (fb) {
@@ -1021,9 +1169,7 @@
               return;
             }
             timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
-            if (timerPill) {
-              timerPill.textContent = `الوقت المتبقي: ${timeLeft.toFixed(1)} ثانية`;
-            }
+            if (timerPill) timerPill.textContent = `الوقت المتبقي: ${timeLeft.toFixed(1)} ثانية`;
             if (timeLeft <= 0) {
               clearAnim();
               lockRopeSystem();
@@ -1040,30 +1186,58 @@
 
             if (links.length >= shapeTarget.minLines && involvedNodes.size >= shapeTarget.minNodes) {
               markStepDone(`تم تشكيل (${shapeTarget.name}) بنجاح قبل انتهاء المهلة!`);
-            } else {
-              if (fb) {
-                fb.className = "mini-feedback warn-text";
-                fb.textContent = `الشكل غير مكتمل بعد! المطلوب: ${shapeTarget.name}. حرّك الدوائر أو وصّل أحبالاً إضافية.`;
-              }
+            } else if (fb) {
+              fb.className = "mini-feedback warn-text";
+              fb.textContent = `الشكل غير مكتمل بعد! المطلوب: ${shapeTarget.name}. حرّك الدوائر أو وصّل أحبالاً إضافية.`;
             }
           });
 
           resetBtn.addEventListener("click", () => {
-            if (!stepCompleted && activeRun) {
-              renderMinigame(stage, index, total);
-            }
+            if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
           });
           return;
         }
 
-        // 2. لعبة حفظ المربعات الخضراء (6 ثوانٍ + 6 محاولات + أحمر عند الخطأ)
+        // 3. لعبة حفظ المربعات الخضراء المتغيرة في الحجم والشكل (5x5 أو 6x6 أو 7x7 + أنماط متنوعة)
         if (stage.type === "memory") {
-          const totalCells = 36;
-          const greenCount = 6;
+          const gridVariants = [
+            { size: 5, greenCount: 7, label: "شبكة 5×5 (نمط متغير)" },
+            { size: 6, greenCount: 8, label: "شبكة 6×6 (نمط موسّع)" },
+            { size: 7, greenCount: 10, label: "شبكة 7×7 (نمط متقدم)" }
+          ];
+          const chosenGrid = gridVariants[Math.floor(Math.random() * gridVariants.length)];
+          const gridSize = chosenGrid.size;
+          const totalCells = gridSize * gridSize;
+          const greenCount = chosenGrid.greenCount;
+
+          // توليد شكل مختلف في كل جولة (عشوائي كامل، قطري+عشوائي، أطراف+مركز)
+          const patternMode = Math.floor(Math.random() * 3);
           const allIndices = Array.from({ length: totalCells }, (_, i) => i);
-          const greenSet = new Set(
-            allIndices.sort(() => Math.random() - 0.5).slice(0, greenCount)
-          );
+          let greenSet = new Set();
+
+          if (patternMode === 0) {
+            // توزيع عشوائي شامل بـ Fisher-Yates
+            greenSet = new Set(shuffleArray(allIndices).slice(0, greenCount));
+          } else if (patternMode === 1) {
+            // نمط أقطار متقاطعة مع نقاط متغيرة
+            const diagPool = [];
+            for (let r = 0; r < gridSize; r++) {
+              diagPool.push(r * gridSize + r);
+              diagPool.push(r * gridSize + (gridSize - 1 - r));
+            }
+            const combined = shuffleArray([...new Set([...diagPool, ...shuffleArray(allIndices)])]);
+            greenSet = new Set(combined.slice(0, greenCount));
+          } else {
+            // نمط زوايا وأطراف متغيرة
+            const borderPool = allIndices.filter(idx => {
+              const r = Math.floor(idx / gridSize);
+              const c = idx % gridSize;
+              return r === 0 || r === gridSize - 1 || c === 0 || c === gridSize - 1;
+            });
+            const combined = shuffleArray([...borderPool, ...shuffleArray(allIndices)]);
+            greenSet = new Set(combined.slice(0, greenCount));
+          }
+
           const foundSet = new Set();
           let wrongAttempts = 0;
           const maxWrong = 6;
@@ -1071,7 +1245,7 @@
           let secondsLeft = 6.0;
 
           minigameContentEl.innerHTML = `
-            <div class="mini-title">${stage.title}</div>
+            <div class="mini-title">${stage.title} — ${chosenGrid.label}</div>
             <div class="mini-sub">${stage.desc}</div>
             <div class="mem-hud">
               <span id="mem-phase-label" class="warn-text">احفظ المربعات الخضراء (${greenCount} مربعات)</span>
@@ -1081,7 +1255,7 @@
             <div class="mem-timer-bar">
               <div id="mem-timer-fill" class="mem-timer-fill"></div>
             </div>
-            <div id="mem-grid" class="mem-grid">
+            <div id="mem-grid" class="mem-grid" style="grid-template-columns: repeat(${gridSize}, 1fr);">
               ${allIndices.map(i => `<button type="button" class="mem-cell ${greenSet.has(i) ? "green-reveal" : ""}" data-idx="${i}"></button>`).join("")}
             </div>
             <div id="mini-feedback" class="mini-feedback warn-text">ركّز على أماكن المربعات الخضراء قبل مرور 6 ثوانٍ...</div>
@@ -1146,9 +1320,7 @@
                   wrongAttempts += 1;
                   cell.classList.add("red-wrong");
                 }
-                if (triesLabel) {
-                  triesLabel.textContent = `الأخطاء: ${wrongAttempts} / ${maxWrong}`;
-                }
+                if (triesLabel) triesLabel.textContent = `الأخطاء: ${wrongAttempts} / ${maxWrong}`;
 
                 if (wrongAttempts >= maxWrong) {
                   cells.forEach((c, i) => {
@@ -1156,12 +1328,10 @@
                   });
                   if (fb) {
                     fb.className = "mini-feedback err-text";
-                    fb.textContent = "استنفدت جميع المحاولات (6/6)! تم كشف المربعات الخضراء وسيتم بدء محاولة جديدة...";
+                    fb.textContent = "استنفدت جميع المحاولات (6/6)! تم كشف المربعات الخضراء وسيتم توليد شكل جديد...";
                   }
                   setTimeout(() => {
-                    if (!stepCompleted && activeRun) {
-                      renderMinigame(stage, index, total);
-                    }
+                    if (!stepCompleted && activeRun) renderMinigame(stage, index, total);
                   }, 1500);
                 } else if (fb) {
                   fb.className = "mini-feedback err-text";
@@ -1173,9 +1343,9 @@
           return;
         }
 
-        // 3. لعبة تهكير الأكواد الضخمة
+        // 4. لعبة تهكير الأكواد الضخمة
         if (stage.type === "hack") {
-          const poolShuffled = [...MASSIVE_HACK_CODES].sort(() => Math.random() - 0.5);
+          const poolShuffled = shuffleArray(MASSIVE_HACK_CODES);
           const choices = poolShuffled.slice(0, 16);
           const targetCode = choices[Math.floor(Math.random() * choices.length)];
 
@@ -1217,7 +1387,7 @@
           return;
         }
 
-        // 4. أنيميشن الكسر والاقتحام
+        // 5. أنيميشن الكسر والاقتحام
         if (stage.type === "breach") {
           minigameContentEl.innerHTML = `
             <div class="mini-title">${stage.title}</div>
@@ -1240,14 +1410,12 @@
             arenaEl.classList.add("shake-anim");
             setTimeout(() => arenaEl.classList.remove("shake-anim"), 250);
             hitBtn.textContent = `اضغط للكسر (${power}%)`;
-            if (power >= 100) {
-              markStepDone("تم كسر الحاجز بنجاح!");
-            }
+            if (power >= 100) markStepDone("تم كسر الحاجز بنجاح!");
           });
           return;
         }
 
-        // 5. أنيميشن التقدم والهروب
+        // 6. أنيميشن التقدم والهروب
         minigameContentEl.innerHTML = `
           <div class="mini-title">${stage.title}</div>
           <div class="mini-sub">${stage.desc}</div>
@@ -1266,9 +1434,7 @@
           if (stepCompleted) return;
           leftPct = Math.min(82, leftPct + 20);
           if (token) token.style.left = `${leftPct}%`;
-          if (leftPct >= 82) {
-            markStepDone("تم الوصول إلى نقطة الأمان بالغنيمة!");
-          }
+          if (leftPct >= 82) markStepDone("تم الوصول إلى نقطة الأمان بالغنيمة!");
         });
       }
 
