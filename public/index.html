@@ -8,6 +8,62 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .trial-box {
+      border: 1px dashed #c59b27;
+      background: rgba(20, 18, 15, 0.88);
+      color: #f5efe6;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    .trial-badge {
+      display: inline-block;
+      background: #c59b27;
+      color: #14120f;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .trial-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .trial-controls select,
+    .trial-controls button {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #665832;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .trial-controls select {
+      background: #1b1814;
+      color: #f5efe6;
+    }
+    #btn-start-trial {
+      background: #c59b27;
+      color: #14120f;
+      font-weight: 800;
+    }
+    #btn-next-trial-step,
+    #btn-finish-trial {
+      background: #2a251e;
+      color: #f5efe6;
+    }
+    .trial-status {
+      margin-top: 10px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+  </style>
 </head>
 <body>
   <div class="bg-vignette"></div>
@@ -48,6 +104,28 @@
       <div id="heistsGrid" class="heists-grid"></div>
     </section>
 
+    <!-- قسم وضع التجربة -->
+    <section id="trial-heist-box" class="trial-box">
+      <div class="trial-header">
+        <span class="trial-badge">وضع التجربة (بدون أدوات)</span>
+        <h2>تجربة نظام السرقات</h2>
+        <p>جرّب مراحل السرقة والنظام بالكامل بدون الحاجة لأدوات، وبدون خصم موارد أو حفظ مكافآت حقيقية.</p>
+      </div>
+
+      <div class="trial-controls">
+        <select id="trial-heist-select">
+          <option value="valentine-bank">سرقة بنك فالنتين (تجريبي)</option>
+          <option value="armadillo-train">سطو قطار أرماديلو (تجريبي)</option>
+        </select>
+
+        <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
+        <button id="btn-next-trial-step" type="button" disabled>المرحلة التالية</button>
+        <button id="btn-finish-trial" type="button" disabled>إنهاء التجربة</button>
+      </div>
+
+      <div id="trial-status" class="trial-status">الحالة: بانتظار بدء التجربة</div>
+    </section>
+
     <!-- مسرح تنفيذ السرقة والأنيميشن -->
     <section id="heistStage" class="panel stage-panel hidden">
       <div class="stage-header">
@@ -72,5 +150,67 @@
   </main>
 
   <script src="app.js"></script>
+  <script>
+    (function () {
+      const selectEl = document.getElementById("trial-heist-select");
+      const startBtn = document.getElementById("btn-start-trial");
+      const nextBtn = document.getElementById("btn-next-trial-step");
+      const finishBtn = document.getElementById("btn-finish-trial");
+      const statusEl = document.getElementById("trial-status");
+
+      if (!selectEl || !startBtn || !nextBtn || !finishBtn || !statusEl) return;
+
+      function renderTrialState(run, extraMessage = "") {
+        if (!run) {
+          statusEl.textContent = extraMessage || "الحالة: انتهت التجربة.";
+          nextBtn.disabled = true;
+          finishBtn.disabled = true;
+          return;
+        }
+        const stepText = run.steps[run.currentStep] || "مرحلة";
+        statusEl.innerHTML = `
+          <strong>${run.heistName}</strong> — المرحلة ${run.currentStep + 1} من ${run.totalSteps}: <span>${stepText}</span><br/>
+          <small>غنائم تقديرية (غير محفوظة): $${run.simulatedLoot}</small>
+          ${extraMessage ? `<br/><small>${extraMessage}</small>` : ""}
+        `;
+        nextBtn.disabled = false;
+        finishBtn.disabled = false;
+      }
+
+      startBtn.addEventListener("click", async () => {
+        const heistId = selectEl.value;
+        const res = await fetch(`/api/heists/${heistId}/trial/start`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" }
+        });
+        const data = await res.json();
+        if (data.ok) {
+          renderTrialState(data.run, data.message);
+        } else {
+          statusEl.textContent = data.message || "تعذر بدء التجربة.";
+        }
+      });
+
+      nextBtn.addEventListener("click", async () => {
+        const res = await fetch("/api/heists/trial/next-step", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" }
+        });
+        const data = await res.json();
+        if (data.ok) {
+          renderTrialState(data.run);
+        }
+      });
+
+      finishBtn.addEventListener("click", async () => {
+        const res = await fetch("/api/heists/trial/finish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" }
+        });
+        const data = await res.json();
+        renderTrialState(null, data.message);
+      });
+    })();
+  </script>
 </body>
 </html>
