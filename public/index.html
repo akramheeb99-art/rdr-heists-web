@@ -55,6 +55,11 @@
       background: #2a251e;
       color: #f5efe6;
     }
+    #btn-next-trial-step:disabled,
+    #btn-finish-trial:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
     .trial-status {
       margin-top: 10px;
       padding: 12px;
@@ -178,37 +183,49 @@
       }
 
       startBtn.addEventListener("click", async () => {
-        const heistId = selectEl.value;
-        const res = await fetch(`/api/heists/${heistId}/trial/start`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" }
-        });
-        const data = await res.json();
-        if (data.ok) {
-          renderTrialState(data.run, data.message);
-        } else {
-          statusEl.textContent = data.message || "تعذر بدء التجربة.";
+        try {
+          const heistId = selectEl.value;
+          const res = await fetch(`/api/heists/${heistId}/trial/start`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" }
+          });
+          const data = await res.json();
+          if (data.ok) {
+            renderTrialState(data.run, data.message);
+          } else {
+            statusEl.textContent = data.message || "تعذر بدء التجربة.";
+          }
+        } catch (err) {
+          statusEl.textContent = "حدث خطأ أثناء الاتصال بالسيرفر.";
         }
       });
 
       nextBtn.addEventListener("click", async () => {
-        const res = await fetch("/api/heists/trial/next-step", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" }
-        });
-        const data = await res.json();
-        if (data.ok) {
-          renderTrialState(data.run);
+        try {
+          const res = await fetch("/api/heists/trial/next-step", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" }
+          });
+          const data = await res.json();
+          if (data.ok) {
+            renderTrialState(data.run);
+          }
+        } catch (err) {
+          statusEl.textContent = "تعذر الانتقال للمرحلة التالية.";
         }
       });
 
       finishBtn.addEventListener("click", async () => {
-        const res = await fetch("/api/heists/trial/finish", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" }
-        });
-        const data = await res.json();
-        renderTrialState(null, data.message);
+        try {
+          const res = await fetch("/api/heists/trial/finish", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" }
+          });
+          const data = await res.json();
+          renderTrialState(null, data.message);
+        } catch (err) {
+          statusEl.textContent = "تعذر إنهاء التجربة.";
+        }
       });
     })();
   </script>
