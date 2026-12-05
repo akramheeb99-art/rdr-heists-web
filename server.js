@@ -135,6 +135,12 @@ app.post("/api/vendor/chat", async (req, res) => {
       return res.status(400).json({ ok: false, error: "الرسالة مطلوبة" });
     }
 
+    const apiKey = (process.env.GEMINI_API_KEY || "").trim();
+    if (!apiKey) {
+      console.log("[Vendor AI] GEMINI_API_KEY is missing in environment variables!");
+      return res.json({ ok: true, reply: null, fallback: true, reason: "missing_key" });
+    }
+
     const systemPrompt = `
 أنت شخصية بائع في سوق سوداء لعام 1885 في لعبة رولبلاي (سيرفر وينترفيل).
 اسم التاجر: ${vendor.name || "تاجر السوق السوداء"}
@@ -158,10 +164,10 @@ app.post("/api/vendor/chat", async (req, res) => {
         }))
       : [];
 
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (apiKey) {
+    const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+    for (const model of models) {
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -179,19 +185,20 @@ app.post("/api/vendor/chat", async (req, res) => {
         }
       );
 
+      const data = await response.json();
       if (response.ok) {
-        const data = await response.json();
-        const aiText =
-          data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
         if (aiText) {
-          return res.json({ ok: true, reply: aiText, source: "gemini" });
+          return res.json({ ok: true, reply: aiText, source: model });
         }
+      } else {
+        console.error(`[Vendor AI] ${model} failed (${response.status}):`, JSON.stringify(data));
       }
     }
 
     return res.json({ ok: true, reply: null, fallback: true });
   } catch (err) {
-    console.error("Vendor AI chat error:", err);
+    console.error("[Vendor AI] Unexpected error:", err);
     return res.json({ ok: true, reply: null, fallback: true });
   }
 });
