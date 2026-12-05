@@ -126,6 +126,77 @@ app.post("/api/heists/trial/finish", (req, res) => {
 });
 
 // ==========================================
+// محادثة الذكاء الاصطناعي مع البائع الغير القانوني
+// ==========================================
+app.post("/api/vendor/chat", async (req, res) => {
+  try {
+    const { message, history = [], vendor = {} } = req.body || {};
+    if (!message || !String(message).trim()) {
+      return res.status(400).json({ ok: false, error: "الرسالة مطلوبة" });
+    }
+
+    const systemPrompt = `
+أنت شخصية بائع في سوق سوداء لعام 1885 في لعبة رولبلاي (سيرفر وينترفيل).
+اسم التاجر: ${vendor.name || "تاجر السوق السوداء"}
+نوع الشخصية: ${vendor.archetype || "normal"} (${vendor.label || "بائع"})
+وصف الشخصية: ${vendor.bio || ""}
+
+قواعد الشخصية:
+- تكلم باللهجة العربية الطبيعية والحيوية بأسلوب يليق بعالم 1885 والتهريب والصفقات.
+- جاوب على أي سؤال أو موضوع يسأله اللاعب سواء عن البضائع أو أي موضوع خارجي أو دردشة عامة.
+- إذا كان نوعك "miser" (بخيل): كن حريصاً على المال وتذمر من الأسعار العالية وارفض السلع المكلفة.
+- إذا كان نوعك "thief" (سارق): كن ماكراً وانتهازياً وألمح أنك قد تحاول خطف الغرض عند تسليمه وتشغيل القفل المتحرك.
+- إذا كان نوعك "fool" (غبي): كن ساذجاً ومندفعاً وسهل الإقناع وتوافق على كلام غريب أحياناً.
+- إذا كان نوعك "normal" (عادي): كن واقعياً ومباشراً في التفاوض والحديث.
+- اجعل الرد مختصراً وممتعاً (سطر إلى 3 أسطر) بدون تكرار نفس الجملة.
+`.trim();
+
+    const formattedHistory = Array.isArray(history)
+      ? history.slice(-12).map((m) => ({
+          role: m.who === "player" ? "user" : "model",
+          parts: [{ text: String(m.text || "") }]
+        }))
+      : [];
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (apiKey) {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [
+              ...formattedHistory,
+              { role: "user", parts: [{ text: String(message) }] }
+            ],
+            generationConfig: {
+              temperature: 0.85,
+              maxOutputTokens: 220
+            }
+          })
+        }
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+        const aiText =
+          data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (aiText) {
+          return res.json({ ok: true, reply: aiText, source: "gemini" });
+        }
+      }
+    }
+
+    return res.json({ ok: true, reply: null, fallback: true });
+  } catch (err) {
+    console.error("Vendor AI chat error:", err);
+    return res.json({ ok: true, reply: null, fallback: true });
+  }
+});
+
+// ==========================================
 // تشغيل السيرفر
 // ==========================================
 app.listen(PORT, () => {
