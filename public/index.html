@@ -837,6 +837,153 @@
       margin-bottom: 14px;
     }
 
+    /* ميني-جيم 1: الأحرف المتحركة والحرف الأحمر */
+    .bf-box {
+      background: #070a0f;
+      border: 2px solid #25364c;
+      border-radius: 12px;
+      padding: 16px;
+      max-width: 640px;
+      margin: 10px auto;
+      text-align: center;
+    }
+    .bf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+    .bf-title-ar {
+      color: #4ade80;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+    .bf-stage {
+      position: relative;
+      height: 220px;
+      background: radial-gradient(circle at center, #111824 0%, #06090e 85%);
+      border: 1px solid #2b3c52;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .bf-scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 56%;
+      height: 30px;
+      margin-top: -15px;
+      background: rgba(59, 130, 246, 0.14);
+      border-top: 1px solid rgba(96, 165, 250, 0.55);
+      border-bottom: 1px solid rgba(96, 165, 250, 0.55);
+      pointer-events: none;
+    }
+    .bf-falling-char {
+      position: absolute;
+      top: -36px;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      text-align: center;
+      font-family: monospace;
+      font-size: 20px;
+      font-weight: 900;
+      color: #cbd5e1;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease;
+    }
+    .bf-falling-char.red-target {
+      color: #ff4444;
+      background: rgba(255, 68, 68, 0.16);
+      border: 1px solid #ff4444;
+      box-shadow: 0 0 12px rgba(255, 68, 68, 0.65);
+      z-index: 3;
+    }
+
+    /* ميني-جيم 2: المستطيلات المتحركة والخط الأحمر الثابت */
+    .dc-box {
+      background: #07090d;
+      border: 2px solid #7f1d1d;
+      border-radius: 12px;
+      padding: 16px;
+      max-width: 640px;
+      margin: 10px auto;
+      text-align: center;
+    }
+    .dc-title-ar {
+      color: #fb923c;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .dc-arena {
+      position: relative;
+      height: 230px;
+      background-color: #090b10;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 2px solid #991b1b;
+      border-radius: 10px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .dc-red-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 6px;
+      margin-top: -3px;
+      background: #ef4444;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.9);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .dc-bars-row {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 16px;
+    }
+    .dc-bar-col {
+      position: relative;
+      width: 28px;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .dc-mover {
+      position: absolute;
+      width: 22px;
+      height: 68px;
+      border-radius: 4px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .dc-mover.active-col {
+      border-color: #facc15;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
+    }
+    .dc-mover.locked-ok {
+      background: #22c55e;
+      border-color: #86efac;
+      cursor: default;
+    }
+
     /* البصمات */
     .fp-terminal {
       background: #070a09;
@@ -1183,13 +1330,13 @@
         <div class="trial-header">
           <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
           <h2>تجربة نظام السرقات</h2>
-          <p>يشمل: تهكير البصمات، القفل المتحرك، القفل الدائري الصعب، ترتيب الأرقام 12ث، المربعات الخضراء، والأحبال.</p>
+          <p>يشمل: اختراق الأحرف المتحركة والحرف الأحمر، كسر البيانات والمستطيلات المتحركة على الخط الأحمر، البصمات، القفل المتحرك، القفل الدائري، ترتيب الأرقام، الذاكرة، والأحبال.</p>
         </div>
 
         <div class="trial-controls">
           <select id="trial-heist-select">
-            <option value="valentine-bank">سرقة بنك فالنتين (بصمات + قفل متحرك + قفل دائري صعب + أرقام 12ث + ذاكرة + أحبال)</option>
-            <option value="armadillo-train">سطو قطار أرماديلو (بصمات + أحبال + قفل دائري صعب + قفل متحرك + أرقام 12ث + كسر)</option>
+            <option value="valentine-bank">سرقة بنك فالنتين (أحرف متحركة + مستطيلات الخط الأحمر + بصمات + قفل متحرك + قفل دائري + أرقام + ذاكرة + أحبال)</option>
+            <option value="armadillo-train">سطو قطار أرماديلو (مستطيلات الخط الأحمر + أحرف متحركة + بصمات + أحبال + قفل دائري + قفل متحرك + أرقام + كسر)</option>
           </select>
 
           <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
@@ -1238,7 +1385,6 @@
           </div>
         </div>
 
-        <!-- بطاقة تعريف البائع وزر بدء التواصل -->
         <div id="vendorIntroCard" class="bm-intro-card">
           <h3 id="vendorIntroTitle" style="margin:0 0 8px;color:#f0c855;">تعريف البائع الغير القانوني</h3>
           <p id="vendorIntroDesc" style="margin:0 0 14px;line-height:1.8;color:#e6decb;">
@@ -1247,10 +1393,8 @@
           <button id="btnStartVendorChat" type="button" class="btn btn-gold">بدء التواصل مع البائع</button>
         </div>
 
-        <!-- ساحة التواصل: يمين حقيبتي | وسط صورة التاجر | يسار حقيبة التاجر | تحت صورة التاجر الشات -->
         <div id="vendorStage" class="bm-stage hidden">
           <div class="bm-tri-layout">
-            <!-- يمين صورة التاجر: حقيبتي -->
             <div class="bm-bag-panel">
               <div>
                 <h3 style="margin:0;color:#f0c855;">حقيبتي</h3>
@@ -1262,7 +1406,6 @@
               </div>
             </div>
 
-            <!-- الوسط: صورة التاجر -->
             <div class="bm-center-vendor">
               <span id="vendorArchetypeBadge" class="trial-badge">شخصية البائع</span>
               <img id="vendorPhoto" src="" alt="صورة التاجر" class="bm-vendor-photo" />
@@ -1274,7 +1417,6 @@
               </div>
             </div>
 
-            <!-- يسار صورة التاجر: حقيبة التاجر -->
             <div class="bm-bag-panel">
               <div>
                 <h3 style="margin:0;color:#63b3ed;">حقيبة التاجر</h3>
@@ -1285,7 +1427,6 @@
             </div>
           </div>
 
-          <!-- ميني-جيم القفل المتحرك عند محاولة البائع السارق خطف الغرض -->
           <div id="bmTheftMinigame" class="bm-theft-lock hidden">
             <strong style="color:#ff9c98;font-size:1.05rem;">⚠️ التاجر يحاول خطف الغرض! أوقف مؤشر القفل المتحرك داخل المنطقة الخضراء!</strong>
             <div class="bm-lock-track">
@@ -1296,7 +1437,6 @@
             <div id="bmLockResult" style="margin-top:10px;font-size:0.95rem;"></div>
           </div>
 
-          <!-- تحت صورة التاجر مباشرة: الشات المفتوح غير المحدود بالذكاء الاصطناعي -->
           <div class="bm-chat-box">
             <div id="bmChatMessages" class="bm-chat-messages"></div>
             <form id="bmChatForm" class="bm-chat-form">
@@ -2403,6 +2543,8 @@
           heistName: "سرقة بنك فالنتين",
           simulatedLoot: 1500,
           steps: [
+            { key: "brute_force", label: "اختراق الأحرف المتحركة والتقاط الحرف الأحمر" },
+            { key: "data_crack", label: "كسر البيانات وإيقاف المستطيلات على الخط الأحمر" },
             { key: "fingerprint", label: "تهكير واستنساخ البصمة" },
             { key: "lockpick", label: "فك القفل المتحرك" },
             { key: "vault_ring", label: "قفل الخزنة الدائري الصعب" },
@@ -2415,6 +2557,8 @@
           heistName: "سطو قطار أرماديلو",
           simulatedLoot: 2800,
           steps: [
+            { key: "data_crack", label: "كسر البيانات وإيقاف المستطيلات على الخط الأحمر" },
+            { key: "brute_force", label: "اختراق الأحرف المتحركة والتقاط الحرف الأحمر" },
             { key: "fingerprint", label: "اختراق بصمة المقصورة" },
             { key: "ropes", label: "توصيل وتحريك الأحبال" },
             { key: "vault_ring", label: "قفل عربة الذهب الدائري" },
@@ -2477,13 +2621,260 @@
 
       function launchStepMinigame(key) {
         clearCurrentGame();
-        if (key === "fingerprint") renderFingerprintGame();
+        if (key === "brute_force") renderBruteForceFallingGame();
+        else if (key === "data_crack") renderDataCrackBarsGame();
+        else if (key === "fingerprint") renderFingerprintGame();
         else if (key === "lockpick") renderLockpickGame();
         else if (key === "vault_ring") renderVaultRingGame();
         else if (key === "numbers") renderNumbersGame();
         else if (key === "memory") renderMemoryGame();
         else if (key === "ropes") renderRopesGame();
         else renderBreachGame();
+      }
+
+      function renderBruteForceFallingGame() {
+        const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+        let caught = 0;
+        const needed = 4;
+        let timeLeft = 20;
+        const items = [];
+        let keyHandler = null;
+
+        gameContentEl.innerHTML = `
+          <div class="bf-box">
+            <div class="bf-header">
+              <span class="bf-title-ar">اختراق النظام — التقاط الحرف الأحمر</span>
+              <span>الهدف: <strong id="bf-caught">0</strong> / ${needed} | الوقت: <strong id="bf-time">${timeLeft}s</strong></span>
+            </div>
+            <div class="mini-sub">تنزل الأحرف بسرعة للأسفل؛ اضغط على <strong>الحرف الأحمر</strong> أو اضغط <strong>Enter</strong> لالتقاطه.</div>
+            <div class="bf-stage" id="bf-stage">
+              <div class="bf-scan-line"></div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" id="bf-enter-btn">التقاط الحرف الأحمر (Enter)</button>
+            </div>
+            <div class="mini-feedback" id="bf-fb"></div>
+          </div>
+        `;
+
+        const stage = document.getElementById("bf-stage");
+        const caughtEl = document.getElementById("bf-caught");
+        const timeEl = document.getElementById("bf-time");
+        const fbEl = document.getElementById("bf-fb");
+        const enterBtn = document.getElementById("bf-enter-btn");
+
+        function spawnLetter(forceRed = false) {
+          if (!stage) return;
+          const el = document.createElement("div");
+          const isRed = forceRed || items.filter((x) => x.isRed).length === 0;
+          const ch = letters[Math.floor(Math.random() * letters.length)];
+          const xPct = 8 + Math.random() * 82;
+          const speed = isRed ? 2.7 + Math.random() * 1.1 : 3.2 + Math.random() * 1.6;
+
+          el.className = `bf-falling-char ${isRed ? "red-target" : ""}`;
+          el.textContent = ch;
+          el.style.left = `${xPct}%`;
+          el.style.top = `-36px`;
+
+          const obj = { el, y: -36, speed, isRed, hit: false };
+
+          function handleHit(e) {
+            if (e) e.stopPropagation();
+            if (obj.hit) return;
+            if (obj.isRed) {
+              obj.hit = true;
+              caught += 1;
+              if (caughtEl) caughtEl.textContent = String(caught);
+              el.remove();
+              const idx = items.indexOf(obj);
+              if (idx !== -1) items.splice(idx, 1);
+
+              if (caught >= needed) {
+                cleanupAll();
+                completeCurrentStep("تم التقاط جميع الأحرف الحمراء بنجاح!");
+              } else if (fbEl) {
+                fbEl.className = "mini-feedback ok-text";
+                fbEl.textContent = `ممتاز! تم التقاط حرف أحمر (${caught}/${needed}).`;
+              }
+            } else if (fbEl) {
+              fbEl.className = "mini-feedback err-text";
+              fbEl.textContent = "هذا ليس الحرف الأحمر! التقط الحرف الأحمر فقط.";
+            }
+          }
+
+          el.addEventListener("click", handleHit);
+          obj.triggerHit = handleHit;
+          stage.appendChild(el);
+          items.push(obj);
+        }
+
+        function captureCurrentRed() {
+          const redObj = items.find((x) => x.isRed && !x.hit);
+          if (redObj && redObj.triggerHit) {
+            redObj.triggerHit();
+          }
+        }
+
+        enterBtn.addEventListener("click", captureCurrentRed);
+
+        keyHandler = (e) => {
+          if (e.key === "Enter" && document.getElementById("bf-stage")) {
+            e.preventDefault();
+            captureCurrentRed();
+          }
+        };
+        document.addEventListener("keydown", keyHandler);
+
+        spawnLetter(true);
+        const spawnTimer = setInterval(() => {
+          spawnLetter(false);
+        }, 680);
+
+        const moveTimer = setInterval(() => {
+          for (let i = items.length - 1; i >= 0; i--) {
+            const it = items[i];
+            it.y += it.speed * 2.2;
+            it.el.style.top = `${it.y}px`;
+            if (it.y > 235) {
+              it.el.remove();
+              items.splice(i, 1);
+            }
+          }
+          if (!items.some((x) => x.isRed)) {
+            spawnLetter(true);
+          }
+        }, 24);
+
+        const clockTimer = setInterval(() => {
+          timeLeft -= 1;
+          if (timeEl) timeEl.textContent = `${timeLeft}s`;
+          if (timeLeft <= 0) {
+            cleanupAll();
+            if (fbEl) {
+              fbEl.className = "mini-feedback err-text";
+              fbEl.textContent = "انتهى الوقت! أعد تشغيل المرحلة للمحاولة مرة أخرى.";
+            }
+          }
+        }, 1000);
+
+        function cleanupAll() {
+          clearInterval(spawnTimer);
+          clearInterval(moveTimer);
+          clearInterval(clockTimer);
+          if (keyHandler) document.removeEventListener("keydown", keyHandler);
+          items.forEach((x) => x.el.remove());
+          items.length = 0;
+        }
+
+        activeCleanup = cleanupAll;
+      }
+
+      function renderDataCrackBarsGame() {
+        const colsCount = 7;
+        let activeCol = 0;
+        let lockedCount = 0;
+        let keyHandler = null;
+
+        gameContentEl.innerHTML = `
+          <div class="dc-box">
+            <div class="dc-title-ar">كسر البيانات — إيقاف المستطيلات على الخط الأحمر</div>
+            <div class="mini-sub">المستطيلات تتحرك للأعلى والأسفل؛ أوقف كل مستطيل عند <strong>الخط الأحمر الثابت</strong> بالضغط عليه أو بـ <strong>Enter</strong>.</div>
+            <div class="dc-arena">
+              <div class="dc-red-line"></div>
+              <div class="dc-bars-row" id="dc-bars-row">
+                ${Array.from({ length: colsCount }, (_, idx) => `
+                  <div class="dc-bar-col">
+                    <div class="dc-mover ${idx === 0 ? "active-col" : ""}" id="dc-mover-${idx}" data-col="${idx}"></div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" id="dc-stop-btn">تثبيت المستطيل (Enter)</button>
+              <span>المثبّت: <strong id="dc-count">0</strong> / ${colsCount}</span>
+            </div>
+            <div class="mini-feedback" id="dc-fb"></div>
+          </div>
+        `;
+
+        const fbEl = document.getElementById("dc-fb");
+        const countEl = document.getElementById("dc-count");
+        const stopBtn = document.getElementById("dc-stop-btn");
+
+        const movers = Array.from({ length: colsCount }, (_, idx) => ({
+          idx,
+          el: document.getElementById(`dc-mover-${idx}`),
+          y: 25 + ((idx * 23) % 120),
+          dir: idx % 2 === 0 ? 1 : -1,
+          speed: 2.2 + (idx % 3) * 0.65,
+          locked: false
+        }));
+
+        const moveTimer = setInterval(() => {
+          movers.forEach((m) => {
+            if (m.locked || !m.el) return;
+            m.y += m.dir * m.speed;
+            if (m.y >= 152) { m.y = 152; m.dir = -1; }
+            else if (m.y <= 8) { m.y = 8; m.dir = 1; }
+            m.el.style.top = `${m.y}px`;
+          });
+        }, 20);
+
+        function tryLockCol(colIndex) {
+          const target = movers[colIndex];
+          if (!target || target.locked) return;
+
+          const diff = Math.abs(target.y - 81);
+          if (diff <= 24) {
+            target.locked = true;
+            target.y = 81;
+            target.el.style.top = "81px";
+            target.el.classList.remove("active-col");
+            target.el.classList.add("locked-ok");
+            lockedCount += 1;
+            if (countEl) countEl.textContent = String(lockedCount);
+
+            if (lockedCount >= colsCount) {
+              cleanupAll();
+              completeCurrentStep("تم تثبيت جميع المستطيلات على الخط الأحمر بنجاح!");
+              return;
+            }
+
+            const nextFree = movers.find((x) => !x.locked);
+            if (nextFree) {
+              activeCol = nextFree.idx;
+              nextFree.el.classList.add("active-col");
+            }
+            if (fbEl) {
+              fbEl.className = "mini-feedback ok-text";
+              fbEl.textContent = `تثبيت دقيق (${lockedCount}/${colsCount})!`;
+            }
+          } else if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = "بعيد عن الخط الأحمر! انتظر حتى يمر المستطيل فوق الخط الأحمر.";
+          }
+        }
+
+        movers.forEach((m) => {
+          m.el.addEventListener("click", () => tryLockCol(m.idx));
+        });
+
+        stopBtn.addEventListener("click", () => tryLockCol(activeCol));
+
+        keyHandler = (e) => {
+          if (e.key === "Enter" && document.getElementById("dc-bars-row")) {
+            e.preventDefault();
+            tryLockCol(activeCol);
+          }
+        };
+        document.addEventListener("keydown", keyHandler);
+
+        function cleanupAll() {
+          clearInterval(moveTimer);
+          if (keyHandler) document.removeEventListener("keydown", keyHandler);
+        }
+
+        activeCleanup = cleanupAll;
       }
 
       function renderFingerprintGame() {
