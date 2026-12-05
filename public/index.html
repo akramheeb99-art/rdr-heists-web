@@ -1462,7 +1462,6 @@
   </div>
 
   <script src="app.js"></script>
-  <script src="illegal-vendor.js"></script>
   <script>
     // =========================================================================
     // 1. إدارة القائمة المنسدلة والتنقل بين الأقسام (السرقات / الصحة / البائع الغير القانوني)
@@ -1524,7 +1523,325 @@
     })();
 
     // =========================================================================
-    // 2. نظام وزارة الصحة (التقارير التسلسلية، قائمة المتواجدين، الإنعاش والجراحة)
+    // 2. نظام البائع الغير القانوني (محادثة غير محدودة + 15 غرضاً + حقيبتان + قفل متحرك)
+    // =========================================================================
+    (function () {
+      const BM_ITEMS = [
+        { id: "moonshine", name: "مونشاين مقطّر (Moonshine)", price: 120, miserOk: false },
+        { id: "tobacco", name: "دخان مهرب فاخر (Smuggled Tobacco)", price: 85, miserOk: true },
+        { id: "ammo", name: "رصاص خارق مهرب (Express Ammo)", price: 110, miserOk: true },
+        { id: "powder", name: "بارود أسود عسكري (Black Powder)", price: 140, miserOk: false },
+        { id: "opium", name: "صبغة أفيون خام (Opium Tincture)", price: 165, miserOk: false },
+        { id: "bonds", name: "سندات مالية مزورة (Forged Bonds)", price: 220, miserOk: false },
+        { id: "coins", name: "عملات فضية مزيفة (Counterfeit Coins)", price: 95, miserOk: true },
+        { id: "venom", name: "سم أفاعٍ مركّز (Snake Venom)", price: 150, miserOk: false },
+        { id: "nitro", name: "قارورة نيترو (Nitro Flask)", price: 240, miserOk: false },
+        { id: "schedule", name: "جدول شحن القطارات (Rail Schedule)", price: 190, miserOk: true },
+        { id: "blueprint", name: "مخطط خزنة البنك (Vault Blueprint)", price: 260, miserOk: false },
+        { id: "watch", name: "ساعة جيب ذهبية مسروقة (Gold Watch)", price: 175, miserOk: true },
+        { id: "stimulant", name: "منشط خيول غير قانوني (Stimulant)", price: 105, miserOk: true },
+        { id: "parts", name: "قطع سلاح مقصوصة (Sawed-Off Parts)", price: 155, miserOk: false },
+        { id: "ledger", name: "سجل رشاوى المأمور (Sheriff Ledger)", price: 250, miserOk: false }
+      ];
+
+      const BM_VENDORS = [
+        {
+          archetype: "normal",
+          label: "بائع عادي",
+          name: "أدريان كول — تاجر السوق الخلفية",
+          photo: "/vendors/image_33820b.png",
+          bio: "تاجر مباشر يقدّر قيمة السلع ويعرض أسعاراً واضحة للصفقات."
+        },
+        {
+          archetype: "miser",
+          label: "بائع بخيل",
+          name: "كلارنس ويت — شحيح الجيب",
+          photo: "/vendors/image_337f07.jpg",
+          bio: "يمسك على قرشه بقوة، يرفض بعض الأغراض ويبخس في الأسعار."
+        },
+        {
+          archetype: "thief",
+          label: "بائع سارق",
+          name: "كولتون كيد — خاطف الظلال",
+          photo: "/vendors/image_336c5d.jpg",
+          bio: "يحاول خطف غرضك فور تسليمه؛ أوقف مؤشر القفل المتحرك داخل المنطقة الخضراء!"
+        },
+        {
+          archetype: "fool",
+          label: "بائع غبي",
+          name: "بوبو تود — ساذج الحدود",
+          photo: "/vendors/image_337ea8.jpg",
+          bio: "سهل النصب عليه ويقبل بأي غرض تسلّمه له."
+        },
+        {
+          archetype: "normal",
+          label: "بائع عادي",
+          name: "هوراس بيل — وسيط المرافئ",
+          photo: "/vendors/image_338229.png",
+          bio: "يتداول في البضائع المهربة بهدوء ومباشرة."
+        },
+        {
+          archetype: "miser",
+          label: "بائع بخيل",
+          name: "إبنيزر فينش — حارس الدراهم",
+          photo: "/vendors/image_3381eb.jpg",
+          bio: "يرفض السلع ذات الكلفة العالية ويحاول تقليل الدفع لأقصى حد."
+        }
+      ];
+
+      const startBtn = document.getElementById("btnStartVendorChat");
+      const switchBtn = document.getElementById("btnSwitchVendor");
+      const stageEl = document.getElementById("vendorStage");
+      const photoEl = document.getElementById("vendorPhoto");
+      const badgeEl = document.getElementById("vendorArchetypeBadge");
+      const nameEl = document.getElementById("vendorName");
+      const bioEl = document.getElementById("vendorBio");
+      const chatBoxEl = document.getElementById("bmChatMessages");
+      const chatFormEl = document.getElementById("bmChatForm");
+      const chatInputEl = document.getElementById("bmChatInput");
+      const playerBagEl = document.getElementById("playerBagItems");
+      const vendorBagEl = document.getElementById("vendorBagItems");
+      const summaryEl = document.getElementById("vendorBagSummary");
+      const deliverBtn = document.getElementById("btnDeliverItem");
+
+      const theftBox = document.getElementById("bmTheftMinigame");
+      const lockCursor = document.getElementById("bmLockCursor");
+      const stopLockBtn = document.getElementById("btnStopLock");
+      const lockResult = document.getElementById("bmLockResult");
+
+      if (!startBtn || !stageEl) return;
+
+      let idx = 0;
+      let currentVendor = BM_VENDORS[0];
+      let selectedId = null;
+      let cash = 300;
+      let lockInterval = null;
+      let lockPos = 0;
+      let lockDir = 1;
+      let pendingTheftItem = null;
+
+      let playerBag = [
+        { ...BM_ITEMS[0], qty: 2 },
+        { ...BM_ITEMS[1], qty: 2 },
+        { ...BM_ITEMS[2], qty: 2 },
+        { ...BM_ITEMS[7], qty: 1 },
+        { ...BM_ITEMS[6], qty: 2 }
+      ];
+      let vendorBag = BM_ITEMS.slice(0, 10).map((it, i) => ({ ...it, qty: (i % 3) + 1 }));
+
+      function addMsg(who, txt) {
+        const m = document.createElement("div");
+        m.className = `bm-msg ${who}`;
+        m.textContent = txt;
+        chatBoxEl.appendChild(m);
+        chatBoxEl.scrollTop = chatBoxEl.scrollHeight;
+      }
+
+      function syncDeliverBtn() {
+        deliverBtn.disabled = !selectedId;
+      }
+
+      function renderBags() {
+        playerBagEl.innerHTML = "";
+        if (!playerBag.length) {
+          playerBagEl.innerHTML = `<span class="hint">حقيبتك فارغة.</span>`;
+        } else {
+          playerBag.forEach((it) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = `bm-item-btn ${selectedId === it.id ? "selected" : ""}`;
+            b.textContent = `${it.name} (${it.qty}) — $${it.price}`;
+            b.onclick = () => {
+              selectedId = selectedId === it.id ? null : it.id;
+              syncDeliverBtn();
+              renderBags();
+            };
+            playerBagEl.appendChild(b);
+          });
+        }
+
+        vendorBagEl.innerHTML = "";
+        vendorBag.forEach((it) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "bm-item-btn";
+          b.textContent = `${it.name} (${it.qty}) — $${it.price}`;
+          b.onclick = () => {
+            addMsg("player", `وش وضع "${it.name}" وبكم تحسبه؟`);
+            setTimeout(() => addMsg("vendor", replyFor(it.name, it)), 180);
+          };
+          vendorBagEl.appendChild(b);
+        });
+
+        summaryEl.textContent = `رصيدك: $${cash} | عدد الأصناف غير القانونية في السوق: ${BM_ITEMS.length}`;
+      }
+
+      function replyFor(text, item = null) {
+        const t = text.toLowerCase();
+        let hint = "";
+        if (t.includes("مونشاين") || t.includes("moonshine")) {
+          hint = "المونشاين المقطّر يمشي كويس بس لازم تخفيه عن أعين المأمور. ";
+        } else if (t.includes("دخان") || t.includes("tobacco")) {
+          hint = "الدخان المهرب مرغوب والزبائن تسأل عنه دايم. ";
+        } else if (t.includes("رصاص") || t.includes("ذخيرة") || t.includes("ammo")) {
+          hint = "الرصاص المهرب ينفع وقت المواجهات والسطو. ";
+        }
+
+        if (currentVendor.archetype === "miser") {
+          if (item && !item.miserOk) return `لا لا، "${item.name}" مكلف علي وما يجيب حقه! شف غيره.`;
+          return `${hint}اسمع، لا تطمع معي بالأسعار؛ أنا أحسب القرش حساب والجيوب مقفلة.`;
+        }
+        if (currentVendor.archetype === "thief") {
+          return `${hint}هاته قدامي خلني أشوفه... عيني على غرضك من يوم دخلت، ولو تسلّمه بشغّل القفل المتحرك!`;
+        }
+        if (currentVendor.archetype === "fool") {
+          return `${hint}إيه صح كلامك 100%! أنا أوافق على أي شيء تقوله، سلّمني أي غرض من حقيبتك وأنا أصدّقك!`;
+        }
+        return `${hint}سمعتك تقول "${text}". نتفاهم على أي غرض تبيه أو تسلّمه من حقيبتك، خذ راحتك بالكلام.`;
+      }
+
+      function openSession() {
+        currentVendor = BM_VENDORS[idx % BM_VENDORS.length];
+        photoEl.src = currentVendor.photo;
+        photoEl.alt = currentVendor.name;
+        badgeEl.textContent = currentVendor.label;
+        nameEl.textContent = currentVendor.name;
+        bioEl.textContent = currentVendor.bio;
+
+        stageEl.classList.remove("hidden");
+        stageEl.style.display = "flex";
+        theftBox.classList.add("hidden");
+        lockResult.textContent = "";
+        selectedId = null;
+        syncDeliverBtn();
+        renderBags();
+
+        chatBoxEl.innerHTML = "";
+        addMsg("vendor", "أهلا بك ماذا تريد");
+        if (chatInputEl) chatInputEl.focus();
+      }
+
+      function stopLock() {
+        if (lockInterval) {
+          clearInterval(lockInterval);
+          lockInterval = null;
+        }
+      }
+
+      function startLockMinigame(item) {
+        pendingTheftItem = item;
+        lockPos = 0;
+        lockDir = 1;
+        lockResult.textContent = "";
+        theftBox.classList.remove("hidden");
+        stopLock();
+
+        lockInterval = setInterval(() => {
+          lockPos += lockDir * 3.5;
+          if (lockPos >= 96) { lockPos = 96; lockDir = -1; }
+          else if (lockPos <= 0) { lockPos = 0; lockDir = 1; }
+          lockCursor.style.left = `${lockPos}%`;
+        }, 22);
+      }
+
+      stopLockBtn.addEventListener("click", () => {
+        if (!lockInterval || !pendingTheftItem) return;
+        stopLock();
+        const item = pendingTheftItem;
+        pendingTheftItem = null;
+
+        const center = lockPos + 1.5;
+        if (center >= 38 && center <= 62) {
+          const pay = Math.round(item.price * 1.15);
+          cash += pay;
+          vendorBag.push({ ...item, qty: 1 });
+          lockResult.style.color = "#8ce8bf";
+          lockResult.textContent = `أوقفت القفل المتحرك بنجاح! منعت السرقة وحصلت على $${pay}.`;
+          addMsg("vendor", `أوقفت القفل قبل أخطف "${item.name}"! خذ $${pay} وخلنا نكمل.`);
+        } else {
+          vendorBag.push({ ...item, qty: 1 });
+          lockResult.style.color = "#ff8b84";
+          lockResult.textContent = `تأخرت! البائع خطف "${item.name}".`;
+          addMsg("vendor", `هاها! خطفت "${item.name}" والقفل انقفل عليك!`);
+        }
+        renderBags();
+        setTimeout(() => theftBox.classList.add("hidden"), 1600);
+      });
+
+      deliverBtn.addEventListener("click", () => {
+        if (!selectedId) return;
+        const foundIdx = playerBag.findIndex((x) => x.id === selectedId);
+        if (foundIdx === -1) return;
+
+        const chosen = { ...playerBag[foundIdx], qty: 1 };
+        playerBag[foundIdx].qty -= 1;
+        if (playerBag[foundIdx].qty <= 0) {
+          playerBag.splice(foundIdx, 1);
+          selectedId = null;
+        }
+        syncDeliverBtn();
+        renderBags();
+        addMsg("player", `سلّمتك: ${chosen.name}`);
+
+        if (currentVendor.archetype === "thief") {
+          addMsg("vendor", `هاته بسرعة! (يحاول خطف ${chosen.name} — أوقف القفل المتحرك!)`);
+          startLockMinigame(chosen);
+          return;
+        }
+        if (currentVendor.archetype === "fool") {
+          const scam = Math.round(chosen.price * 1.8) + 50;
+          cash += scam;
+          vendorBag.push(chosen);
+          renderBags();
+          addMsg("vendor", `يا سلام! "${chosen.name}" كأنه كنز! خذ $${scam} وأنا مبسوط!`);
+          return;
+        }
+        if (currentVendor.archetype === "miser") {
+          if (!chosen.miserOk) {
+            const back = playerBag.find((x) => x.id === chosen.id);
+            if (back) back.qty += 1;
+            else playerBag.push(chosen);
+            renderBags();
+            addMsg("vendor", `أرفض "${chosen.name}"! رجّعه لحقيبتك، ما أدفع فيه شيء.`);
+            return;
+          }
+          const lowPay = Math.max(25, Math.round(chosen.price * 0.55));
+          cash += lowPay;
+          vendorBag.push(chosen);
+          renderBags();
+          addMsg("vendor", `باخذه منك بـ $${lowPay} بس، ولا تطلب أكثر.`);
+          return;
+        }
+
+        cash += chosen.price;
+        vendorBag.push(chosen);
+        renderBags();
+        addMsg("vendor", `استلمت "${chosen.name}" وهذي $${chosen.price}. وش تحب نتكلم فيه بعد؟`);
+      });
+
+      chatFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const txt = chatInputEl.value.trim();
+        if (!txt) return;
+        addMsg("player", txt);
+        chatInputEl.value = "";
+        setTimeout(() => addMsg("vendor", replyFor(txt)), 180);
+      });
+
+      startBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openSession();
+      });
+
+      switchBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        idx = (idx + 1) % BM_VENDORS.length;
+        openSession();
+      });
+    })();
+
+    // =========================================================================
+    // 3. نظام وزارة الصحة (التقارير التسلسلية، قائمة المتواجدين، الإنعاش والجراحة)
     // =========================================================================
     (function () {
       const mohTabs = document.querySelectorAll(".moh-tab-btn[data-moh-tab]");
@@ -1926,7 +2243,7 @@
     })();
 
     // =========================================================================
-    // 3. نظام وضع التجربة التفاعلي للسرقات (البصمات، القفل المتحرك، الدائري، الأرقام، الذاكرة، الأحبال)
+    // 4. نظام وضع التجربة التفاعلي للسرقات
     // =========================================================================
     (function () {
       const selectEl = document.getElementById("trial-heist-select");
