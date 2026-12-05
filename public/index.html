@@ -238,20 +238,6 @@
     .human-zone { cursor: pointer; transition: fill 0.2s ease; }
     .patient-log-box { font-family: monospace; font-size: 12px; color: #cbd5e0; line-height: 1.7; max-height: 260px; overflow-y: auto; }
     .surgery-box { margin-top: 16px; background: #0d1016; border: 1px solid #4a5568; border-radius: 12px; padding: 16px; }
-    .skin-wound-stage { position: relative; width: 100%; max-width: 560px; height: 190px; margin: 12px auto; border-radius: 12px; background: radial-gradient(circle at 50% 50%, #d89b7c 0%, #b97758 65%, #995c41 100%); border: 2px solid #6b4230; overflow: hidden; }
-    .wound-cut-line { position: absolute; top: 50%; left: 10%; right: 10%; height: 16px; margin-top: -8px; background: linear-gradient(180deg, #5c1616, #8f2424, #4a0f0f); border-radius: 999px; }
-    .suture-pair { position: absolute; top: 32px; bottom: 32px; width: 34px; margin-left: -17px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
-    .suture-dot { width: 18px; height: 18px; border-radius: 50%; background: #f0c855; border: 2px solid #1a202c; cursor: pointer; z-index: 3; }
-    .suture-dot.active { background: #2ecc71; }
-    .suture-thread { width: 3px; height: 76px; background: transparent; }
-    .suture-thread.stitched { background: #1a202c; }
-    .vessel-stage { position: relative; width: 100%; max-width: 560px; height: 195px; margin: 12px auto; border-radius: 12px; background: radial-gradient(circle, #7a2626 0%, #4d1414 85%); border: 2px solid #a83c3c; padding: 18px; display: flex; flex-direction: column; justify-content: space-around; }
-    .vessel-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .vessel-tube { height: 22px; width: 38%; border-radius: 6px; display: flex; align-items: center; padding: 0 8px; font-size: 11px; font-weight: 800; color: #fff; }
-    .vessel-artery { background: linear-gradient(90deg, #b83232, #e05252); }
-    .vessel-vein { background: linear-gradient(90deg, #4b3869, #6b5294); }
-    .vessel-gap-btn { padding: 6px 12px; border-radius: 8px; border: 1px dashed #f0c855; background: rgba(0, 0, 0, 0.45); color: #f0c855; font-family: inherit; font-weight: 800; font-size: 12px; cursor: pointer; }
-    .vessel-gap-btn.connected { border-style: solid; border-color: #2ecc71; background: rgba(46, 204, 113, 0.25); color: #9ae6b4; }
 
     /* السرقات والميني-جيمز */
     .trial-box { border: 1px dashed #c59b27; background: rgba(20, 18, 15, 0.92); color: #f5efe6; padding: 20px; border-radius: 14px; margin: 22px 0; }
@@ -269,12 +255,74 @@
     .mini-title { font-size: 16px; font-weight: 800; color: #f0c855; margin-bottom: 6px; }
     .mini-sub { font-size: 13px; color: #cfc4b0; margin-bottom: 14px; }
 
-    /* مد خط اللون إلى الآخر (10 ثواني) */
-    .we-box { background: #080c12; border: 2px solid #2b4563; border-radius: 12px; padding: 16px; max-width: 640px; margin: 10px auto; text-align: center; }
-    .we-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 800; margin-bottom: 10px; }
-    .we-track { position: relative; width: 100%; height: 34px; background: #141b24; border: 2px solid #334e68; border-radius: 999px; overflow: hidden; margin: 14px 0; }
-    .we-color-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #3b82f6, #22c55e); transition: width 0.08s linear; }
-    .we-target-marker { position: absolute; right: 0; top: 0; bottom: 0; width: 10px; background: #facc15; }
+    /* توصيل الأسلاك الملونة بأسلوب Among Us خلال 10 ثوانٍ */
+    .am-wires-box {
+      background: #0b0e14;
+      border: 2px solid #2b3a52;
+      border-radius: 12px;
+      padding: 16px;
+      max-width: 620px;
+      margin: 10px auto;
+      text-align: center;
+      user-select: none;
+    }
+    .am-wires-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .am-wires-board {
+      position: relative;
+      height: 250px;
+      background: #07090e;
+      border: 1px solid #233044;
+      border-radius: 10px;
+      margin: 12px 0;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .am-wires-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .am-col-side {
+      position: absolute;
+      top: 16px;
+      bottom: 16px;
+      width: 66px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+    }
+    .am-col-left { right: 22px; }
+    .am-col-right { left: 22px; }
+    .am-socket-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .am-socket-btn:hover { transform: scale(1.08); }
+    .am-socket-btn.selected {
+      transform: scale(1.16);
+      box-shadow: 0 0 14px #ffffff;
+    }
+    .am-socket-btn.matched {
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+      border-color: #86efac;
+    }
 
     /* الأحرف المتحركة والحرف الأحمر (حد 4 أخطاء) */
     .bf-box { background: #070a0f; border: 2px solid #25364c; border-radius: 12px; padding: 16px; max-width: 640px; margin: 10px auto; text-align: center; }
@@ -323,34 +371,26 @@
     .fp-comp-btn.picked { border: 2px solid #2ecc71; background: #13241b; }
     .fp-target-view { display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #131c18 0%, #090d0b 80%); border: 1px solid #22332b; border-radius: 8px; padding: 12px; min-height: 210px; }
     .fp-target-svg { width: 160px; height: 190px; }
-    .fp-slots-row { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
-    .fp-slot { width: 44px; height: 44px; border: 1px solid #354f43; border-radius: 6px; background: #0d1411; padding: 4px; }
-    .fp-slot.filled { border-color: #2ecc71; }
     .fp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; direction: rtl; }
 
     .lockpick-track { position: relative; height: 44px; background: #1d1812; border: 1px solid #594a24; border-radius: 10px; margin: 12px 0; }
     .lock-zone { position: absolute; top: 0; bottom: 0; width: 18%; left: 41%; background: rgba(46, 204, 113, 0.25); border-left: 2px solid #2ecc71; border-right: 2px solid #2ecc71; }
     .lock-pin { position: absolute; top: 4px; bottom: 4px; width: 14px; left: 0%; background: #f0c855; border-radius: 6px; }
     .vault-lock-panel { background: #070b10; border: 1px solid #222c3a; border-radius: 12px; padding: 16px; max-width: 520px; margin: 10px auto; }
-    .vault-lock-header, .vault-lock-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #b7c3d1; }
     .vault-lock-stage { position: relative; width: 230px; height: 230px; margin: 10px auto 14px; border-radius: 50%; background: radial-gradient(circle, #18202c 0%, #0b0f15 72%); border: 6px solid #1d2633; }
     .vault-cylinder-core { position: absolute; inset: 32px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f5b82e, #b87409 85%); border: 3px solid #ffd875; }
     .vault-pick-line { position: absolute; top: 50%; left: 50%; width: 92px; height: 5px; margin-top: -2.5px; background: linear-gradient(90deg, #8f9ba8, #ffffff); border-radius: 999px; transform-origin: 0% 50%; pointer-events: none; }
-    .vault-pick-tip { position: absolute; right: -4px; top: -3px; width: 11px; height: 11px; border-radius: 50%; background: #f0c855; }
     .vault-center-cap { position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; margin-left: -12px; margin-top: -12px; border-radius: 50%; background: #1a222d; border: 2px solid #95a5b8; }
-    .vault-alert-box { padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 800; text-align: center; margin: 8px 0; background: rgba(255, 255, 255, 0.04); border: 1px solid #2e3a4b; }
-    .vault-meter-bar, .num-timer-bar, .mem-timer-bar { width: 100%; height: 8px; background: #17202b; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .vault-meter-bar { width: 100%; height: 8px; background: #17202b; border-radius: 999px; overflow: hidden; margin: 8px 0; }
     .vault-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e74c3c, #f0c855, #2ecc71); }
     .num-game-wrap { max-width: 420px; margin: 10px auto; background: #101824; border: 1px solid #29384d; border-radius: 12px; padding: 14px; }
-    .num-hud, .mem-hud, .rope-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
+    .num-hud { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
     .num-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; direction: ltr; }
     .num-tile { aspect-ratio: 1 / 1; border-radius: 8px; background: #2b3c54; border: 1px solid #435b7d; color: #a9c7eb; font-size: 20px; font-weight: 800; cursor: pointer; }
     .num-tile.done { background: #192434; color: #556880; cursor: default; }
-    .num-timer-fill, .mem-timer-fill { height: 100%; width: 100%; background: #2ecc71; }
     .mem-grid { display: grid; gap: 7px; max-width: 390px; margin: 12px auto; padding: 10px; background: #181613; border: 1px solid #3c3528; border-radius: 10px; }
     .mem-cell { aspect-ratio: 1 / 1; border-radius: 6px; background: #3a3835; border: 1px solid #4e4b46; cursor: pointer; }
     .mem-cell.green-reveal, .mem-cell.green-found { background: #27c96b; border-color: #6df2a5; }
-    .mem-cell.red-wrong { background: #e74c3c; border-color: #ff9488; }
     .rope-canvas-wrap { position: relative; width: 100%; max-width: 480px; height: 290px; margin: 10px auto 14px; background-color: #090909; background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px); background-size: 10px 10px; border: 1px solid #2b2b2b; border-radius: 10px; overflow: hidden; }
     .rope-node { position: absolute; width: 22px; height: 22px; margin-left: -11px; margin-top: -11px; border-radius: 50%; background: #18c973; border: 2px solid #8ff7c4; cursor: grab; z-index: 2; }
     .rope-node.selected { background: #f0c855; }
@@ -421,13 +461,13 @@
         <div class="trial-header">
           <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
           <h2>تجربة نظام السرقات</h2>
-          <p>يشمل: مد خط اللون (10ث)، التقاط الحرف الأحمر (حد 4 أخطاء)، المستطيلات والخط الأحمر (15ث + حد 4 أخطاء)، شبكة الرموز والتسلسلات (15ث + حد 4 أخطاء)، البصمات، الأقفال، الأرقام، الذاكرة، والأحبال.</p>
+          <p>يشمل: توصيل الأسلاك الملونة بأسلوب Among Us (10ث)، التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)، المستطيلات والخط الأحمر (15ث + حد 4 أخطاء)، شبكة الرموز والتسلسلات (15ث + حد 4 أخطاء)، البصمات، الأقفال، الأرقام، الذاكرة، والأحبال.</p>
         </div>
 
         <div class="trial-controls">
           <select id="trial-heist-select">
-            <option value="valentine-bank">سرقة بنك فالنتين (مد خط اللون 10ث + أحرف حمراء + مستطيلات 15ث + شبكة رموز 15ث + بصمات + أقفال + أرقام + ذاكرة + أحبال)</option>
-            <option value="armadillo-train">سطو قطار أرماديلو (شبكة رموز 15ث + مد خط اللون 10ث + مستطيلات 15ث + أحرف حمراء + أحبال + أقفال + أرقام + كسر)</option>
+            <option value="valentine-bank">سرقة بنك فالنتين (توصيل ألوان 10ث + أحرف حمراء + مستطيلات 15ث + شبكة رموز 15ث + بصمات + أقفال + أرقام + ذاكرة + أحبال)</option>
+            <option value="armadillo-train">سطو قطار أرماديلو (شبكة رموز 15ث + توصيل ألوان 10ث + مستطيلات 15ث + أحرف حمراء + أحبال + أقفال + أرقام + كسر)</option>
           </select>
 
           <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
@@ -1127,7 +1167,7 @@
           heistName: "سرقة بنك فالنتين",
           simulatedLoot: 1500,
           steps: [
-            { key: "wire_extend", label: "مد خط اللون إلى الآخر (10 ثوانٍ)" },
+            { key: "amongus_wires", label: "توصيل الأسلاك الملونة بأسلوب Among Us (10 ثوانٍ)" },
             { key: "brute_force", label: "التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)" },
             { key: "data_crack", label: "المستطيلات المتحركة والخط الأحمر (15ث + حد 4 أخطاء)" },
             { key: "breach_grid", label: "شبكة الرموز والتسلسلات (15ث + حد 4 أخطاء)" },
@@ -1144,7 +1184,7 @@
           simulatedLoot: 2800,
           steps: [
             { key: "breach_grid", label: "شبكة الرموز والتسلسلات (15ث + حد 4 أخطاء)" },
-            { key: "wire_extend", label: "مد خط اللون إلى الآخر (10 ثوانٍ)" },
+            { key: "amongus_wires", label: "توصيل الأسلاك الملونة بأسلوب Among Us (10 ثوانٍ)" },
             { key: "data_crack", label: "المستطيلات المتحركة والخط الأحمر (15ث + حد 4 أخطاء)" },
             { key: "brute_force", label: "التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)" },
             { key: "ropes", label: "توصيل وتحريك الأحبال" },
@@ -1201,7 +1241,7 @@
 
       function launchStepMinigame(key) {
         clearCurrentGame();
-        if (key === "wire_extend") renderWireExtend10sGame();
+        if (key === "amongus_wires") renderAmongUsWires10sGame();
         else if (key === "brute_force") renderBruteForceFallingGame();
         else if (key === "data_crack") renderDataCrackBarsGame();
         else if (key === "breach_grid") renderBreachMatrixGame();
@@ -1214,83 +1254,203 @@
         else renderBreachGame();
       }
 
-      // 1. مد خط اللون إلى الآخر خلال 10 ثوانٍ
-      function renderWireExtend10sGame() {
-        let progress = 0;
+      // 1. توصيل الأسلاك الملونة بأسلوب Among Us خلال 10 ثوانٍ
+      function renderAmongUsWires10sGame() {
+        const palette = [
+          { id: "red", color: "#ef4444", name: "أحمر" },
+          { id: "blue", color: "#3b82f6", name: "أزرق" },
+          { id: "yellow", color: "#eab308", name: "أصفر" },
+          { id: "pink", color: "#ec4899", name: "وردي" }
+        ];
+
+        const leftOrder = [...palette].sort(() => Math.random() - 0.5);
+        const rightOrder = [...palette].sort(() => Math.random() - 0.5);
+
         let timeLeft = 10.0;
-        let locked = false;
-        let keyHandler = null;
+        let finished = false;
+        let selectedLeft = null;
+        let draggingLeft = null;
+        let pointerPos = null;
+        const connectedMap = {};
 
         gameContentEl.innerHTML = `
-          <div class="we-box">
-            <div class="we-header">
-              <span style="color:#38bdf8;">مد خط اللون إلى الآخر</span>
-              <span>الامتداد: <strong id="we-pct">0%</strong> | الوقت: <strong id="we-time" style="color:#facc15;">10.0s</strong></span>
+          <div class="am-wires-box">
+            <div class="am-wires-top">
+              <span style="color:#f0c855;">توصيل الأسلاك الملونة</span>
+              <span>الموصول: <strong id="am-done">0</strong> / ${palette.length} | الوقت: <strong id="am-time" style="color:#ff5c5c;">10.0s</strong></span>
             </div>
-            <div class="mini-sub">اضغط باستمرار أو متكرراً على زر المد أو <strong>Enter</strong> لإيصال خط اللون إلى النهاية خلال <strong>10 ثوانٍ</strong>.</div>
-            <div class="we-track">
-              <div class="we-color-fill" id="we-fill"></div>
-              <div class="we-target-marker"></div>
+            <div class="mini-sub">اسحب كل لون من اليمين إلى اللون المطابق له على اليسار (أو اضغط على اللون ثم على المطابق له) خلال <strong>10 ثوانٍ</strong>.</div>
+            <div class="am-wires-board" id="am-board">
+              <svg class="am-wires-svg" id="am-svg"></svg>
+              <div class="am-col-side am-col-left" id="am-left">
+                ${leftOrder.map((p) => `<button type="button" class="am-socket-btn" data-side="left" data-id="${p.id}" style="background:${p.color};" title="${p.name}"></button>`).join("")}
+              </div>
+              <div class="am-col-side am-col-right" id="am-right">
+                ${rightOrder.map((p) => `<button type="button" class="am-socket-btn" data-side="right" data-id="${p.id}" style="background:${p.color};" title="${p.name}"></button>`).join("")}
+              </div>
             </div>
-            <button type="button" class="btn btn-gold" id="we-push-btn">مد خط اللون الآن (Enter)</button>
-            <button type="button" class="btn-med-ghost hidden" id="we-retry-btn">إعادة المحاولة</button>
-            <div class="mini-feedback" id="we-fb"></div>
+            <button type="button" class="btn-med-ghost hidden" id="am-retry-btn">إعادة المحاولة</button>
+            <div class="mini-feedback" id="am-fb"></div>
           </div>
         `;
 
-        const pctEl = document.getElementById("we-pct");
-        const timeEl = document.getElementById("we-time");
-        const fillElBar = document.getElementById("we-fill");
-        const pushBtn = document.getElementById("we-push-btn");
-        const retryBtn = document.getElementById("we-retry-btn");
-        const fbEl = document.getElementById("we-fb");
+        const board = document.getElementById("am-board");
+        const svg = document.getElementById("am-svg");
+        const doneEl = document.getElementById("am-done");
+        const timeEl = document.getElementById("am-time");
+        const fbEl = document.getElementById("am-fb");
+        const retryBtn = document.getElementById("am-retry-btn");
 
-        function pushColor() {
-          if (locked) return;
-          progress = Math.min(100, progress + 8.5);
-          if (fillElBar) fillElBar.style.width = `${progress}%`;
-          if (pctEl) pctEl.textContent = `${Math.round(progress)}%`;
-          if (progress >= 100) {
-            locked = true;
-            cleanupAll();
-            completeCurrentStep("تم مد خط اللون إلى الآخر بنجاح قبل انتهاء 10 ثوانٍ!");
+        function getCenter(el) {
+          const bRect = board.getBoundingClientRect();
+          const r = el.getBoundingClientRect();
+          return {
+            x: r.left - bRect.left + r.width / 2,
+            y: r.top - bRect.top + r.height / 2
+          };
+        }
+
+        function redrawWires() {
+          if (!svg) return;
+          let paths = "";
+          Object.entries(connectedMap).forEach(([lId, rId]) => {
+            const lBtn = board.querySelector(`[data-side="left"][data-id="${lId}"]`);
+            const rBtn = board.querySelector(`[data-side="right"][data-id="${rId}"]`);
+            const colObj = palette.find((x) => x.id === lId);
+            if (lBtn && rBtn && colObj) {
+              const p1 = getCenter(lBtn);
+              const p2 = getCenter(rBtn);
+              paths += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${colObj.color}" stroke-width="6" stroke-linecap="round" />`;
+            }
+          });
+
+          const activeId = draggingLeft || selectedLeft;
+          if (activeId && pointerPos) {
+            const lBtn = board.querySelector(`[data-side="left"][data-id="${activeId}"]`);
+            const colObj = palette.find((x) => x.id === activeId);
+            if (lBtn && colObj) {
+              const p1 = getCenter(lBtn);
+              paths += `<line x1="${p1.x}" y1="${p1.y}" x2="${pointerPos.x}" y2="${pointerPos.y}" stroke="${colObj.color}" stroke-width="5" stroke-dasharray="6 4" stroke-linecap="round" />`;
+            }
+          }
+          svg.innerHTML = paths;
+        }
+
+        function tryMatch(leftId, rightId) {
+          if (finished) return;
+          if (leftId === rightId) {
+            connectedMap[leftId] = rightId;
+            selectedLeft = null;
+            draggingLeft = null;
+            pointerPos = null;
+
+            board.querySelectorAll(".am-socket-btn").forEach((b) => b.classList.remove("selected"));
+            const lBtn = board.querySelector(`[data-side="left"][data-id="${leftId}"]`);
+            const rBtn = board.querySelector(`[data-side="right"][data-id="${rightId}"]`);
+            if (lBtn) lBtn.classList.add("matched");
+            if (rBtn) rBtn.classList.add("matched");
+
+            const count = Object.keys(connectedMap).length;
+            if (doneEl) doneEl.textContent = String(count);
+            redrawWires();
+
+            if (count >= palette.length) {
+              finished = true;
+              clearInterval(timer);
+              completeCurrentStep("تم توصيل جميع الألوان بنجاح قبل انتهاء 10 ثوانٍ!");
+            } else if (fbEl) {
+              fbEl.className = "mini-feedback ok-text";
+              fbEl.textContent = `تم التوصيل (${count}/${palette.length})`;
+            }
+          } else if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = "اللون غير مطابق! وصّل كل لون باللون نفسه.";
           }
         }
 
-        pushBtn.addEventListener("click", pushColor);
-        keyHandler = (e) => {
-          if (e.key === "Enter" && document.getElementById("we-fill")) {
+        board.querySelectorAll(`[data-side="left"]`).forEach((btn) => {
+          const id = btn.dataset.id;
+          btn.addEventListener("pointerdown", (e) => {
+            if (finished || connectedMap[id]) return;
             e.preventDefault();
-            pushColor();
+            draggingLeft = id;
+            selectedLeft = id;
+            board.querySelectorAll(".am-socket-btn").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            const bRect = board.getBoundingClientRect();
+            pointerPos = { x: e.clientX - bRect.left, y: e.clientY - bRect.top };
+            redrawWires();
+          });
+        });
+
+        board.addEventListener("pointermove", (e) => {
+          if (!draggingLeft || finished) return;
+          const bRect = board.getBoundingClientRect();
+          pointerPos = { x: e.clientX - bRect.left, y: e.clientY - bRect.top };
+          redrawWires();
+        });
+
+        function onWindowPointerUp(e) {
+          if (!draggingLeft || finished) return;
+          const bRect = board.getBoundingClientRect();
+          const px = e.clientX - bRect.left;
+          const py = e.clientY - bRect.top;
+
+          let matchedRight = null;
+          board.querySelectorAll(`[data-side="right"]`).forEach((rBtn) => {
+            const rect = rBtn.getBoundingClientRect();
+            const rx1 = rect.left - bRect.left - 12;
+            const rx2 = rect.right - bRect.left + 12;
+            const ry1 = rect.top - bRect.top - 12;
+            const ry2 = rect.bottom - bRect.top + 12;
+            if (px >= rx1 && px <= rx2 && py >= ry1 && py <= ry2) {
+              matchedRight = rBtn.dataset.id;
+            }
+          });
+
+          const currentDrag = draggingLeft;
+          draggingLeft = null;
+          pointerPos = null;
+          if (matchedRight) {
+            tryMatch(currentDrag, matchedRight);
+          } else {
+            redrawWires();
           }
-        };
-        document.addEventListener("keydown", keyHandler);
+        }
+        window.addEventListener("pointerup", onWindowPointerUp);
+
+        board.querySelectorAll(`[data-side="right"]`).forEach((rBtn) => {
+          rBtn.addEventListener("click", () => {
+            if (finished || !selectedLeft) return;
+            tryMatch(selectedLeft, rBtn.dataset.id);
+          });
+        });
 
         const timer = setInterval(() => {
+          if (finished) return;
           timeLeft = Math.max(0, timeLeft - 0.1);
           if (timeEl) timeEl.textContent = `${timeLeft.toFixed(1)}s`;
-          if (timeLeft <= 0 && !locked) {
-            locked = true;
+          if (timeLeft <= 0) {
+            finished = true;
             clearInterval(timer);
-            pushBtn.disabled = true;
             retryBtn.classList.remove("hidden");
             if (fbEl) {
               fbEl.className = "mini-feedback err-text";
-              fbEl.textContent = "انتهت 10 ثوانٍ قبل وصول خط اللون إلى الآخر! أعد المحاولة.";
+              fbEl.textContent = "انتهت 10 ثوانٍ قبل إكمال توصيل الألوان! أعد المحاولة.";
             }
           }
         }, 100);
 
         retryBtn.addEventListener("click", () => {
-          cleanupAll();
-          renderWireExtend10sGame();
+          window.removeEventListener("pointerup", onWindowPointerUp);
+          clearInterval(timer);
+          renderAmongUsWires10sGame();
         });
 
-        function cleanupAll() {
+        activeCleanup = () => {
+          window.removeEventListener("pointerup", onWindowPointerUp);
           clearInterval(timer);
-          if (keyHandler) document.removeEventListener("keydown", keyHandler);
-        }
-        activeCleanup = cleanupAll;
+        };
       }
 
       // 2. التقاط الحرف الأحمر المتحرك (يتقفل إذا غلط 4 مرات)
@@ -1598,7 +1758,7 @@
         activeCleanup = cleanupAll;
       }
 
-      // 4. شبكة الرموز والتسلسلات (مستوحاة من الصورة الثانية: 15 ثانية + حد 4 أخطاء)
+      // 4. شبكة الرموز والتسلسلات (15 ثانية + حد 4 أخطاء)
       function renderBreachMatrixGame() {
         const pool = ["55", "E9", "1C", "7A", "BD"];
         const matrix = Array.from({ length: 25 }, () => pool[Math.floor(Math.random() * pool.length)]);
