@@ -1183,13 +1183,13 @@
         <div class="trial-header">
           <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
           <h2>تجربة نظام السرقات</h2>
-          <p>يشمل: تهكير البصمات (10 بصمات)، القفل المتحرك، القفل الدائري الصعب، ترتيب الأرقام 12ث، المربعات الخضراء المتغيرة، والأحبال 20ث.</p>
+          <p>يشمل: تهكير البصمات، القفل المتحرك، القفل الدائري الصعب، ترتيب الأرقام 12ث، المربعات الخضراء، والأحبال.</p>
         </div>
 
         <div class="trial-controls">
           <select id="trial-heist-select">
             <option value="valentine-bank">سرقة بنك فالنتين (بصمات + قفل متحرك + قفل دائري صعب + أرقام 12ث + ذاكرة + أحبال)</option>
-            <option value="armadillo-train">سطو قطار أرماديلو (بصمات + أحبال 20ث + قفل دائري صعب + قفل متحرك + أرقام 12ث + كسر)</option>
+            <option value="armadillo-train">سطو قطار أرماديلو (بصمات + أحبال + قفل دائري صعب + قفل متحرك + أرقام 12ث + كسر)</option>
           </select>
 
           <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
@@ -1242,7 +1242,7 @@
         <div id="vendorIntroCard" class="bm-intro-card">
           <h3 id="vendorIntroTitle" style="margin:0 0 8px;color:#f0c855;">تعريف البائع الغير القانوني</h3>
           <p id="vendorIntroDesc" style="margin:0 0 14px;line-height:1.8;color:#e6decb;">
-            في أزقة السوق السوداء ستقابل بائعين بشخصيات مختلفة: بائع عادي، بائع بخيل يرفض بعض السلع، بائع سارق يحاول خطف غرضك ويشغّل ميني-جيم القفل المتحرك لتوقيفه، وبائع غبي يسهل النصب عليه وقبول أي شيء منه. عند بدء التواصل يبدأ البائع دائماً بـ "أهلا بك ماذا تريد" وتكون المحادثة مفتوحة وغير محدودة الردود حول المونشاين، الدخان، الرصاص، وأغراض غير قانونية كثيرة.
+            في أزقة السوق السوداء ستقابل بائعين بشخصيات مختلفة: بائع عادي، بائع بخيل يرفض بعض السلع، بائع سارق يحاول خطف غرضك ويشغّل ميني-جيم القفل المتحرك لتوقيفه، وبائع غبي يسهل النصب عليه وقبول أي شيء منه. عند بدء التواصل يبدأ البائع دائماً بـ "أهلا بك ماذا تريد" وتكون المحادثة مفتوحة وغير محدودة الردود حول المونشاين، الدخان، الرصاص، وأي موضوع تتحدث فيه.
           </p>
           <button id="btnStartVendorChat" type="button" class="btn btn-gold">بدء التواصل مع البائع</button>
         </div>
@@ -1296,14 +1296,14 @@
             <div id="bmLockResult" style="margin-top:10px;font-size:0.95rem;"></div>
           </div>
 
-          <!-- تحت صورة التاجر مباشرة: الشات المفتوح غير المحدود -->
+          <!-- تحت صورة التاجر مباشرة: الشات المفتوح غير المحدود بالذكاء الاصطناعي -->
           <div class="bm-chat-box">
             <div id="bmChatMessages" class="bm-chat-messages"></div>
             <form id="bmChatForm" class="bm-chat-form">
               <input
                 id="bmChatInput"
                 type="text"
-                placeholder="اكتب أي شيء هنا... التاجر سيتحاور معك في المونشاين، الدخان، الرصاص، أو أي موضوع"
+                placeholder="اكتب أي شيء هنا... التاجر سيتحاور معك في أي موضوع"
                 autocomplete="off"
               />
               <button type="submit" class="btn btn-gold">إرسال</button>
@@ -1500,7 +1500,7 @@
   <script src="app.js"></script>
   <script>
     // =========================================================================
-    // 1. إدارة القائمة المنسدلة والتنقل بين الأقسام (السرقات / الصحة / البائع الغير القانوني)
+    // 1. إدارة القائمة المنسدلة والتنقل بين الأقسام
     // =========================================================================
     (function () {
       const menuBtn = document.getElementById("wf-menu-toggle");
@@ -1560,7 +1560,7 @@
     })();
 
     // =========================================================================
-    // 2. نظام البائع الغير القانوني (محادثة مفتوحة على أي شيء + 15 غرضاً + تخطيط يمين/وسط/يسار/تحت)
+    // 2. نظام البائع الغير القانوني (ذكاء اصطناعي + محادثة مفتوحة + 15 غرضاً)
     // =========================================================================
     (function () {
       const BM_ITEMS = [
@@ -1659,6 +1659,7 @@
       let lockPos = 0;
       let lockDir = 1;
       let pendingTheftItem = null;
+      let chatHistory = [];
 
       let playerBag = [
         { ...BM_ITEMS[0], qty: 2 },
@@ -1675,10 +1676,119 @@
         m.textContent = txt;
         chatBoxEl.appendChild(m);
         chatBoxEl.scrollTop = chatBoxEl.scrollHeight;
+        chatHistory.push({ who, text: txt });
+        return m;
       }
 
       function syncDeliverBtn() {
         deliverBtn.disabled = !selectedId;
+      }
+
+      function pickOne(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function fallbackReply(text, item = null) {
+        const clean = text.trim();
+        const lower = clean.toLowerCase();
+
+        if (item) {
+          if (currentVendor.archetype === "miser" && !item.miserOk) {
+            return `${item.name} سعره يقص الظهر، ما يسوى عندي ولا نصف القيمة.`;
+          }
+          if (currentVendor.archetype === "fool") {
+            return `أوه! ${item.name} هذا شكله أسطوري! أعطني أي شيء معك وأنا راضي!`;
+          }
+          if (currentVendor.archetype === "thief") {
+            return `قرب ${item.name} مني شوي... خلني أتأكد منه قبل ما يطير من يدك!`;
+          }
+          return `${item.name} متوفر عندي بحدود $${item.price}، تبي تشتري ولا معك بضاعة تبي تسلّمها؟`;
+        }
+
+        if (/^(السلام|مرحبا|هلا|اهلا|أهلا|سلام)/.test(lower)) {
+          if (currentVendor.archetype === "miser") return "وعليكم السلام، اختصر الكلام ولا تطوّل عشان الوقت بفلوس.";
+          if (currentVendor.archetype === "thief") return "حياك الله... أيديك على جيبك وحقيبتك، السوق هنا ما فيه أمان.";
+          if (currentVendor.archetype === "fool") return "أهلاً وسهلاً! يا مرحبا ألف... نسيت وش كنت بقول بس كمل كلامك!";
+          return "أهلاً بك، حياك في الركن الخفي. وش اللي جايبك اليوم؟";
+        }
+
+        if (lower.includes("مونشاين") || lower.includes("moonshine")) {
+          return currentVendor.archetype === "fool"
+            ? "المونشاين هذا عصير عنب مطوّر صح؟ أنا أحب أي شيء يلمع داخل القارورة!"
+            : "المونشاين المقطّر يمشي بسرعة عند أهل السهر، أهم شيء ما يشمّه المأمور.";
+        }
+
+        if (lower.includes("دخان") || lower.includes("tobacco")) {
+          return currentVendor.archetype === "miser"
+            ? "الدخان موجود بكثرة، يعني السعر لازم يكون نازل وما فيه زيادة."
+            : "الدخان المهرب من أكثر الأشياء المطلوبة في السوق.";
+        }
+
+        if (lower.includes("رصاص") || lower.includes("ذخيرة") || lower.includes("ammo")) {
+          return currentVendor.archetype === "fool"
+            ? "الرصاص يطير بسرعة لما تضغط الزناد... صح؟ أكيد صح!"
+            : "الذخيرة تلزمك وقت المواجهات والسطو، تبي منها شيء؟";
+        }
+
+        if (currentVendor.archetype === "miser") {
+          return pickOne([
+            `طيب وبعدين؟ كلامك عن "${clean}" ما يدخل قرش زيادة في جيبي.`,
+            `اممم... "${clean}"، خلنا ندخل في المفيد ولا نضيع وقت على الفاضي.`
+          ]);
+        }
+        if (currentVendor.archetype === "thief") {
+          return pickOne([
+            `حلو كلامك... بس عيني على اللي في حقيبتك أكثر من "${clean}".`,
+            `ماشي معك في "${clean}"، بس لو مديت يدك بغرض للتسليم خلك منتبه للقفل!`
+          ]);
+        }
+        if (currentVendor.archetype === "fool") {
+          return pickOne([
+            `والله إنك صادق في "${clean}"! حتى لو ما فهمت كل كلمة بس أنا معك!`,
+            `يا سلام عليك! "${clean}" كلام كبير، عطني أي غرض من حقيبتك وأنا أصدّقك!`
+          ]);
+        }
+        return pickOne([
+          `فهمت قصدك بخصوص "${clean}"، تبي نكمل كلام ولا ناوي تسلّم غرض من حقيبتك؟`,
+          `تمام، بخصوص "${clean}" أنا متابع معك؛ وش الخطوة الجاية؟`
+        ]);
+      }
+
+      async function getSmartVendorReply(text, item = null) {
+        try {
+          const res = await fetch("/api/vendor/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              message: item ? `يسأل اللاعب عن الغرض: ${item.name} (${text})` : text,
+              history: chatHistory,
+              vendor: {
+                name: currentVendor.name,
+                archetype: currentVendor.archetype,
+                label: currentVendor.label,
+                bio: currentVendor.bio
+              }
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.reply) return data.reply;
+          }
+        } catch (_) {}
+        return fallbackReply(text, item);
+      }
+
+      async function sendPlayerTalk(text, item = null) {
+        addMsg("player", text);
+        const typingEl = document.createElement("div");
+        typingEl.className = "bm-msg vendor";
+        typingEl.textContent = "يكتب...";
+        chatBoxEl.appendChild(typingEl);
+        chatBoxEl.scrollTop = chatBoxEl.scrollHeight;
+
+        const reply = await getSmartVendorReply(text, item);
+        typingEl.remove();
+        addMsg("vendor", reply);
       }
 
       function renderBags() {
@@ -1707,130 +1817,12 @@
           b.className = "bm-item-btn";
           b.textContent = `${it.name} (${it.qty}) — $${it.price}`;
           b.onclick = () => {
-            const ask = `كم سعر ${it.name}؟`;
-            addMsg("player", ask);
-            setTimeout(() => addMsg("vendor", replyFor(ask, it)), 180);
+            sendPlayerTalk(`كم سعر ${it.name}؟`, it);
           };
           vendorBagEl.appendChild(b);
         });
 
         summaryEl.textContent = `رصيدك: $${cash} | عدد الأصناف غير القانونية: ${BM_ITEMS.length}`;
-      }
-
-      function pickOne(arr) {
-        return arr[Math.floor(Math.random() * arr.length)];
-      }
-
-      // محرك حوار حيّ وتفاعلي يجاوب على أي شيء يكتبه اللاعب بدون صيغة جامدة
-      function replyFor(text, item = null) {
-        const clean = text.trim();
-        const lower = clean.toLowerCase();
-
-        if (item) {
-          if (currentVendor.archetype === "miser" && !item.miserOk) {
-            return pickOne([
-              `${item.name} سعره يقص الظهر، ما يسوى عندي ولا نصف القيمة.`,
-              `لا يا صاحبي، ${item.name} مصاريفه كثيرة وما يجيب مكسب يسوى.`
-            ]);
-          }
-          if (currentVendor.archetype === "fool") {
-            return pickOne([
-              `أوه! ${item.name} هذا شكله أسطوري! خذه أو أعطني أي شيء معك وأنا راضي!`,
-              `ما أدري كم يسوى بالضبط بس شكله غالي مرة... اتفق معي بأي كلام!`
-            ]);
-          }
-          if (currentVendor.archetype === "thief") {
-            return pickOne([
-              `قرب ${item.name} مني شوي... خلني أتأكد منه قبل ما يطير من يدك!`,
-              `عيوني على ${item.name}، سلّمني إياه من حقيبتك وخلنا نشوف من الأسرع.`
-            ]);
-          }
-          return pickOne([
-            `${item.name} متوفر عندي بحدود $${item.price}، تبي تشتري ولا معك بضاعة تبي تسلّمها؟`,
-            `بخصوص ${item.name}، السعر يدور حول $${item.price} حسب الجدية في الصفقة.`
-          ]);
-        }
-
-        // تحايا وأسئلة عامة
-        if (/^(السلام|مرحبا|هلا|اهلا|أهلا|سلام)/.test(lower)) {
-          if (currentVendor.archetype === "miser") {
-            return "وعليكم السلام، اختصر الكلام ولا تطوّل عشان الوقت بفلوس.";
-          }
-          if (currentVendor.archetype === "thief") {
-            return "حياك الله... أيديك على جيبك وحقيبتك، السوق هنا ما فيه أمان.";
-          }
-          if (currentVendor.archetype === "fool") {
-            return "أهلاً وسهلاً! يا مرحبا ألف... نسيت وش كنت بقول بس كمل كلامك!";
-          }
-          return "أهلاً بك، حياك في الركن الخفي. وش اللي جايبك اليوم؟";
-        }
-
-        if (lower.includes("مونشاين") || lower.includes("moonshine")) {
-          if (currentVendor.archetype === "miser") {
-            return "المونشاين ثقيل على الجيب ومخاطره عالية، لا تفكر تطلب فيه سعر فلكي.";
-          }
-          if (currentVendor.archetype === "fool") {
-            return "المونشاين هذا عصير عنب مطوّر صح؟ أنا أحب أي شيء يلمع داخل القارورة!";
-          }
-          return "المونشاين المقطّر يمشي بسرعة عند أهل السهر، أهم شيء ما يشمّه المأمور.";
-        }
-
-        if (lower.includes("دخان") || lower.includes("tobacco") || lower.includes("سيجار")) {
-          if (currentVendor.archetype === "miser") {
-            return "الدخان موجود بكثرة، يعني السعر لازم يكون نازل وما فيه زيادة.";
-          }
-          if (currentVendor.archetype === "fool") {
-            return "الدخان يطلع دخان! منطق سليم مية بالمية، أنا موافق!";
-          }
-          return "الدخان المهرب من أكثر الأشياء المطلوبة، سواء للتجارة أو للتحميل السريع.";
-        }
-
-        if (lower.includes("رصاص") || lower.includes("ذخيرة") || lower.includes("ammo") || lower.includes("سلاح") || lower.includes("بارود")) {
-          if (currentVendor.archetype === "miser") {
-            return "الرصاص والبارود غالين على الفاضي، خلنا في المعقول ولا ترفع السقف.";
-          }
-          if (currentVendor.archetype === "fool") {
-            return "الرصاص يطير بسرعة لما تضغط الزناد... صح؟ أكيد صح!";
-          }
-          return "الذخيرة والبارود والقطع الممنوعة تلزمك وقت الشدائد، تبي منها شيء ولا معك منها في حقيبتك؟";
-        }
-
-        if (lower.includes("سرق") || lower.includes("نصب") || lower.includes("قفل") || lower.includes("بكم") || lower.includes("سعر")) {
-          if (currentVendor.archetype === "thief") {
-            return "السرقة فن وسرعة؛ جرّب تسلّم غرض من حقيبتك وبتشوف القفل المتحرك شغال.";
-          }
-          if (currentVendor.archetype === "fool") {
-            return "أنا ما أنصب على أحد... بالعكس، الناس تنصب علي وأنا أضحك وأوافق!";
-          }
-          if (currentVendor.archetype === "miser") {
-            return "الأسعار عندي ناشفة، لو تبي أرخص شيء لازم تفاوضني من قلبك.";
-          }
-          return "نتفاهم في السعر حسب الغرض وحالته، قل لي وش في بالك بالضبط.";
-        }
-
-        // رد تفاعلي مفتوح على أي عبارة أخرى يكتبها اللاعب
-        if (currentVendor.archetype === "miser") {
-          return pickOne([
-            `طيب وبعدين؟ كلامك عن "${clean}" ما يدخل قرش زيادة في جيبي.`,
-            `اممم... "${clean}"، خلنا ندخل في المفيد ولا نضيع وقت على الفاضي.`
-          ]);
-        }
-        if (currentVendor.archetype === "thief") {
-          return pickOne([
-            `حلو كلامك... بس عيني على اللي في حقيبتك أكثر من "${clean}".`,
-            `ماشي معك في "${clean}"، بس لو مديت يدك بغرض للتسليم خلك منتبه للقفل!`
-          ]);
-        }
-        if (currentVendor.archetype === "fool") {
-          return pickOne([
-            `والله إنك صادق في "${clean}"! حتى لو ما فهمت كل كلمة بس أنا معك!`,
-            `يا سلام عليك! "${clean}" كلام كبير، عطني أي غرض من حقيبتك وأنا أصدّقك!`
-          ]);
-        }
-        return pickOne([
-          `فهمت قصدك بخصوص "${clean}"، تبي نكمل كلام ولا ناوي تسلّم غرض من حقيبتك؟`,
-          `تمام، بخصوص "${clean}" أنا متابع معك؛ وش الخطوة الجاية؟`
-        ]);
       }
 
       function openSession() {
@@ -1841,7 +1833,6 @@
         nameEl.textContent = currentVendor.name;
         bioEl.textContent = currentVendor.bio;
 
-        // إخفاء كل ما فوق صورة التاجر والتركيز على التاجر وحقيبتيه والشات
         document.body.classList.add("vendor-focus-mode");
         stageEl.classList.remove("hidden");
         stageEl.style.display = "flex";
@@ -1851,6 +1842,7 @@
         syncDeliverBtn();
         renderBags();
 
+        chatHistory = [];
         chatBoxEl.innerHTML = "";
         addMsg("vendor", "أهلا بك ماذا تريد");
         if (chatInputEl) chatInputEl.focus();
@@ -1958,9 +1950,8 @@
         e.preventDefault();
         const txt = chatInputEl.value.trim();
         if (!txt) return;
-        addMsg("player", txt);
         chatInputEl.value = "";
-        setTimeout(() => addMsg("vendor", replyFor(txt)), 180);
+        sendPlayerTalk(txt);
       });
 
       startBtn.addEventListener("click", (e) => {
@@ -1988,7 +1979,7 @@
     })();
 
     // =========================================================================
-    // 3. نظام وزارة الصحة (التقارير التسلسلية، قائمة المتواجدين، الإنعاش والجراحة)
+    // 3. نظام وزارة الصحة
     // =========================================================================
     (function () {
       const mohTabs = document.querySelectorAll(".moh-tab-btn[data-moh-tab]");
@@ -2480,7 +2471,7 @@
           activeRun.currentStep += 1;
           renderStatus(`تم اجتياز المرحلة بنجاح! ${successMsg || ""}`);
         } else {
-          renderStatus(`أنهيت جميع مراحل "${activeRun.heistName}" بنجاح! اضغط "إنهاء التجربة" لحفظ الملخص التجريبي.`);
+          renderStatus(`أنهيت جميع مراحل "${activeRun.heistName}" بنجاح! اضغط "إنهاء التجربة".`);
         }
       }
 
