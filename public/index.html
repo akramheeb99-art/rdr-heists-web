@@ -349,7 +349,7 @@
     .bg-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-weight: 800; }
     .bg-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-items: start; }
     @media (max-width: 650px) { .bg-layout { grid-template-columns: 1fr; } }
-    .bg-matrix { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; background: #070a10; padding: 12px; border-radius: 10px; border: 1px solid #233044; direction: ltr; }
+    .bg-matrix { display: grid; gap: 8px; background: #070a10; padding: 12px; border-radius: 10px; border: 1px solid #233044; direction: ltr; }
     .bg-cell-btn { padding: 12px 6px; border-radius: 8px; background: #161f2e; border: 1px solid #334766; color: #e2e8f0; font-family: monospace; font-size: 16px; font-weight: 900; cursor: pointer; }
     .bg-cell-btn:hover { border-color: #60a5fa; background: #1e2a3d; }
     .bg-cell-btn.picked { background: #1d4ed8; border-color: #93c5fd; color: #ffffff; }
@@ -377,9 +377,11 @@
     .lock-zone { position: absolute; top: 0; bottom: 0; width: 18%; left: 41%; background: rgba(46, 204, 113, 0.25); border-left: 2px solid #2ecc71; border-right: 2px solid #2ecc71; }
     .lock-pin { position: absolute; top: 4px; bottom: 4px; width: 14px; left: 0%; background: #f0c855; border-radius: 6px; }
     .vault-lock-panel { background: #070b10; border: 1px solid #222c3a; border-radius: 12px; padding: 16px; max-width: 520px; margin: 10px auto; }
+    .vault-lock-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #b7c3d1; }
     .vault-lock-stage { position: relative; width: 230px; height: 230px; margin: 10px auto 14px; border-radius: 50%; background: radial-gradient(circle, #18202c 0%, #0b0f15 72%); border: 6px solid #1d2633; }
     .vault-cylinder-core { position: absolute; inset: 32px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f5b82e, #b87409 85%); border: 3px solid #ffd875; }
     .vault-pick-line { position: absolute; top: 50%; left: 50%; width: 92px; height: 5px; margin-top: -2.5px; background: linear-gradient(90deg, #8f9ba8, #ffffff); border-radius: 999px; transform-origin: 0% 50%; pointer-events: none; }
+    .vault-pick-tip { position: absolute; right: -4px; top: -3px; width: 11px; height: 11px; border-radius: 50%; background: #f0c855; }
     .vault-center-cap { position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; margin-left: -12px; margin-top: -12px; border-radius: 50%; background: #1a222d; border: 2px solid #95a5b8; }
     .vault-meter-bar { width: 100%; height: 8px; background: #17202b; border-radius: 999px; overflow: hidden; margin: 8px 0; }
     .vault-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e74c3c, #f0c855, #2ecc71); }
@@ -461,7 +463,7 @@
         <div class="trial-header">
           <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
           <h2>تجربة نظام السرقات</h2>
-          <p>يشمل: توصيل الأسلاك الملونة بأسلوب Among Us (10ث)، التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)، المستطيلات والخط الأحمر (15ث + حد 4 أخطاء)، شبكة الرموز والتسلسلات (15ث + حد 4 أخطاء)، البصمات، الأقفال، الأرقام، الذاكرة، والأحبال.</p>
+          <p>يشمل: توصيل الأسلاك الملونة بأسلوب Among Us (10ث)، التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)، المستطيلات والخط الأحمر (15ث + حد 4 أخطاء)، شبكة الرموز والتسلسلات 5×5 / 7×7 (15ث + حد 4 أخطاء)، البصمات، الأقفال، الأرقام، الذاكرة، والأحبال.</p>
         </div>
 
         <div class="trial-controls">
@@ -1167,13 +1169,13 @@
           heistName: "سرقة بنك فالنتين",
           simulatedLoot: 1500,
           steps: [
-            { key: "amongus_wires", label: "توصيل الأسلاك الملونة بأسلوب Among Us (10 ثوانٍ)" },
+            { key: "wire_extend", label: "توصيل الأسلاك الملونة بأسلوب Among Us (10 ثوانٍ)" },
             { key: "brute_force", label: "التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)" },
             { key: "data_crack", label: "المستطيلات المتحركة والخط الأحمر (15ث + حد 4 أخطاء)" },
-            { key: "breach_grid", label: "شبكة الرموز والتسلسلات (15ث + حد 4 أخطاء)" },
+            { key: "breach_grid", label: "شبكة الرموز والتسلسلات 5×5 / 7×7 (15ث + حد 4 أخطاء)" },
             { key: "fingerprint", label: "تهكير واستنساخ البصمة" },
             { key: "lockpick", label: "فك القفل المتحرك" },
-            { key: "vault_ring", label: "قفل الخزنة الدائري الصعب" },
+            { key: "vault_ring", label: "قفل الخزنة الدائري" },
             { key: "numbers", label: "ترتيب الأرقام (1 إلى 16)" },
             { key: "memory", label: "ذاكرة المربعات الخضراء" },
             { key: "ropes", label: "توصيل وتحريك الأحبال" }
@@ -1183,8 +1185,8 @@
           heistName: "سطو قطار أرماديلو",
           simulatedLoot: 2800,
           steps: [
-            { key: "breach_grid", label: "شبكة الرموز والتسلسلات (15ث + حد 4 أخطاء)" },
-            { key: "amongus_wires", label: "توصيل الأسلاك الملونة بأسلوب Among Us (10 ثوانٍ)" },
+            { key: "breach_grid", label: "شبكة الرموز والتسلسلات 5×5 / 7×7 (15ث + حد 4 أخطاء)" },
+            { key: "wire_extend", label: "توصيل الأسلاك الملونة بأسلوب Among Us (10 ثوانٍ)" },
             { key: "data_crack", label: "المستطيلات المتحركة والخط الأحمر (15ث + حد 4 أخطاء)" },
             { key: "brute_force", label: "التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)" },
             { key: "ropes", label: "توصيل وتحريك الأحبال" },
@@ -1241,7 +1243,7 @@
 
       function launchStepMinigame(key) {
         clearCurrentGame();
-        if (key === "amongus_wires") renderAmongUsWires10sGame();
+        if (key === "wire_extend" || key === "amongus_wires") renderAmongUsWires10sGame();
         else if (key === "brute_force") renderBruteForceFallingGame();
         else if (key === "data_crack") renderDataCrackBarsGame();
         else if (key === "breach_grid") renderBreachMatrixGame();
@@ -1254,7 +1256,7 @@
         else renderBreachGame();
       }
 
-      // 1. توصيل الأسلاك الملونة بأسلوب Among Us خلال 10 ثوانٍ
+      // 1. توصيل الأسلاك الملونة بأسلوب Among Us خلال 10 ثوانٍ (سحب + نقر)
       function renderAmongUsWires10sGame() {
         const palette = [
           { id: "red", color: "#ef4444", name: "أحمر" },
@@ -1276,7 +1278,7 @@
         gameContentEl.innerHTML = `
           <div class="am-wires-box">
             <div class="am-wires-top">
-              <span style="color:#f0c855;">توصيل الأسلاك الملونة</span>
+              <span style="color:#f0c855;">توصيل الأسلاك الملونة (Among Us)</span>
               <span>الموصول: <strong id="am-done">0</strong> / ${palette.length} | الوقت: <strong id="am-time" style="color:#ff5c5c;">10.0s</strong></span>
             </div>
             <div class="mini-sub">اسحب كل لون من اليمين إلى اللون المطابق له على اليسار (أو اضغط على اللون ثم على المطابق له) خلال <strong>10 ثوانٍ</strong>.</div>
@@ -1399,10 +1401,10 @@
           let matchedRight = null;
           board.querySelectorAll(`[data-side="right"]`).forEach((rBtn) => {
             const rect = rBtn.getBoundingClientRect();
-            const rx1 = rect.left - bRect.left - 12;
-            const rx2 = rect.right - bRect.left + 12;
-            const ry1 = rect.top - bRect.top - 12;
-            const ry2 = rect.bottom - bRect.top + 12;
+            const rx1 = rect.left - bRect.left - 14;
+            const rx2 = rect.right - bRect.left + 14;
+            const ry1 = rect.top - bRect.top - 14;
+            const ry2 = rect.bottom - bRect.top + 14;
             if (px >= rx1 && px <= rx2 && py >= ry1 && py <= ry2) {
               matchedRight = rBtn.dataset.id;
             }
@@ -1758,15 +1760,15 @@
         activeCleanup = cleanupAll;
       }
 
-      // 4. شبكة الرموز والتسلسلات (15 ثانية + حد 4 أخطاء)
+      // 4. شبكة الرموز والتسلسلات (متغيرة 5×5 و 7×7 + 15 ثانية + حد 4 أخطاء)
       function renderBreachMatrixGame() {
-        const pool = ["55", "E9", "1C", "7A", "BD"];
-        const matrix = Array.from({ length: 25 }, () => pool[Math.floor(Math.random() * pool.length)]);
-        const targetSeq = [
-          pool[Math.floor(Math.random() * pool.length)],
-          pool[Math.floor(Math.random() * pool.length)],
-          pool[Math.floor(Math.random() * pool.length)]
-        ];
+        const gridSize = Math.random() < 0.5 ? 5 : 7;
+        const totalCells = gridSize * gridSize;
+        const pool = ["55", "E9", "1C", "7A", "BD", "3F", "92", "C4"];
+        const matrix = Array.from({ length: totalCells }, () => pool[Math.floor(Math.random() * pool.length)]);
+        const seqLen = gridSize === 7 ? 4 : 3;
+        const targetSeq = Array.from({ length: seqLen }, () => pool[Math.floor(Math.random() * pool.length)]);
+
         let stepIdx = 0;
         let mistakes = 0;
         const maxMistakes = 4;
@@ -1776,16 +1778,16 @@
         gameContentEl.innerHTML = `
           <div class="bg-box">
             <div class="bg-top">
-              <span style="color:#60a5fa;">اختراق شبكة الرموز (BREACH)</span>
+              <span style="color:#60a5fa;">اختراق شبكة الرموز (${gridSize}×${gridSize})</span>
               <span>الأخطاء: <strong id="bg-err" style="color:#ff6b5b;">0</strong>/${maxMistakes} | الوقت: <strong id="bg-time" style="color:#facc15;">15.0s</strong></span>
             </div>
             <div class="mini-sub">اضغط على الرموز المطلوبة بالترتيب الموضح خلال <strong>15 ثانية</strong> (4 أخطاء تقفل المرحلة).</div>
             <div class="bg-layout">
-              <div class="bg-matrix" id="bg-matrix">
-                ${matrix.map((code, i) => `<button type="button" class="bg-cell-btn" data-idx="${i}" data-code="${code}">${code}</button>`).join("")}
+              <div class="bg-matrix" id="bg-matrix" style="grid-template-columns: repeat(${gridSize}, 1fr);">
+                ${matrix.map((code, i) => `<button type="button" class="bg-cell-btn" data-idx="${i}" data-code="${code}" style="padding:${gridSize === 7 ? "8px 4px" : "12px 6px"};font-size:${gridSize === 7 ? "13px" : "16px"};">${code}</button>`).join("")}
               </div>
               <div class="bg-side-panel">
-                <div style="font-size:13px;font-weight:800;color:#93c5fd;">التسلسل المطلوب:</div>
+                <div style="font-size:13px;font-weight:800;color:#93c5fd;">التسلسل المطلوب (${gridSize}×${gridSize}):</div>
                 <div class="bg-seq-chips" id="bg-seq-chips">
                   ${targetSeq.map((c, i) => `<span class="bg-chip" id="bg-chip-${i}">${c}</span>`).join("")}
                 </div>
@@ -1834,7 +1836,7 @@
 
               if (stepIdx >= targetSeq.length) {
                 clearInterval(clockTimer);
-                completeCurrentStep("تم إكمال تسلسل الرموز بنجاح!");
+                completeCurrentStep(`تم إكمال تسلسل شبكة ${gridSize}×${gridSize} بنجاح!`);
               } else if (fbEl) {
                 fbEl.className = "mini-feedback ok-text";
                 fbEl.textContent = `تم التقاط الرمز ${pickedCode} (${stepIdx}/${targetSeq.length})`;
@@ -1930,20 +1932,99 @@
         activeCleanup = () => clearInterval(timer);
       }
 
+      // قفل الخزنة الدائري (معدل ومستجيب بوضوح مع دعم Space / Enter)
       function renderVaultRingGame() {
-        let angle = 0, progress = 0;
-        gameContentEl.innerHTML = `<div class="mini-title">قفل الخزنة الدائري</div><div class="vault-lock-panel"><div class="vault-lock-stage"><div class="vault-cylinder-core"></div><div class="vault-pick-line" id="vr-line"></div><div class="vault-center-cap"></div></div><div class="vault-meter-bar"><div class="vault-meter-fill" id="vr-bar"></div></div><button type="button" class="btn btn-gold" id="vr-btn">معايرة وتثبيت (قرب 180°)</button></div>`;
+        let angle = 0;
+        let progress = 0;
+        let hits = 0;
+        const neededHits = 3;
+        const targetAngle = 180;
+        const tolerance = 38;
+        let finished = false;
+        let keyHandler = null;
+
+        gameContentEl.innerHTML = `
+          <div class="mini-title">قفل الخزنة الدائري</div>
+          <div class="mini-sub">اضغط زر <strong>تثبيت المؤشر (Space / Enter)</strong> عندما يقترب المؤشر الأبيض من الأسفل (حول 180°).</div>
+          <div class="vault-lock-panel">
+            <div class="vault-lock-header">
+              <span>الزاوية الحالية: <strong id="vr-angle">0°</strong></span>
+              <span>التثبيت: <strong id="vr-hits">0</strong> / ${neededHits}</span>
+            </div>
+            <div class="vault-lock-stage">
+              <div class="vault-cylinder-core"></div>
+              <div class="vault-pick-line" id="vr-line" style="transform:rotate(0deg);">
+                <div class="vault-pick-tip"></div>
+              </div>
+              <div class="vault-center-cap"></div>
+            </div>
+            <div class="vault-meter-bar"><div class="vault-meter-fill" id="vr-bar"></div></div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="btn btn-gold" id="vr-btn">تثبيت المؤشر (Space / Enter)</button>
+              <button type="button" class="btn-med-ghost hidden" id="vr-retry-btn">إعادة المحاولة</button>
+            </div>
+            <div class="mini-feedback" id="vr-fb"></div>
+          </div>
+        `;
+
         const lineEl = document.getElementById("vr-line");
         const barEl = document.getElementById("vr-bar");
-        const timer = setInterval(() => { angle = (angle + 4) % 360; if (lineEl) lineEl.style.transform = `rotate(${angle}deg)`; }, 30);
-        document.getElementById("vr-btn").addEventListener("click", () => {
-          if (Math.abs(angle - 180) <= 28) {
-            progress = Math.min(100, progress + 35);
+        const angleEl = document.getElementById("vr-angle");
+        const hitsEl = document.getElementById("vr-hits");
+        const fbEl = document.getElementById("vr-fb");
+        const fixBtn = document.getElementById("vr-btn");
+        const retryBtn = document.getElementById("vr-retry-btn");
+
+        const timer = setInterval(() => {
+          if (finished) return;
+          angle = (angle + 3.2) % 360;
+          if (lineEl) lineEl.style.transform = `rotate(${angle.toFixed(0)}deg)`;
+          if (angleEl) angleEl.textContent = `${Math.round(angle)}°`;
+        }, 25);
+
+        function triggerLock() {
+          if (finished) return;
+          const diff = Math.abs(angle - targetAngle);
+          if (diff <= tolerance) {
+            hits += 1;
+            progress = Math.min(100, Math.round((hits / neededHits) * 100));
+            if (hitsEl) hitsEl.textContent = String(hits);
             if (barEl) barEl.style.width = `${progress}%`;
-            if (progress >= 100) { clearInterval(timer); completeCurrentStep("تم فتح القفل الدائري."); }
+
+            if (hits >= neededHits) {
+              finished = true;
+              clearInterval(timer);
+              if (keyHandler) document.removeEventListener("keydown", keyHandler);
+              completeCurrentStep("تم فتح قفل الخزنة الدائري بنجاح!");
+            } else if (fbEl) {
+              fbEl.className = "mini-feedback ok-text";
+              fbEl.textContent = `تثبيت ناجح (${hits}/${neededHits})! استمر.`;
+            }
+          } else if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = `الزاوية ${Math.round(angle)}° بعيدة عن 180° — انتظر حتى ينزل المؤشر للأسفل.`;
           }
+        }
+
+        fixBtn.addEventListener("click", triggerLock);
+        retryBtn.addEventListener("click", () => {
+          clearInterval(timer);
+          if (keyHandler) document.removeEventListener("keydown", keyHandler);
+          renderVaultRingGame();
         });
-        activeCleanup = () => clearInterval(timer);
+
+        keyHandler = (e) => {
+          if ((e.key === " " || e.key === "Enter") && document.getElementById("vr-btn")) {
+            e.preventDefault();
+            triggerLock();
+          }
+        };
+        document.addEventListener("keydown", keyHandler);
+
+        activeCleanup = () => {
+          clearInterval(timer);
+          if (keyHandler) document.removeEventListener("keydown", keyHandler);
+        };
       }
 
       function renderNumbersGame() {
