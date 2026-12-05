@@ -215,6 +215,7 @@
     .moh-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #263547; margin-bottom: 16px; }
     .moh-header h2 { margin: 0; color: #63b3ed; font-size: 22px; }
     .moh-unit-badge { background: rgba(56, 161, 105, 0.16); border: 1px solid #38a169; color: #68d391; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .moh-unit-badge.off { background: rgba(201, 59, 59, 0.16); border-color: #c93b3b; color: #fc8181; }
     .moh-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .moh-tab-btn { background: #19212e; color: #cbd5e0; border: 1px solid #314257; padding: 9px 14px; border-radius: 9px; font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer; }
     .moh-tab-btn.active { background: #1f7ae0; border-color: #63b3ed; color: #ffffff; }
@@ -223,6 +224,7 @@
     .report-viewer-box { margin-top: 14px; background: #131a24; border: 1px solid #3a526e; border-radius: 10px; padding: 16px; }
     .report-viewer-box input, .report-viewer-box textarea { background: #0b0e14 !important; color: #a0aec0 !important; cursor: default; }
     .report-list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 14px; background: #131923; border: 1px solid #273649; border-radius: 9px; margin-top: 8px; cursor: pointer; }
+    .report-list-item:hover { border-color: #63b3ed; }
     .report-code-tag { font-family: monospace; font-weight: 800; color: #63b3ed; background: rgba(99, 179, 237, 0.12); padding: 3px 9px; border-radius: 6px; }
     .duty-list { margin-top: 14px; display: grid; gap: 8px; }
     .duty-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #131a24; border: 1px solid #2a3e36; border-radius: 9px; }
@@ -231,13 +233,16 @@
     @media (max-width: 860px) { .ems-body-system { grid-template-columns: 1fr; } }
     .ems-col-box { background: #1b202b; border: 1px solid #30394a; border-radius: 10px; padding: 12px; }
     .ems-col-title { font-size: 13px; font-weight: 800; color: #90cdf4; border-bottom: 1px solid #30394a; padding-bottom: 6px; margin-bottom: 10px; }
-    .body-part-card { background: #141821; border: 1px solid #2d3545; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; cursor: pointer; }
-    .body-part-card.has-injury { border-color: #e53e3e; background: rgba(229, 62, 62, 0.08); }
-    .body-part-card.treated { border-color: #38a169; background: rgba(56, 161, 105, 0.08); }
+    .body-part-card { background: #141821; border: 1px solid #2d3545; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; cursor: pointer; transition: transform 0.12s ease; }
+    .body-part-card:hover { transform: translateY(-1px); }
+    .body-part-card.has-injury { border-color: #e53e3e; background: rgba(229, 62, 62, 0.1); }
+    .body-part-card.treated { border-color: #38a169; background: rgba(56, 161, 105, 0.1); }
     .human-svg-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 290px; }
     .human-zone { cursor: pointer; transition: fill 0.2s ease; }
+    .human-zone:hover { opacity: 0.85; }
     .patient-log-box { font-family: monospace; font-size: 12px; color: #cbd5e0; line-height: 1.7; max-height: 260px; overflow-y: auto; }
     .surgery-box { margin-top: 16px; background: #0d1016; border: 1px solid #4a5568; border-radius: 12px; padding: 16px; }
+    .surgery-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 
     /* السرقات والميني-جيمز */
     .trial-box { border: 1px dashed #c59b27; background: rgba(20, 18, 15, 0.92); color: #f5efe6; padding: 20px; border-radius: 14px; margin: 22px 0; }
@@ -254,6 +259,15 @@
     .trial-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #c59b27, #f0c855); transition: width 0.35s ease; }
     .mini-title { font-size: 16px; font-weight: 800; color: #f0c855; margin-bottom: 6px; }
     .mini-sub { font-size: 13px; color: #cfc4b0; margin-bottom: 14px; }
+
+    /* البحث عن كود RDR-383 وسط عشرات الرموز */
+    .rdr-box { background: #090d14; border: 2px solid #b45309; border-radius: 12px; padding: 16px; max-width: 720px; margin: 10px auto; text-align: center; }
+    .rdr-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 800; margin-bottom: 10px; }
+    .rdr-target-pill { background: rgba(245, 158, 11, 0.16); border: 1px solid #f59e0b; color: #fbbf24; padding: 5px 14px; border-radius: 999px; font-family: monospace; font-size: 15px; font-weight: 900; }
+    .rdr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; background: #06080d; border: 1px solid #263142; border-radius: 10px; padding: 12px; direction: ltr; max-height: 330px; overflow-y: auto; }
+    @media (max-width: 600px) { .rdr-grid { grid-template-columns: repeat(3, 1fr); } }
+    .rdr-code-btn { padding: 9px 6px; border-radius: 7px; background: #131a26; border: 1px solid #2b3a50; color: #dbeafe; font-family: monospace; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .rdr-code-btn:hover { border-color: #f59e0b; background: #1d2738; }
 
     /* توصيل الأسلاك الملونة بأسلوب Among Us خلال 10 ثوانٍ */
     .am-wires-box {
@@ -379,12 +393,13 @@
     .vault-lock-panel { background: #070b10; border: 1px solid #222c3a; border-radius: 12px; padding: 16px; max-width: 520px; margin: 10px auto; }
     .vault-lock-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #b7c3d1; }
     .vault-lock-stage { position: relative; width: 230px; height: 230px; margin: 10px auto 14px; border-radius: 50%; background: radial-gradient(circle, #18202c 0%, #0b0f15 72%); border: 6px solid #1d2633; }
-    .vault-cylinder-core { position: absolute; inset: 32px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f5b82e, #b87409 85%); border: 3px solid #ffd875; }
-    .vault-pick-line { position: absolute; top: 50%; left: 50%; width: 92px; height: 5px; margin-top: -2.5px; background: linear-gradient(90deg, #8f9ba8, #ffffff); border-radius: 999px; transform-origin: 0% 50%; pointer-events: none; }
+    .vault-target-marker { position: absolute; bottom: 8px; left: 50%; width: 44px; height: 14px; margin-left: -22px; border-radius: 999px; background: rgba(46, 204, 113, 0.28); border: 2px solid #2ecc71; z-index: 2; pointer-events: none; }
+    .vault-cylinder-core { position: absolute; inset: 32px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f5b82e, #b87409 85%); border: 3px solid #ffd875; z-index: 1; }
+    .vault-pick-line { position: absolute; top: 50%; left: 50%; width: 92px; height: 5px; margin-top: -2.5px; background: linear-gradient(90deg, #8f9ba8, #ffffff); border-radius: 999px; transform-origin: 0% 50%; pointer-events: none; z-index: 3; }
     .vault-pick-tip { position: absolute; right: -4px; top: -3px; width: 11px; height: 11px; border-radius: 50%; background: #f0c855; }
-    .vault-center-cap { position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; margin-left: -12px; margin-top: -12px; border-radius: 50%; background: #1a222d; border: 2px solid #95a5b8; }
+    .vault-center-cap { position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; margin-left: -12px; margin-top: -12px; border-radius: 50%; background: #1a222d; border: 2px solid #95a5b8; z-index: 4; }
     .vault-meter-bar { width: 100%; height: 8px; background: #17202b; border-radius: 999px; overflow: hidden; margin: 8px 0; }
-    .vault-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e74c3c, #f0c855, #2ecc71); }
+    .vault-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e74c3c, #f0c855, #2ecc71); transition: width 0.2s ease; }
     .num-game-wrap { max-width: 420px; margin: 10px auto; background: #101824; border: 1px solid #29384d; border-radius: 12px; padding: 14px; }
     .num-hud { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
     .num-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; direction: ltr; }
@@ -463,13 +478,13 @@
         <div class="trial-header">
           <span class="trial-badge">وضع التجربة التفاعلي (بدون أدوات)</span>
           <h2>تجربة نظام السرقات</h2>
-          <p>يشمل: توصيل الأسلاك الملونة بأسلوب Among Us (10ث)، التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)، المستطيلات والخط الأحمر (15ث + حد 4 أخطاء)، شبكة الرموز والتسلسلات 5×5 / 7×7 (15ث + حد 4 أخطاء)، البصمات، الأقفال، الأرقام، الذاكرة، والأحبال.</p>
+          <p>يشمل: البحث عن كود RDR-383 بين عشرات الرموز، توصيل الأسلاك الملونة بأسلوب Among Us (10ث)، التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)، المستطيلات والخط الأحمر (15ث + حد 4 أخطاء)، شبكة الرموز والتسلسلات 5×5 / 7×7 (15ث + حد 4 أخطاء)، البصمات، الأقفال الدائرية والمتحركة، الأرقام، الذاكرة، والأحبال.</p>
         </div>
 
         <div class="trial-controls">
           <select id="trial-heist-select">
-            <option value="valentine-bank">سرقة بنك فالنتين (توصيل ألوان 10ث + أحرف حمراء + مستطيلات 15ث + شبكة رموز 15ث + بصمات + أقفال + أرقام + ذاكرة + أحبال)</option>
-            <option value="armadillo-train">سطو قطار أرماديلو (شبكة رموز 15ث + توصيل ألوان 10ث + مستطيلات 15ث + أحرف حمراء + أحبال + أقفال + أرقام + كسر)</option>
+            <option value="valentine-bank">سرقة بنك فالنتين (كود RDR-383 + توصيل ألوان 10ث + أحرف حمراء + مستطيلات 15ث + شبكة رموز 15ث + بصمات + أقفال + أرقام + ذاكرة + أحبال)</option>
+            <option value="armadillo-train">سطو قطار أرماديلو (كود RDR-383 + شبكة رموز 15ث + توصيل ألوان 10ث + مستطيلات 15ث + أحرف حمراء + أحبال + أقفال + أرقام + كسر)</option>
           </select>
 
           <button id="btn-start-trial" type="button">تجربة السرقة بدون أدوات</button>
@@ -594,7 +609,7 @@
             <h2>نظام وزارة الصحة — حكومة وينترفيل</h2>
             <span style="font-size:13px;color:#9fb3c8;">البوابة الطبية الرسمية لإدارة البلاغات، المناوبات، والإنعاش الميداني</span>
           </div>
-          <div id="moh-active-profile" class="moh-unit-badge">المسعف: غير مسجل | اليونت: —</div>
+          <div id="moh-active-profile" class="moh-unit-badge off">المسعف: غير مسجل | اليونت: — (خارج الخدمة)</div>
         </div>
 
         <div class="moh-nav">
@@ -648,6 +663,7 @@
             <input id="search-report-input" type="text" placeholder="ابحث برقم التقرير مثل: MR-0001 أو MR-0002 ..." />
             <button id="btn-search-report" type="button" class="btn-med">بحث</button>
           </div>
+          <div id="search-report-msg" class="mini-feedback"></div>
 
           <div id="report-readonly-viewer" class="report-viewer-box hidden">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -683,11 +699,12 @@
 
         <div id="tab-duty-list" class="moh-panel hidden">
           <h3 style="margin-top:0;color:#63b3ed;">قائمة المسعفين المتواجدين في الخدمة (On-Duty)</h3>
-          <p style="font-size:13px;color:#a0aec0;">يتم تسجيل دخولك تلقائياً عند اعتماد الاسم واليونت، ويمكنك تسجيل الخروج من الخدمة في أي وقت.</p>
+          <p style="font-size:13px;color:#a0aec0;">يتم تسجيل دخولك تلقائياً عند اعتماد الاسم واليونت، ويمكنك تسجيل الدخول أو الخروج من الخدمة في أي وقت.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button id="btn-duty-enter" type="button" class="btn-med-green">دخول الخدمة (On Duty)</button>
             <button id="btn-duty-leave" type="button" class="btn-med-red">خروج من الخدمة (Off Duty)</button>
           </div>
+          <div id="duty-action-msg" class="mini-feedback"></div>
           <div id="duty-list-container" class="duty-list"></div>
         </div>
 
@@ -703,7 +720,7 @@
                 <button id="btn-revive-patient" type="button" class="btn-med-green">إنعاش وإفاقة المصاب (Revive)</button>
               </div>
             </div>
-            <div id="patient-vitals-bar" style="margin-top:12px;font-size:13px;color:#90cdf4;font-weight:700;">
+            <div id="patient-vitals-bar" style="margin-top:12px;font-size:13px;color:#fc8181;font-weight:700;">
               الحالة الحيوية: مصاب فاقد للوعي — نبض ضعيف — يحتاج فحص وتدخل طبي
             </div>
           </div>
@@ -717,13 +734,13 @@
             <div class="ems-col-box human-svg-stage">
               <div class="ems-col-title" style="width:100%;">مخطط جسم الإنسان التفاعلي</div>
               <svg viewBox="0 0 180 320" width="175" height="270">
-                <circle id="zone-head" class="human-zone" cx="90" cy="36" r="22" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
-                <rect id="zone-chest" class="human-zone" x="62" y="64" width="56" height="68" rx="12" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
-                <rect id="zone-abdomen" class="human-zone" x="65" y="134" width="50" height="44" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
-                <rect id="zone-left_arm" class="human-zone" x="34" y="68" width="22" height="88" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
-                <rect id="zone-right_arm" class="human-zone" x="124" y="68" width="22" height="88" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
-                <rect id="zone-left_leg" class="human-zone" x="64" y="184" width="23" height="118" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
-                <rect id="zone-right_leg" class="human-zone" x="93" y="184" width="23" height="118" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
+                <circle id="zone-head" class="human-zone" data-part="head" cx="90" cy="36" r="22" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
+                <rect id="zone-chest" class="human-zone" data-part="chest" x="62" y="64" width="56" height="68" rx="12" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
+                <rect id="zone-abdomen" class="human-zone" data-part="abdomen" x="65" y="134" width="50" height="44" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
+                <rect id="zone-left_arm" class="human-zone" data-part="left_arm" x="34" y="68" width="22" height="88" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
+                <rect id="zone-right_arm" class="human-zone" data-part="right_arm" x="124" y="68" width="22" height="88" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
+                <rect id="zone-left_leg" class="human-zone" data-part="left_leg" x="64" y="184" width="23" height="118" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
+                <rect id="zone-right_leg" class="human-zone" data-part="right_leg" x="93" y="184" width="23" height="118" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
               </svg>
               <span style="font-size:11px;color:#a0aec0;">أحمر = إصابة نشطة | أخضر = تم العلاج</span>
             </div>
@@ -740,7 +757,7 @@
               <button id="btn-close-surgery" type="button" class="btn-med-ghost">إغلاق العملية</button>
             </div>
             <p id="surgery-instruction" style="font-size:13px;color:#cbd5e0;margin:6px 0 10px;"></p>
-            <div id="surgery-stage-container"></div>
+            <div id="surgery-stage-container" class="surgery-grid"></div>
             <div id="surgery-feedback" class="mini-feedback"></div>
           </div>
         </div>
@@ -1021,7 +1038,7 @@
     })();
 
     // =========================================================================
-    // 3. نظام وزارة الصحة
+    // 3. نظام وزارة الصحة (مفعل بالكامل: اليونت، التقارير، المناوبة، الإنعاش والجراحة)
     // =========================================================================
     (function () {
       const mohTabs = document.querySelectorAll(".moh-tab-btn[data-moh-tab]");
@@ -1036,9 +1053,36 @@
       const modalNameInput = document.getElementById("modal-medic-name");
       const modalUnitInput = document.getElementById("modal-medic-unit");
 
+      const searchInput = document.getElementById("search-report-input");
+      const searchBtn = document.getElementById("btn-search-report");
+      const searchMsg = document.getElementById("search-report-msg");
+
+      const dutyEnterBtn = document.getElementById("btn-duty-enter");
+      const dutyLeaveBtn = document.getElementById("btn-duty-leave");
+      const dutyActionMsg = document.getElementById("duty-action-msg");
+      const dutyListContainer = document.getElementById("duty-list-container");
+
+      const simTraumaBtn = document.getElementById("btn-simulate-trauma");
+      const revivePatientBtn = document.getElementById("btn-revive-patient");
+      const vitalsBar = document.getElementById("patient-vitals-bar");
+      const bodyPartsListEl = document.getElementById("body-parts-list");
+      const patientLogEl = document.getElementById("patient-medical-log");
+      const surgeryPanel = document.getElementById("surgery-minigame-panel");
+      const surgeryTitle = document.getElementById("surgery-title");
+      const surgeryInstruction = document.getElementById("surgery-instruction");
+      const surgeryContainer = document.getElementById("surgery-stage-container");
+      const surgeryFeedback = document.getElementById("surgery-feedback");
+      const closeSurgeryBtn = document.getElementById("btn-close-surgery");
+
       let mohState = {
-        medicName: "", medicUnit: "", onDuty: false, reportCounter: 1, reports: [],
-        dutyRoster: [{ name: "د. طارق المنصور", unit: "EMS-01", status: "في الخدمة" }],
+        medicName: "",
+        medicUnit: "",
+        onDuty: false,
+        reportCounter: 1,
+        reports: [],
+        dutyRoster: [
+          { name: "د. طارق المنصور", unit: "EMS-01", status: "في الخدمة" }
+        ],
         injuries: [
           { id: "chest", label: "الصدر والقلب", status: "injured", issue: "نزيف داخلي وطلق ناري", surgery: "vessel" },
           { id: "abdomen", label: "البطن والأحشاء", status: "injured", issue: "جرح قطعي عميق يحتاج تقطيب", surgery: "suture" },
@@ -1053,11 +1097,22 @@
 
       const formatReportCode = (num) => `MR-${String(num).padStart(4, "0")}`;
 
+      function appendPatientLog(msg) {
+        mohState.patientLogs.unshift(`[${new Date().toLocaleTimeString("ar-EG")}] ${msg}`);
+        if (mohState.patientLogs.length > 30) mohState.patientLogs.length = 30;
+        renderBodySystem();
+      }
+
       function refreshProfileUI() {
         nextMrPreview.textContent = formatReportCode(mohState.reportCounter);
         if (mohState.medicName) {
-          profileBadge.textContent = `المسعف: ${mohState.medicName} | اليونت: ${mohState.medicUnit || "—"}`;
+          const stateText = mohState.onDuty ? "في الخدمة" : "خارج الخدمة";
+          profileBadge.textContent = `المسعف: ${mohState.medicName} | اليونت: ${mohState.medicUnit || "—"} (${stateText})`;
+          profileBadge.classList.toggle("off", !mohState.onDuty);
           repMedicInput.value = `${mohState.medicName} (${mohState.medicUnit || "بدون يونت"})`;
+        } else {
+          profileBadge.textContent = "المسعف: غير مسجل | اليونت: — (خارج الخدمة)";
+          profileBadge.classList.add("off");
         }
       }
 
@@ -1073,15 +1128,30 @@
         });
       });
 
-      openUnitModalBtn.addEventListener("click", () => { unitModal.classList.add("open"); });
+      openUnitModalBtn.addEventListener("click", () => {
+        modalNameInput.value = mohState.medicName;
+        modalUnitInput.value = mohState.medicUnit;
+        unitModal.classList.add("open");
+      });
       cancelUnitModalBtn.addEventListener("click", () => unitModal.classList.remove("open"));
+
       unitForm.addEventListener("submit", (e) => {
         e.preventDefault();
         mohState.medicName = modalNameInput.value.trim();
         mohState.medicUnit = modalUnitInput.value.trim();
         mohState.onDuty = true;
-        mohState.dutyRoster.push({ name: mohState.medicName, unit: mohState.medicUnit, status: "في الخدمة" });
-        refreshProfileUI(); renderDutyRoster(); unitModal.classList.remove("open");
+
+        const existingIdx = mohState.dutyRoster.findIndex((d) => d.name === mohState.medicName);
+        if (existingIdx !== -1) {
+          mohState.dutyRoster[existingIdx].unit = mohState.medicUnit;
+          mohState.dutyRoster[existingIdx].status = "في الخدمة";
+        } else {
+          mohState.dutyRoster.unshift({ name: mohState.medicName, unit: mohState.medicUnit, status: "في الخدمة" });
+        }
+
+        refreshProfileUI();
+        renderDutyRoster();
+        unitModal.classList.remove("open");
       });
 
       const reportForm = document.getElementById("moh-report-form");
@@ -1098,13 +1168,16 @@
           details: document.getElementById("rep-details").value.trim(),
           createdAt: new Date().toLocaleString("ar-EG")
         });
-        refreshProfileUI(); reportForm.reset(); refreshProfileUI();
+        refreshProfileUI();
+        reportForm.reset();
+        refreshProfileUI();
         repSubmitMsg.className = "mini-feedback ok-text";
         repSubmitMsg.textContent = `تم اعتماد التقرير برقم: ${code}`;
       });
 
       const reportsListContainer = document.getElementById("reports-list-container");
       const viewerBox = document.getElementById("report-readonly-viewer");
+
       function openReportReadonly(rep) {
         viewerBox.classList.remove("hidden");
         document.getElementById("view-rep-code").textContent = rep.code;
@@ -1115,10 +1188,24 @@
         document.getElementById("view-rep-details").value = rep.details;
       }
 
-      function renderReportsList() {
-        reportsListContainer.innerHTML = mohState.reports.length
-          ? mohState.reports.map((r) => `<div class="report-list-item" data-code="${r.code}"><div><strong>${r.title}</strong><div style="font-size:12px;color:#a0aec0;">${r.patient} | ${r.createdAt}</div></div><span class="report-code-tag">${r.code}</span></div>`).join("")
-          : `<p style="color:#a0aec0;margin-top:12px;">لا توجد تقارير بعد.</p>`;
+      function renderReportsList(filterCode = "") {
+        const cleanFilter = filterCode.trim().toUpperCase();
+        const list = cleanFilter
+          ? mohState.reports.filter((r) => r.code.toUpperCase().includes(cleanFilter) || r.title.includes(filterCode.trim()))
+          : mohState.reports;
+
+        reportsListContainer.innerHTML = list.length
+          ? list.map((r) => `
+              <div class="report-list-item" data-code="${r.code}">
+                <div>
+                  <strong>${r.title}</strong>
+                  <div style="font-size:12px;color:#a0aec0;">${r.patient} | ${r.medic} | ${r.createdAt}</div>
+                </div>
+                <span class="report-code-tag">${r.code}</span>
+              </div>
+            `).join("")
+          : `<p style="color:#a0aec0;margin-top:12px;">لا توجد تقارير مطابقة.</p>`;
+
         reportsListContainer.querySelectorAll(".report-list-item").forEach((row) => {
           row.addEventListener("click", () => {
             const found = mohState.reports.find((item) => item.code === row.dataset.code);
@@ -1127,23 +1214,201 @@
         });
       }
 
-      const dutyListContainer = document.getElementById("duty-list-container");
+      searchBtn.addEventListener("click", () => {
+        const q = searchInput.value.trim();
+        renderReportsList(q);
+        const exact = mohState.reports.find((r) => r.code.toUpperCase() === q.toUpperCase());
+        if (exact) {
+          openReportReadonly(exact);
+          searchMsg.className = "mini-feedback ok-text";
+          searchMsg.textContent = `تم العثور على التقرير ${exact.code}`;
+        } else {
+          searchMsg.className = "mini-feedback warn-text";
+          searchMsg.textContent = q ? "تمت تصفية النتائج حسب البحث." : "عرض جميع التقارير.";
+        }
+      });
+
       function renderDutyRoster() {
-        dutyListContainer.innerHTML = mohState.dutyRoster.map((d) => `<div class="duty-row"><strong>${d.name}</strong><span class="moh-unit-badge">${d.unit} • ${d.status}</span></div>`).join("");
+        dutyListContainer.innerHTML = mohState.dutyRoster.map((d) => `
+          <div class="duty-row">
+            <strong>${d.name}</strong>
+            <span class="moh-unit-badge ${d.status === "خارج الخدمة" ? "off" : ""}">${d.unit} • ${d.status}</span>
+          </div>
+        `).join("");
       }
 
-      const bodyPartsListEl = document.getElementById("body-parts-list");
-      const patientLogEl = document.getElementById("patient-medical-log");
+      function ensureMedicRegisteredForDuty() {
+        if (!mohState.medicName) {
+          unitModal.classList.add("open");
+          return false;
+        }
+        return true;
+      }
+
+      dutyEnterBtn.addEventListener("click", () => {
+        if (!ensureMedicRegisteredForDuty()) return;
+        mohState.onDuty = true;
+        const idx = mohState.dutyRoster.findIndex((d) => d.name === mohState.medicName);
+        if (idx !== -1) {
+          mohState.dutyRoster[idx].status = "في الخدمة";
+          mohState.dutyRoster[idx].unit = mohState.medicUnit || mohState.dutyRoster[idx].unit;
+        } else {
+          mohState.dutyRoster.unshift({ name: mohState.medicName, unit: mohState.medicUnit || "EMS-01", status: "في الخدمة" });
+        }
+        refreshProfileUI();
+        renderDutyRoster();
+        dutyActionMsg.className = "mini-feedback ok-text";
+        dutyActionMsg.textContent = `تم تسجيل دخولك في الخدمة (${mohState.medicName}).`;
+      });
+
+      dutyLeaveBtn.addEventListener("click", () => {
+        if (!ensureMedicRegisteredForDuty()) return;
+        mohState.onDuty = false;
+        const idx = mohState.dutyRoster.findIndex((d) => d.name === mohState.medicName);
+        if (idx !== -1) {
+          mohState.dutyRoster[idx].status = "خارج الخدمة";
+        }
+        refreshProfileUI();
+        renderDutyRoster();
+        dutyActionMsg.className = "mini-feedback warn-text";
+        dutyActionMsg.textContent = `تم تسجيل خروجك من الخدمة (${mohState.medicName}).`;
+      });
+
+      function openPartTreatment(partId) {
+        const part = mohState.injuries.find((p) => p.id === partId);
+        if (!part) return;
+
+        if (part.status !== "injured") {
+          appendPatientLog(`فحص ${part.label}: الحالة مستقرة ولا تحتاج تدخلاً.`);
+          return;
+        }
+
+        surgeryPanel.classList.remove("hidden");
+        surgeryFeedback.textContent = "";
+        surgeryContainer.innerHTML = "";
+
+        if (part.surgery === "vessel") {
+          surgeryTitle.textContent = `إيقاف النزيف وربط الأوعية — ${part.label}`;
+          surgeryInstruction.textContent = "اضغط على المشابك الطبية (3 مشابك) لإيقاف النزيف في المنطقة المصابة.";
+          let clamped = 0;
+          for (let i = 1; i <= 3; i++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-med";
+            btn.textContent = `مشبك وعائي #${i}`;
+            btn.addEventListener("click", () => {
+              if (btn.disabled) return;
+              btn.disabled = true;
+              btn.className = "btn-med-green";
+              btn.textContent = `تم الإغلاق #${i}`;
+              clamped += 1;
+              if (clamped >= 3) {
+                part.status = "treated";
+                part.issue = "تم إيقاف النزيف وتثبيت الحالة";
+                surgeryFeedback.className = "mini-feedback ok-text";
+                surgeryFeedback.textContent = `تم علاج ${part.label} بنجاح!`;
+                appendPatientLog(`علاج ${part.label}: تم إيقاف النزيف بالكامل.`);
+                renderBodySystem();
+              }
+            });
+            surgeryContainer.appendChild(btn);
+          }
+        } else {
+          surgeryTitle.textContent = `تقطيب الجرح والتضميد — ${part.label}`;
+          surgeryInstruction.textContent = "اضغط على غرز التقطيب (3 غرز) لإغلاق الجرح وتضميده.";
+          let stitched = 0;
+          for (let i = 1; i <= 3; i++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-med-ghost";
+            btn.textContent = `غرزة #${i}`;
+            btn.addEventListener("click", () => {
+              if (btn.disabled) return;
+              btn.disabled = true;
+              btn.className = "btn-med-green";
+              btn.textContent = `غرزة مكتملة #${i}`;
+              stitched += 1;
+              if (stitched >= 3) {
+                part.status = "treated";
+                part.issue = "تم تقطيب الجرح وتضميده";
+                surgeryFeedback.className = "mini-feedback ok-text";
+                surgeryFeedback.textContent = `تم تقطيب وتضميد ${part.label} بنجاح!`;
+                appendPatientLog(`علاج ${part.label}: تم إغلاق الجرح وتضميده.`);
+                renderBodySystem();
+              }
+            });
+            surgeryContainer.appendChild(btn);
+          }
+        }
+      }
+
+      closeSurgeryBtn.addEventListener("click", () => {
+        surgeryPanel.classList.add("hidden");
+      });
+
+      simTraumaBtn.addEventListener("click", () => {
+        const scenarios = [
+          { id: "head", issue: "ارتجاج حاد وفقدان وعي مؤقت", surgery: "suture" },
+          { id: "chest", issue: "نزيف صدري حاد يحتاج مشابك", surgery: "vessel" },
+          { id: "left_arm", issue: "جرح قطعي عميق في الذراع", surgery: "suture" },
+          { id: "left_leg", issue: "تمزق وعائي في الساق اليسرى", surgery: "vessel" }
+        ];
+        const chosen = scenarios[Math.floor(Math.random() * scenarios.length)];
+        const target = mohState.injuries.find((p) => p.id === chosen.id);
+        if (target) {
+          target.status = "injured";
+          target.issue = chosen.issue;
+          target.surgery = chosen.surgery;
+          appendPatientLog(`بلاغ إصابة جديدة في (${target.label}): ${chosen.issue}`);
+          renderBodySystem();
+        }
+      });
+
+      revivePatientBtn.addEventListener("click", () => {
+        mohState.injuries.forEach((p) => {
+          p.status = "treated";
+          p.issue = "مستقر — تم الإنعاش والعلاج";
+        });
+        surgeryPanel.classList.add("hidden");
+        appendPatientLog("تم إنعاش المصاب وإفاقته بنجاح — النبض والتنفس منتظمان.");
+        renderBodySystem();
+      });
+
       function renderBodySystem() {
-        bodyPartsListEl.innerHTML = mohState.injuries.map((part) => `<div class="body-part-card ${part.status === "injured" ? "has-injury" : "treated"}" data-part="${part.id}"><strong>${part.label}</strong> — <span>${part.issue}</span></div>`).join("");
+        const activeInjuries = mohState.injuries.filter((p) => p.status === "injured");
+        if (activeInjuries.length > 0) {
+          vitalsBar.style.color = "#fc8181";
+          vitalsBar.textContent = `الحالة الحيوية: يوجد (${activeInjuries.length}) إصابة نشطة — يحتاج فحص وتدخل طبي`;
+        } else {
+          vitalsBar.style.color = "#68d391";
+          vitalsBar.textContent = "الحالة الحيوية: المصاب مستقر ومُنعش — النبض طبيعي (78 BPM)";
+        }
+
+        bodyPartsListEl.innerHTML = mohState.injuries.map((part) => `
+          <div class="body-part-card ${part.status === "injured" ? "has-injury" : "treated"}" data-part="${part.id}">
+            <strong>${part.label}</strong> — <span>${part.issue}</span>
+          </div>
+        `).join("");
+
+        bodyPartsListEl.querySelectorAll(".body-part-card").forEach((card) => {
+          card.addEventListener("click", () => openPartTreatment(card.dataset.part));
+        });
+
         mohState.injuries.forEach((part) => {
           const z = document.getElementById(`zone-${part.id}`);
-          if (z) z.setAttribute("fill", part.status === "injured" ? "#c53030" : "#2f855a");
+          if (z) {
+            z.setAttribute("fill", part.status === "injured" ? "#c53030" : "#2f855a");
+            z.onclick = () => openPartTreatment(part.id);
+          }
         });
+
         patientLogEl.innerHTML = mohState.patientLogs.map((l) => `<div>• ${l}</div>`).join("");
       }
 
-      refreshProfileUI(); renderReportsList(); renderDutyRoster(); renderBodySystem();
+      refreshProfileUI();
+      renderReportsList();
+      renderDutyRoster();
+      renderBodySystem();
     })();
 
     // =========================================================================
@@ -1169,13 +1434,14 @@
           heistName: "سرقة بنك فالنتين",
           simulatedLoot: 1500,
           steps: [
+            { key: "code_search", label: "تهكير البحث عن كود RDR-383 وسط الرموز" },
             { key: "wire_extend", label: "توصيل الأسلاك الملونة بأسلوب Among Us (10 ثوانٍ)" },
             { key: "brute_force", label: "التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)" },
             { key: "data_crack", label: "المستطيلات المتحركة والخط الأحمر (15ث + حد 4 أخطاء)" },
             { key: "breach_grid", label: "شبكة الرموز والتسلسلات 5×5 / 7×7 (15ث + حد 4 أخطاء)" },
             { key: "fingerprint", label: "تهكير واستنساخ البصمة" },
             { key: "lockpick", label: "فك القفل المتحرك" },
-            { key: "vault_ring", label: "قفل الخزنة الدائري" },
+            { key: "vault_ring", label: "قفل الخزنة الدائري (180°)" },
             { key: "numbers", label: "ترتيب الأرقام (1 إلى 16)" },
             { key: "memory", label: "ذاكرة المربعات الخضراء" },
             { key: "ropes", label: "توصيل وتحريك الأحبال" }
@@ -1185,12 +1451,13 @@
           heistName: "سطو قطار أرماديلو",
           simulatedLoot: 2800,
           steps: [
+            { key: "code_search", label: "تهكير البحث عن كود RDR-383 وسط الرموز" },
             { key: "breach_grid", label: "شبكة الرموز والتسلسلات 5×5 / 7×7 (15ث + حد 4 أخطاء)" },
             { key: "wire_extend", label: "توصيل الأسلاك الملونة بأسلوب Among Us (10 ثوانٍ)" },
             { key: "data_crack", label: "المستطيلات المتحركة والخط الأحمر (15ث + حد 4 أخطاء)" },
             { key: "brute_force", label: "التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)" },
             { key: "ropes", label: "توصيل وتحريك الأحبال" },
-            { key: "vault_ring", label: "قفل عربة الذهب الدائري" },
+            { key: "vault_ring", label: "قفل عربة الذهب الدائري (180°)" },
             { key: "lockpick", label: "فك القفل المتحرك" },
             { key: "numbers", label: "ترتيب أرقام الفرامل" },
             { key: "breach", label: "كسر الباب والهروب" }
@@ -1243,7 +1510,8 @@
 
       function launchStepMinigame(key) {
         clearCurrentGame();
-        if (key === "wire_extend" || key === "amongus_wires") renderAmongUsWires10sGame();
+        if (key === "code_search") renderCodeSearchRDR383Game();
+        else if (key === "wire_extend" || key === "amongus_wires") renderAmongUsWires10sGame();
         else if (key === "brute_force") renderBruteForceFallingGame();
         else if (key === "data_crack") renderDataCrackBarsGame();
         else if (key === "breach_grid") renderBreachMatrixGame();
@@ -1254,6 +1522,87 @@
         else if (key === "memory") renderMemoryGame();
         else if (key === "ropes") renderRopesGame();
         else renderBreachGame();
+      }
+
+      // 0. تهكير البحث عن كود RDR-383 وسط عشرات الرموز
+      function renderCodeSearchRDR383Game() {
+        const targetCode = "RDR-383";
+        const totalPool = 30;
+        const codes = [];
+        for (let i = 0; i < totalPool - 1; i++) {
+          const num = String(100 + Math.floor(Math.random() * 899));
+          codes.push(num === "383" ? "RDR-384" : `RDR-${num}`);
+        }
+        codes.push(targetCode);
+        codes.sort(() => Math.random() - 0.5);
+
+        let timeLeft = 15.0;
+        let mistakes = 0;
+        const maxMistakes = 4;
+        let locked = false;
+
+        gameContentEl.innerHTML = `
+          <div class="rdr-box">
+            <div class="rdr-top">
+              <span style="color:#fbbf24;">تهكير البحث عن الكود المطلوب</span>
+              <span class="rdr-target-pill">ابحث عن: ${targetCode}</span>
+              <span>الأخطاء: <strong id="rdr-err" style="color:#ff6b5b;">0</strong>/${maxMistakes} | الوقت: <strong id="rdr-time" style="color:#facc15;">15.0s</strong></span>
+            </div>
+            <div class="mini-sub">ابحث عن الكود <strong>RDR-383</strong> بين 30 رمزاً واضغط عليه خلال <strong>15 ثانية</strong> (4 أخطاء تقفل المرحلة).</div>
+            <div class="rdr-grid" id="rdr-grid">
+              ${codes.map((c) => `<button type="button" class="rdr-code-btn" data-code="${c}">${c}</button>`).join("")}
+            </div>
+            <button type="button" class="btn-med-ghost hidden" id="rdr-retry-btn" style="margin-top:12px;">إعادة المحاولة</button>
+            <div class="mini-feedback" id="rdr-fb"></div>
+          </div>
+        `;
+
+        const errEl = document.getElementById("rdr-err");
+        const timeEl = document.getElementById("rdr-time");
+        const fbEl = document.getElementById("rdr-fb");
+        const retryBtn = document.getElementById("rdr-retry-btn");
+
+        function lockSearch(msg) {
+          locked = true;
+          clearInterval(timer);
+          retryBtn.classList.remove("hidden");
+          if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = msg;
+          }
+        }
+
+        const timer = setInterval(() => {
+          if (locked) return;
+          timeLeft = Math.max(0, timeLeft - 0.1);
+          if (timeEl) timeEl.textContent = `${timeLeft.toFixed(1)}s`;
+          if (timeLeft <= 0) {
+            lockSearch("انتهى الوقت ولم يتم العثور على RDR-383!");
+          }
+        }, 100);
+
+        gameContentEl.querySelectorAll(".rdr-code-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (locked) return;
+            if (btn.dataset.code === targetCode) {
+              clearInterval(timer);
+              completeCurrentStep("تم العثور على الكود RDR-383 وتجاوز التهكير!");
+            } else {
+              mistakes += 1;
+              btn.style.opacity = "0.35";
+              if (errEl) errEl.textContent = String(mistakes);
+              if (mistakes >= maxMistakes) {
+                lockSearch("تم قفل المرحلة بسبب 4 أخطاء!");
+              } else if (fbEl) {
+                fbEl.className = "mini-feedback err-text";
+                fbEl.textContent = `الكود (${btn.dataset.code}) غير صحيح! أخطاء: ${mistakes}/${maxMistakes}`;
+              }
+            }
+          });
+        });
+
+        retryBtn.addEventListener("click", () => { clearInterval(timer); renderCodeSearchRDR383Game(); });
+        activeCleanup = () => clearInterval(timer);
       }
 
       // 1. توصيل الأسلاك الملونة بأسلوب Among Us خلال 10 ثوانٍ (سحب + نقر)
@@ -1932,26 +2281,27 @@
         activeCleanup = () => clearInterval(timer);
       }
 
-      // قفل الخزنة الدائري (معدل ومستجيب بوضوح مع دعم Space / Enter)
+      // قفل الخزنة الدائري (180° — علامة خضراء واضحة + دعم الزر و Space / Enter + إعادة محاولة)
       function renderVaultRingGame() {
         let angle = 0;
         let progress = 0;
         let hits = 0;
         const neededHits = 3;
         const targetAngle = 180;
-        const tolerance = 38;
+        const tolerance = 42;
         let finished = false;
         let keyHandler = null;
 
         gameContentEl.innerHTML = `
-          <div class="mini-title">قفل الخزنة الدائري</div>
-          <div class="mini-sub">اضغط زر <strong>تثبيت المؤشر (Space / Enter)</strong> عندما يقترب المؤشر الأبيض من الأسفل (حول 180°).</div>
+          <div class="mini-title">قفل الخزنة الدائري (180°)</div>
+          <div class="mini-sub">اضغط زر <strong>تثبيت المؤشر (Space / Enter)</strong> عندما يصل المؤشر الأبيض إلى العلامة الخضراء بالأسفل (حول 180°).</div>
           <div class="vault-lock-panel">
             <div class="vault-lock-header">
-              <span>الزاوية الحالية: <strong id="vr-angle">0°</strong></span>
-              <span>التثبيت: <strong id="vr-hits">0</strong> / ${neededHits}</span>
+              <span>الزاوية الحالية: <strong id="vr-angle" style="color:#f0c855;">0°</strong></span>
+              <span>المثبّت: <strong id="vr-hits" style="color:#2ecc71;">0</strong> / ${neededHits}</span>
             </div>
             <div class="vault-lock-stage">
+              <div class="vault-target-marker"></div>
               <div class="vault-cylinder-core"></div>
               <div class="vault-pick-line" id="vr-line" style="transform:rotate(0deg);">
                 <div class="vault-pick-tip"></div>
@@ -1977,7 +2327,7 @@
 
         const timer = setInterval(() => {
           if (finished) return;
-          angle = (angle + 3.2) % 360;
+          angle = (angle + 3.0) % 360;
           if (lineEl) lineEl.style.transform = `rotate(${angle.toFixed(0)}deg)`;
           if (angleEl) angleEl.textContent = `${Math.round(angle)}°`;
         }, 25);
@@ -1998,11 +2348,11 @@
               completeCurrentStep("تم فتح قفل الخزنة الدائري بنجاح!");
             } else if (fbEl) {
               fbEl.className = "mini-feedback ok-text";
-              fbEl.textContent = `تثبيت ناجح (${hits}/${neededHits})! استمر.`;
+              fbEl.textContent = `تم التثبيت (${hits}/${neededHits})! انتظر الدورة القادمة عند 180°.`;
             }
           } else if (fbEl) {
             fbEl.className = "mini-feedback err-text";
-            fbEl.textContent = `الزاوية ${Math.round(angle)}° بعيدة عن 180° — انتظر حتى ينزل المؤشر للأسفل.`;
+            fbEl.textContent = `الزاوية الآن ${Math.round(angle)}° — اضغط عندما يكون المؤشر عند العلامة الخضراء بالأسفل (180°).`;
           }
         }
 
