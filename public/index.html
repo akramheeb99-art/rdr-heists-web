@@ -18,6 +18,24 @@
       min-height: 100vh;
     }
 
+    /* إخفاء بقية الصفحة عند دخول وضع التفاوض المباشر مع التاجر */
+    body.vendor-focus-mode .wf-topbar,
+    body.vendor-focus-mode #section-heists,
+    body.vendor-focus-mode #section-health,
+    body.vendor-focus-mode .bm-header-bar,
+    body.vendor-focus-mode #vendorIntroCard {
+      display: none !important;
+    }
+    body.vendor-focus-mode .wf-container {
+      max-width: 1320px;
+      padding: 16px;
+    }
+    body.vendor-focus-mode .blackmarket-section {
+      margin: 0;
+      padding: 18px;
+      border-radius: 16px;
+    }
+
     /* الشريط العلوي + القائمة المنسدلة في الجهة اليمنى */
     .wf-topbar {
       position: sticky;
@@ -223,7 +241,7 @@
     /* قسم البائع الغير القانوني */
     .blackmarket-section {
       border: 1px solid #665832;
-      background: rgba(18, 15, 12, 0.94);
+      background: rgba(18, 15, 12, 0.96);
       color: #f5efe6;
       padding: 20px;
       border-radius: 14px;
@@ -245,28 +263,52 @@
       border: 1px dashed #c59b27;
     }
     .bm-stage {
-      margin-top: 18px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
-    .bm-vendor-profile {
+
+    /* صف التفاوض: يمين حقيبتي | وسط صورة التاجر | يسار حقيبة التاجر */
+    .bm-tri-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 960px) {
+      .bm-tri-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bm-center-vendor {
       display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
+      text-align: center;
       background: rgba(255, 255, 255, 0.04);
       padding: 14px;
       border-radius: 12px;
-      border: 1px solid #3d3420;
+      border: 1px solid #4c4125;
+      gap: 8px;
     }
     .bm-vendor-photo {
-      width: 135px;
-      height: 155px;
+      width: 210px;
+      height: 230px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 2px solid #c59b27;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
     }
+    .bm-mini-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
     .bm-chat-box {
       border: 1px solid #4c4125;
       border-radius: 12px;
@@ -274,7 +316,8 @@
       padding: 14px;
     }
     .bm-chat-messages {
-      max-height: 300px;
+      max-height: 290px;
+      min-height: 170px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -286,7 +329,7 @@
       padding: 10px 14px;
       border-radius: 10px;
       max-width: 85%;
-      line-height: 1.65;
+      line-height: 1.7;
       font-size: 0.95rem;
     }
     .bm-msg.vendor {
@@ -314,16 +357,7 @@
       border-radius: 8px;
       font-family: inherit;
     }
-    .bm-bags-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 780px) {
-      .bm-bags-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+
     .bm-bag-panel {
       border: 1px solid #574926;
       border-radius: 12px;
@@ -348,7 +382,7 @@
       border-radius: 8px;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       transition: all 0.15s ease;
     }
     .bm-item-btn.selected {
@@ -1213,34 +1247,47 @@
           <button id="btnStartVendorChat" type="button" class="btn btn-gold">بدء التواصل مع البائع</button>
         </div>
 
-        <!-- ساحة التواصل والحقيبتين وميني-جيم السرقة -->
+        <!-- ساحة التواصل: يمين حقيبتي | وسط صورة التاجر | يسار حقيبة التاجر | تحت صورة التاجر الشات -->
         <div id="vendorStage" class="bm-stage hidden">
-          <div class="bm-vendor-profile">
-            <img id="vendorPhoto" src="" alt="صورة البائع" class="bm-vendor-photo" />
-            <div>
-              <span id="vendorArchetypeBadge" class="trial-badge">شخصية البائع</span>
-              <h3 id="vendorName" style="margin:4px 0 6px;">اسم البائع</h3>
-              <p id="vendorBio" style="margin:0;line-height:1.65;color:#d6cbb8;"></p>
+          <div class="bm-tri-layout">
+            <!-- يمين صورة التاجر: حقيبتي -->
+            <div class="bm-bag-panel">
+              <div>
+                <h3 style="margin:0;color:#f0c855;">حقيبتي</h3>
+                <p class="hint" style="margin:4px 0 0;">اختر غرضاً لتفعيل زر التسليم</p>
+                <div id="playerBagItems" class="bm-bag-items"></div>
+              </div>
+              <div>
+                <button id="btnDeliverItem" type="button" class="btn btn-gold bm-deliver-btn" disabled>تسليم</button>
+              </div>
             </div>
-          </div>
 
-          <!-- نافذة المحادثة غير المحدودة -->
-          <div class="bm-chat-box">
-            <div id="bmChatMessages" class="bm-chat-messages"></div>
-            <form id="bmChatForm" class="bm-chat-form">
-              <input
-                id="bmChatInput"
-                type="text"
-                placeholder="اكتب رسالتك للبائع وتناقش معه في المونشاين، الدخان، الرصاص، أو أي غرض..."
-                autocomplete="off"
-              />
-              <button type="submit" class="btn btn-gold">إرسال</button>
-            </form>
+            <!-- الوسط: صورة التاجر -->
+            <div class="bm-center-vendor">
+              <span id="vendorArchetypeBadge" class="trial-badge">شخصية البائع</span>
+              <img id="vendorPhoto" src="" alt="صورة التاجر" class="bm-vendor-photo" />
+              <h3 id="vendorName" style="margin:2px 0;font-size:1rem;color:#f0c855;">اسم التاجر</h3>
+              <p id="vendorBio" style="margin:0;font-size:0.8rem;line-height:1.5;color:#cfc4b0;"></p>
+              <div class="bm-mini-actions">
+                <button id="btnStageSwitchVendor" type="button" class="btn-med-ghost" style="padding:6px 10px;font-size:12px;">تبديل التاجر</button>
+                <button id="btnExitVendorFocus" type="button" class="btn-med-ghost" style="padding:6px 10px;font-size:12px;">خروج</button>
+              </div>
+            </div>
+
+            <!-- يسار صورة التاجر: حقيبة التاجر -->
+            <div class="bm-bag-panel">
+              <div>
+                <h3 style="margin:0;color:#63b3ed;">حقيبة التاجر</h3>
+                <p class="hint" style="margin:4px 0 0;">البضائع غير القانونية المتاحة وما استلمه التاجر</p>
+                <div id="vendorBagItems" class="bm-bag-items"></div>
+              </div>
+              <div id="vendorBagSummary" class="hint">اضغط على أي غرض للتفاوض أو السؤال عنه في الشات.</div>
+            </div>
           </div>
 
           <!-- ميني-جيم القفل المتحرك عند محاولة البائع السارق خطف الغرض -->
           <div id="bmTheftMinigame" class="bm-theft-lock hidden">
-            <strong style="color:#ff9c98;font-size:1.05rem;">⚠️ البائع يحاول خطف الغرض! أوقف مؤشر القفل المتحرك داخل المنطقة الخضراء!</strong>
+            <strong style="color:#ff9c98;font-size:1.05rem;">⚠️ التاجر يحاول خطف الغرض! أوقف مؤشر القفل المتحرك داخل المنطقة الخضراء!</strong>
             <div class="bm-lock-track">
               <div id="bmLockZone" class="bm-lock-zone" style="left:39%;"></div>
               <div id="bmLockCursor" class="bm-lock-cursor" style="left:0%;"></div>
@@ -1249,29 +1296,18 @@
             <div id="bmLockResult" style="margin-top:10px;font-size:0.95rem;"></div>
           </div>
 
-          <!-- حقيبتك على اليمين وحقيبة البائع على اليسار -->
-          <div class="bm-bags-grid">
-            <!-- الجهة اليمنى: حقيبتك -->
-            <div class="bm-bag-panel">
-              <div>
-                <h3 style="margin:0;color:#f0c855;">حقيبتك</h3>
-                <p class="hint" style="margin:4px 0 0;">اختر غرضاً من حقيبتك لتفعيل زر التسليم</p>
-                <div id="playerBagItems" class="bm-bag-items"></div>
-              </div>
-              <div>
-                <button id="btnDeliverItem" type="button" class="btn btn-gold bm-deliver-btn" disabled>تسليم</button>
-              </div>
-            </div>
-
-            <!-- الجهة اليسرى: حقيبة البائع -->
-            <div class="bm-bag-panel">
-              <div>
-                <h3 style="margin:0;color:#63b3ed;">حقيبة البائع</h3>
-                <p class="hint" style="margin:4px 0 0;">البضائع غير القانونية المتاحة والغنائم التي استلمها البائع</p>
-                <div id="vendorBagItems" class="bm-bag-items"></div>
-              </div>
-              <div id="vendorBagSummary" class="hint">اختر أي غرض من حقيبة البائع للسؤال عنه أو التفاوض بشأنه في الدردشة.</div>
-            </div>
+          <!-- تحت صورة التاجر مباشرة: الشات المفتوح غير المحدود -->
+          <div class="bm-chat-box">
+            <div id="bmChatMessages" class="bm-chat-messages"></div>
+            <form id="bmChatForm" class="bm-chat-form">
+              <input
+                id="bmChatInput"
+                type="text"
+                placeholder="اكتب أي شيء هنا... التاجر سيتحاور معك في المونشاين، الدخان، الرصاص، أو أي موضوع"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-gold">إرسال</button>
+            </form>
           </div>
         </div>
       </section>
@@ -1489,6 +1525,7 @@
 
       function switchSection(targetKey) {
         if (!sections[targetKey]) return;
+        document.body.classList.remove("vendor-focus-mode");
         Object.keys(sections).forEach((k) => {
           sections[k].el.classList.toggle("hidden", k !== targetKey);
         });
@@ -1523,7 +1560,7 @@
     })();
 
     // =========================================================================
-    // 2. نظام البائع الغير القانوني (محادثة غير محدودة + 15 غرضاً + حقيبتان + قفل متحرك)
+    // 2. نظام البائع الغير القانوني (محادثة مفتوحة على أي شيء + 15 غرضاً + تخطيط يمين/وسط/يسار/تحت)
     // =========================================================================
     (function () {
       const BM_ITEMS = [
@@ -1549,48 +1586,51 @@
           archetype: "normal",
           label: "بائع عادي",
           name: "أدريان كول — تاجر السوق الخلفية",
-          photo: "/vendors/image_33820b.png",
+          photo: "https://cdn.discordapp.com/attachments/1462568880839852277/1578659088043343922/uxgypjdkytp81.png?ex=6b150058&is=6b13aed8&hm=897bbaa4bf14386f62d0eb5fa8e70ce23522bf0a0a5320e574356be89847b8fa&",
           bio: "تاجر مباشر يقدّر قيمة السلع ويعرض أسعاراً واضحة للصفقات."
         },
         {
           archetype: "miser",
           label: "بائع بخيل",
           name: "كلارنس ويت — شحيح الجيب",
-          photo: "/vendors/image_337f07.jpg",
+          photo: "https://cdn.discordapp.com/attachments/1462568880839852277/1578658963568861295/xd7hrwa2TtAYPs4j4ggCDd-1024-80.png?ex=6b15003a&is=6b13aeba&hm=8103a33dc83c32de79f5610f623df499c2c08ec8460971633612428c720dd27b&",
           bio: "يمسك على قرشه بقوة، يرفض بعض الأغراض ويبخس في الأسعار."
         },
         {
           archetype: "thief",
           label: "بائع سارق",
           name: "كولتون كيد — خاطف الظلال",
-          photo: "/vendors/image_336c5d.jpg",
+          photo: "https://cdn.discordapp.com/attachments/1462568880839852277/1578658818538213536/latest.png?ex=6b150018&is=6b13ae98&hm=e3d1e12daae1709e7fc35501191b5afac2abf2225dc381852ecd2130cad2d7f0&",
           bio: "يحاول خطف غرضك فور تسليمه؛ أوقف مؤشر القفل المتحرك داخل المنطقة الخضراء!"
         },
         {
           archetype: "fool",
           label: "بائع غبي",
           name: "بوبو تود — ساذج الحدود",
-          photo: "/vendors/image_337ea8.jpg",
+          photo: "https://cdn.discordapp.com/attachments/1462568880839852277/1578658770580545596/latest.png?ex=6b15000c&is=6b13ae8c&hm=0f1c267e73c55215148931b718d9d03d4d0434996fa033451f0f0ba8855af9dd&",
           bio: "سهل النصب عليه ويقبل بأي غرض تسلّمه له."
         },
         {
           archetype: "normal",
           label: "بائع عادي",
           name: "هوراس بيل — وسيط المرافئ",
-          photo: "/vendors/image_338229.png",
+          photo: "https://cdn.discordapp.com/attachments/1462568880839852277/1578658643878875226/what-is-your-favorite-unique-npc-that-contributes-nothing-v0-3tnas20pa7ga1.png?ex=6b14ffee&is=6b13ae6e&hm=c5831eb12b901a0f8928eb34132b7aaedc104ddeaee87252f3f1625f76fb1d68&",
           bio: "يتداول في البضائع المهربة بهدوء ومباشرة."
         },
         {
           archetype: "miser",
           label: "بائع بخيل",
           name: "إبنيزر فينش — حارس الدراهم",
-          photo: "/vendors/image_3381eb.jpg",
+          photo: "https://media.discordapp.net/attachments/1462568880839852277/1578658604096168037/latest.png?ex=6b14ffe5&is=6b13ae65&hm=48a2a6cfefa9bd01106c21120fabd1f9568ac08d67fff1c92836f0b912bb5637&format=webp&quality=lossless&width=768&height=713",
           bio: "يرفض السلع ذات الكلفة العالية ويحاول تقليل الدفع لأقصى حد."
         }
       ];
 
       const startBtn = document.getElementById("btnStartVendorChat");
       const switchBtn = document.getElementById("btnSwitchVendor");
+      const stageSwitchBtn = document.getElementById("btnStageSwitchVendor");
+      const exitFocusBtn = document.getElementById("btnExitVendorFocus");
+
       const stageEl = document.getElementById("vendorStage");
       const photoEl = document.getElementById("vendorPhoto");
       const badgeEl = document.getElementById("vendorArchetypeBadge");
@@ -1644,7 +1684,7 @@
       function renderBags() {
         playerBagEl.innerHTML = "";
         if (!playerBag.length) {
-          playerBagEl.innerHTML = `<span class="hint">حقيبتك فارغة.</span>`;
+          playerBagEl.innerHTML = `<span class="hint">حقيبتي فارغة.</span>`;
         } else {
           playerBag.forEach((it) => {
             const b = document.createElement("button");
@@ -1667,37 +1707,130 @@
           b.className = "bm-item-btn";
           b.textContent = `${it.name} (${it.qty}) — $${it.price}`;
           b.onclick = () => {
-            addMsg("player", `وش وضع "${it.name}" وبكم تحسبه؟`);
-            setTimeout(() => addMsg("vendor", replyFor(it.name, it)), 180);
+            const ask = `كم سعر ${it.name}؟`;
+            addMsg("player", ask);
+            setTimeout(() => addMsg("vendor", replyFor(ask, it)), 180);
           };
           vendorBagEl.appendChild(b);
         });
 
-        summaryEl.textContent = `رصيدك: $${cash} | عدد الأصناف غير القانونية في السوق: ${BM_ITEMS.length}`;
+        summaryEl.textContent = `رصيدك: $${cash} | عدد الأصناف غير القانونية: ${BM_ITEMS.length}`;
       }
 
+      function pickOne(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      // محرك حوار حيّ وتفاعلي يجاوب على أي شيء يكتبه اللاعب بدون صيغة جامدة
       function replyFor(text, item = null) {
-        const t = text.toLowerCase();
-        let hint = "";
-        if (t.includes("مونشاين") || t.includes("moonshine")) {
-          hint = "المونشاين المقطّر يمشي كويس بس لازم تخفيه عن أعين المأمور. ";
-        } else if (t.includes("دخان") || t.includes("tobacco")) {
-          hint = "الدخان المهرب مرغوب والزبائن تسأل عنه دايم. ";
-        } else if (t.includes("رصاص") || t.includes("ذخيرة") || t.includes("ammo")) {
-          hint = "الرصاص المهرب ينفع وقت المواجهات والسطو. ";
+        const clean = text.trim();
+        const lower = clean.toLowerCase();
+
+        if (item) {
+          if (currentVendor.archetype === "miser" && !item.miserOk) {
+            return pickOne([
+              `${item.name} سعره يقص الظهر، ما يسوى عندي ولا نصف القيمة.`,
+              `لا يا صاحبي، ${item.name} مصاريفه كثيرة وما يجيب مكسب يسوى.`
+            ]);
+          }
+          if (currentVendor.archetype === "fool") {
+            return pickOne([
+              `أوه! ${item.name} هذا شكله أسطوري! خذه أو أعطني أي شيء معك وأنا راضي!`,
+              `ما أدري كم يسوى بالضبط بس شكله غالي مرة... اتفق معي بأي كلام!`
+            ]);
+          }
+          if (currentVendor.archetype === "thief") {
+            return pickOne([
+              `قرب ${item.name} مني شوي... خلني أتأكد منه قبل ما يطير من يدك!`,
+              `عيوني على ${item.name}، سلّمني إياه من حقيبتك وخلنا نشوف من الأسرع.`
+            ]);
+          }
+          return pickOne([
+            `${item.name} متوفر عندي بحدود $${item.price}، تبي تشتري ولا معك بضاعة تبي تسلّمها؟`,
+            `بخصوص ${item.name}، السعر يدور حول $${item.price} حسب الجدية في الصفقة.`
+          ]);
         }
 
+        // تحايا وأسئلة عامة
+        if (/^(السلام|مرحبا|هلا|اهلا|أهلا|سلام)/.test(lower)) {
+          if (currentVendor.archetype === "miser") {
+            return "وعليكم السلام، اختصر الكلام ولا تطوّل عشان الوقت بفلوس.";
+          }
+          if (currentVendor.archetype === "thief") {
+            return "حياك الله... أيديك على جيبك وحقيبتك، السوق هنا ما فيه أمان.";
+          }
+          if (currentVendor.archetype === "fool") {
+            return "أهلاً وسهلاً! يا مرحبا ألف... نسيت وش كنت بقول بس كمل كلامك!";
+          }
+          return "أهلاً بك، حياك في الركن الخفي. وش اللي جايبك اليوم؟";
+        }
+
+        if (lower.includes("مونشاين") || lower.includes("moonshine")) {
+          if (currentVendor.archetype === "miser") {
+            return "المونشاين ثقيل على الجيب ومخاطره عالية، لا تفكر تطلب فيه سعر فلكي.";
+          }
+          if (currentVendor.archetype === "fool") {
+            return "المونشاين هذا عصير عنب مطوّر صح؟ أنا أحب أي شيء يلمع داخل القارورة!";
+          }
+          return "المونشاين المقطّر يمشي بسرعة عند أهل السهر، أهم شيء ما يشمّه المأمور.";
+        }
+
+        if (lower.includes("دخان") || lower.includes("tobacco") || lower.includes("سيجار")) {
+          if (currentVendor.archetype === "miser") {
+            return "الدخان موجود بكثرة، يعني السعر لازم يكون نازل وما فيه زيادة.";
+          }
+          if (currentVendor.archetype === "fool") {
+            return "الدخان يطلع دخان! منطق سليم مية بالمية، أنا موافق!";
+          }
+          return "الدخان المهرب من أكثر الأشياء المطلوبة، سواء للتجارة أو للتحميل السريع.";
+        }
+
+        if (lower.includes("رصاص") || lower.includes("ذخيرة") || lower.includes("ammo") || lower.includes("سلاح") || lower.includes("بارود")) {
+          if (currentVendor.archetype === "miser") {
+            return "الرصاص والبارود غالين على الفاضي، خلنا في المعقول ولا ترفع السقف.";
+          }
+          if (currentVendor.archetype === "fool") {
+            return "الرصاص يطير بسرعة لما تضغط الزناد... صح؟ أكيد صح!";
+          }
+          return "الذخيرة والبارود والقطع الممنوعة تلزمك وقت الشدائد، تبي منها شيء ولا معك منها في حقيبتك؟";
+        }
+
+        if (lower.includes("سرق") || lower.includes("نصب") || lower.includes("قفل") || lower.includes("بكم") || lower.includes("سعر")) {
+          if (currentVendor.archetype === "thief") {
+            return "السرقة فن وسرعة؛ جرّب تسلّم غرض من حقيبتك وبتشوف القفل المتحرك شغال.";
+          }
+          if (currentVendor.archetype === "fool") {
+            return "أنا ما أنصب على أحد... بالعكس، الناس تنصب علي وأنا أضحك وأوافق!";
+          }
+          if (currentVendor.archetype === "miser") {
+            return "الأسعار عندي ناشفة، لو تبي أرخص شيء لازم تفاوضني من قلبك.";
+          }
+          return "نتفاهم في السعر حسب الغرض وحالته، قل لي وش في بالك بالضبط.";
+        }
+
+        // رد تفاعلي مفتوح على أي عبارة أخرى يكتبها اللاعب
         if (currentVendor.archetype === "miser") {
-          if (item && !item.miserOk) return `لا لا، "${item.name}" مكلف علي وما يجيب حقه! شف غيره.`;
-          return `${hint}اسمع، لا تطمع معي بالأسعار؛ أنا أحسب القرش حساب والجيوب مقفلة.`;
+          return pickOne([
+            `طيب وبعدين؟ كلامك عن "${clean}" ما يدخل قرش زيادة في جيبي.`,
+            `اممم... "${clean}"، خلنا ندخل في المفيد ولا نضيع وقت على الفاضي.`
+          ]);
         }
         if (currentVendor.archetype === "thief") {
-          return `${hint}هاته قدامي خلني أشوفه... عيني على غرضك من يوم دخلت، ولو تسلّمه بشغّل القفل المتحرك!`;
+          return pickOne([
+            `حلو كلامك... بس عيني على اللي في حقيبتك أكثر من "${clean}".`,
+            `ماشي معك في "${clean}"، بس لو مديت يدك بغرض للتسليم خلك منتبه للقفل!`
+          ]);
         }
         if (currentVendor.archetype === "fool") {
-          return `${hint}إيه صح كلامك 100%! أنا أوافق على أي شيء تقوله، سلّمني أي غرض من حقيبتك وأنا أصدّقك!`;
+          return pickOne([
+            `والله إنك صادق في "${clean}"! حتى لو ما فهمت كل كلمة بس أنا معك!`,
+            `يا سلام عليك! "${clean}" كلام كبير، عطني أي غرض من حقيبتك وأنا أصدّقك!`
+          ]);
         }
-        return `${hint}سمعتك تقول "${text}". نتفاهم على أي غرض تبيه أو تسلّمه من حقيبتك، خذ راحتك بالكلام.`;
+        return pickOne([
+          `فهمت قصدك بخصوص "${clean}"، تبي نكمل كلام ولا ناوي تسلّم غرض من حقيبتك؟`,
+          `تمام، بخصوص "${clean}" أنا متابع معك؛ وش الخطوة الجاية؟`
+        ]);
       }
 
       function openSession() {
@@ -1708,6 +1841,8 @@
         nameEl.textContent = currentVendor.name;
         bioEl.textContent = currentVendor.bio;
 
+        // إخفاء كل ما فوق صورة التاجر والتركيز على التاجر وحقيبتيه والشات
+        document.body.classList.add("vendor-focus-mode");
         stageEl.classList.remove("hidden");
         stageEl.style.display = "flex";
         theftBox.classList.add("hidden");
@@ -1757,12 +1892,12 @@
           vendorBag.push({ ...item, qty: 1 });
           lockResult.style.color = "#8ce8bf";
           lockResult.textContent = `أوقفت القفل المتحرك بنجاح! منعت السرقة وحصلت على $${pay}.`;
-          addMsg("vendor", `أوقفت القفل قبل أخطف "${item.name}"! خذ $${pay} وخلنا نكمل.`);
+          addMsg("vendor", `أوقفت القفل قبل أخطف ${item.name}! خذ $${pay} وخلنا نكمل.`);
         } else {
           vendorBag.push({ ...item, qty: 1 });
           lockResult.style.color = "#ff8b84";
-          lockResult.textContent = `تأخرت! البائع خطف "${item.name}".`;
-          addMsg("vendor", `هاها! خطفت "${item.name}" والقفل انقفل عليك!`);
+          lockResult.textContent = `تأخرت! التاجر خطف ${item.name}.`;
+          addMsg("vendor", `هاها! خطفت ${item.name} والقفل انقفل عليك!`);
         }
         renderBags();
         setTimeout(() => theftBox.classList.add("hidden"), 1600);
@@ -1781,7 +1916,7 @@
         }
         syncDeliverBtn();
         renderBags();
-        addMsg("player", `سلّمتك: ${chosen.name}`);
+        addMsg("player", `سلّمتك ${chosen.name}`);
 
         if (currentVendor.archetype === "thief") {
           addMsg("vendor", `هاته بسرعة! (يحاول خطف ${chosen.name} — أوقف القفل المتحرك!)`);
@@ -1793,7 +1928,7 @@
           cash += scam;
           vendorBag.push(chosen);
           renderBags();
-          addMsg("vendor", `يا سلام! "${chosen.name}" كأنه كنز! خذ $${scam} وأنا مبسوط!`);
+          addMsg("vendor", `يا سلام! ${chosen.name} كأنه كنز! خذ $${scam} وأنا مبسوط!`);
           return;
         }
         if (currentVendor.archetype === "miser") {
@@ -1802,7 +1937,7 @@
             if (back) back.qty += 1;
             else playerBag.push(chosen);
             renderBags();
-            addMsg("vendor", `أرفض "${chosen.name}"! رجّعه لحقيبتك، ما أدفع فيه شيء.`);
+            addMsg("vendor", `أرفض ${chosen.name}! رجّعه لحقيبتك، ما أدفع فيه شيء.`);
             return;
           }
           const lowPay = Math.max(25, Math.round(chosen.price * 0.55));
@@ -1816,7 +1951,7 @@
         cash += chosen.price;
         vendorBag.push(chosen);
         renderBags();
-        addMsg("vendor", `استلمت "${chosen.name}" وهذي $${chosen.price}. وش تحب نتكلم فيه بعد؟`);
+        addMsg("vendor", `استلمت ${chosen.name} وهذي $${chosen.price}. وش تحب نتكلم فيه بعد؟`);
       });
 
       chatFormEl.addEventListener("submit", (e) => {
@@ -1833,11 +1968,23 @@
         openSession();
       });
 
-      switchBtn.addEventListener("click", (e) => {
+      const cycleVendor = (e) => {
         e.preventDefault();
         idx = (idx + 1) % BM_VENDORS.length;
         openSession();
-      });
+      };
+
+      switchBtn.addEventListener("click", cycleVendor);
+      if (stageSwitchBtn) stageSwitchBtn.addEventListener("click", cycleVendor);
+
+      if (exitFocusBtn) {
+        exitFocusBtn.addEventListener("click", () => {
+          stopLock();
+          document.body.classList.remove("vendor-focus-mode");
+          stageEl.classList.add("hidden");
+          stageEl.style.display = "none";
+        });
+      }
     })();
 
     // =========================================================================
