@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <style>
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Cairo', sans-serif;
@@ -890,7 +890,7 @@
                   <rect id="zone-left_arm" class="human-zone" data-part="left_arm" x="34" y="68" width="22" height="88" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
                   <rect id="zone-right_arm" class="human-zone" data-part="right_arm" x="124" y="68" width="22" height="88" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
                   <rect id="zone-left_leg" class="human-zone" data-part="left_leg" x="64" y="184" width="23" height="118" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
-                  <rect id="zone-right_leg" class="human-zone" data-part="right_leg" x="93" y="184" width="23" height="118" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
+                  <rect id="zone-right_leg" class="human-zone" data-part="right_leg" x="93" y="184" width="23" height="118" rx="10" stroke="#cbd5e0" stroke-width="2" fill="#4a5568" />
                 </svg>
                 <span style="font-size:11px;color:#a0aec0;">أحمر = إصابة نشطة | أخضر = تم العلاج</span>
               </div>
@@ -1366,7 +1366,6 @@
           details: document.getElementById("rep-details").value.trim(),
           createdAt: new Date().toLocaleString("ar-EG")
         });
-        refreshProfileUI();
         reportForm.reset();
         refreshProfileUI();
         repSubmitMsg.className = "mini-feedback ok-text";
@@ -1766,7 +1765,6 @@
         let selectedNode = null;
         let draggingNode = null;
 
-        // توزيع الدوائر عشوائياً داخل اللوحة
         const initialCoords = nodeCount === 6
           ? [
               { x: 24, y: 34 }, { x: 64, y: 20 }, { x: 75, y: 55 },
@@ -1778,7 +1776,6 @@
             ];
 
         const nodes = initialCoords.map((pt, i) => ({ id: i, x: pt.x, y: pt.y }));
-        // حبال ابتدائية متشابكة تماماً مثل الصورة
         const edges = nodeCount === 6
           ? [[0, 3], [1, 2], [2, 5], [4, 5]]
           : [[0, 3], [1, 2], [2, 4]];
@@ -1808,10 +1805,6 @@
         const fbEl = document.getElementById("rope-fb");
         const confirmBtn = document.getElementById("rope-confirm-btn");
         const resetBtn = document.getElementById("rope-reset-btn");
-
-        function edgeExists(a, b) {
-          return edges.some(([u, v]) => (u === a && v === b) || (u === b && v === a));
-        }
 
         function toggleEdge(a, b) {
           if (a === b) return;
@@ -2870,32 +2863,30 @@
         try { await fetch("/api/heists/trial/next-step", { method: "POST", headers: { "Content-Type": "application/json" } }); } catch (_) {}
       });
 
-(function () {
-    const passSection = document.getElementById("wtp-pass-section");
-    const mainContainer = document.querySelector(".wf-container");
-    if (passSection && mainContainer && passSection.parentElement !== mainContainer) {
-      mainContainer.appendChild(passSection);
-    }
+      finishBtn.addEventListener("click", () => {
+        if (!activeRun) return;
+        renderStatus(`تم إنهاء تجربة "${activeRun.heistName}" بنجاح.`);
+        activeRun = null;
+        setTimeout(() => renderStatus("الحالة: بانتظار بدء التجربة"), 400);
+      });
+    })();
 
-    const dropdown = document.getElementById("wf-dropdown-menu");
-    const labelEl = document.getElementById("wf-current-section-label");
-
-    if (dropdown && !dropdown.querySelector('[data-nav="winterfell_pass"]')) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "wf-drop-item";
-      btn.dataset.nav = "winterfell_pass";
-      btn.innerHTML = "<span>وينترفيل باس</span><span>🎟️</span>";
-      const healthItem = dropdown.querySelector('[data-nav="health"]');
-      if (healthItem) {
-        dropdown.insertBefore(btn, healthItem);
-      } else {
-        dropdown.appendChild(btn);
+    // =========================================================================
+    // 5. نظام وينترفيل باس (Winterfell Pass - 30 Tier)
+    // =========================================================================
+    (function () {
+      const passSection = document.getElementById("wtp-pass-section");
+      const mainContainer = document.querySelector(".wf-container");
+      if (passSection && mainContainer && passSection.parentElement !== mainContainer) {
+        mainContainer.appendChild(passSection);
       }
 
-      btn.addEventListener("click", () => {
+      const dropdown = document.getElementById("wf-dropdown-menu");
+      const labelEl = document.getElementById("wf-current-section-label");
+
+      function activatePassSection() {
         document.querySelectorAll("#wf-dropdown-menu .wf-drop-item").forEach((el) => {
-          el.classList.toggle("active", el === btn);
+          el.classList.toggle("active", el.dataset.nav === "winterfell_pass");
         });
         document.querySelectorAll(".view-section").forEach((sec) => {
           sec.classList.toggle("hidden", sec.id !== "wtp-pass-section");
@@ -2903,126 +2894,157 @@
         if (labelEl) {
           labelEl.textContent = "القسم الحالي: وينترفيل باس (30 Tier)";
         }
-        dropdown.classList.remove("open");
-      });
+        if (dropdown) dropdown.classList.remove("open");
+      }
 
-      document.querySelectorAll('#wf-dropdown-menu .wf-drop-item:not([data-nav="winterfell_pass"])').forEach((otherBtn) => {
-        otherBtn.addEventListener("click", () => {
-          if (passSection) passSection.classList.add("hidden");
-          btn.classList.remove("active");
+      if (dropdown && !dropdown.querySelector('[data-nav="winterfell_pass"]')) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "wf-drop-item";
+        btn.dataset.nav = "winterfell_pass";
+        btn.innerHTML = "<span>وينترفيل باس</span><span>🎟️</span>";
+        const healthItem = dropdown.querySelector('[data-nav="health"]');
+        if (healthItem) {
+          dropdown.insertBefore(btn, healthItem);
+        } else {
+          dropdown.appendChild(btn);
+        }
+
+        btn.addEventListener("click", activatePassSection);
+
+        document.querySelectorAll('#wf-dropdown-menu .wf-drop-item:not([data-nav="winterfell_pass"])').forEach((otherBtn) => {
+          otherBtn.addEventListener("click", () => {
+            if (passSection) passSection.classList.add("hidden");
+            btn.classList.remove("active");
+          });
         });
-      });
-    }
+      }
 
-    const TOTAL_TIERS = 30;
-    const XP_PER_TIER = 250;
-    const REWARD_ITEMS = [
-      { icon: "🎟️", name: "تذكرة مالية (100 كريديت)", desc: "تذكرة نقدية من خزينة السيرفر", free: true },
-      { icon: "✨", name: "نقاط خبرة إضافية", desc: "دعم نقاط الخبرة المكتسبة", free: false },
-      { icon: "🔫", name: "سلاح حصري — ريفرلفر وينترفيل", desc: "سلاح بنقش خاص بصبغة السيرفر", free: false },
-      { icon: "💰", name: "زيادة في الرصيد المالي", desc: "المبلغ يحدده فريق الإدارة العليا", free: true },
-      { icon: "🔥", name: "وصفة تصنيع الطلق الناري", desc: "لإنتاج ذخيرة مخصصة في السيرفر", free: false },
-      { icon: "🎟️", name: "تذكرة مالية (300 كريديت)", desc: "الإدارة تحدد وأنت تختار", free: false },
-      { icon: "🐎", name: "تذكرة حصان مميز", desc: "الإدارة تحدد الأنواع وأنت تختار", free: false },
-      { icon: "💵", name: "زيادة في الرصيد المالي", desc: "مكافأة مالية تحددها الإدارة العليا", free: true },
-      { icon: "🧨", name: "وصفة ذخيرة متفجرة / خاصة", desc: "تصنيع طلقات مخصصة للعمليات", free: false },
-      { icon: "🎟️", name: "تذكرة مالية (500 كريديت)", desc: "تذكرة كريديت ضمن الخيارات المتاحة", free: false },
-      { icon: "🏠", name: "إمكانية فتح منزل أو حانة", desc: "لإدارة مشاريعك الخاصة داخل السيرفر", free: false },
-      { icon: "✨", name: "نقاط خبرة إضافية", desc: "إضافة XP للتقدم في المستويات", free: true },
-      { icon: "🏪", name: "متجر أسلحة شخصي", desc: "لبيع وشراء الأسلحة داخل السيرفر", free: false },
-      { icon: "🎟️", name: "تذكرة مالية (1,000 كريديت)", desc: "تذكرة كريديت عالية الفئة", free: false },
-      { icon: "🗺️", name: "ملكية أرض في وينترفيل", desc: "للاستثمار أو البناء عليها", free: true }
-    ];
-
-    const tiers = Array.from({ length: TOTAL_TIERS }, (_, idx) => {
-      const tier = idx + 1;
-      if (tier === TOTAL_TIERS) {
-        return {
-          tier,
-          icon: "👑",
-          name: "تذكرة Winterfell Pass القادم مجاناً + مكافأة كبرى",
-          desc: "الجائزة الختامية للمستوى الثلاثين في وينترفيل باس",
-          free: false,
-          requiredXp: tier * XP_PER_TIER
+      if (typeof window.wfSwitchSection === "function") {
+        const prevSwitch = window.wfSwitchSection;
+        window.wfSwitchSection = function (targetKey) {
+          if (targetKey === "winterfell_pass") {
+            activatePassSection();
+            return;
+          }
+          if (passSection) passSection.classList.add("hidden");
+          const passNavBtn = document.querySelector('#wf-dropdown-menu .wf-drop-item[data-nav="winterfell_pass"]');
+          if (passNavBtn) passNavBtn.classList.remove("active");
+          prevSwitch(targetKey);
         };
       }
-      const tpl = REWARD_ITEMS[idx % REWARD_ITEMS.length];
-      return {
-        tier,
-        icon: tpl.icon,
-        name: tpl.name,
-        desc: tpl.desc,
-        free: tpl.free,
-        requiredXp: tier * XP_PER_TIER
-      };
-    });
 
-    const tiersContainer = document.getElementById("wtp-tiers-container");
-    const tierLabel = document.getElementById("wtp-tier-label");
-    const xpLabel = document.getElementById("wtp-xp-label");
-    const xpBar = document.getElementById("wtp-xp-bar");
-    const buyBtn = document.getElementById("wtp-buy-btn");
-    const buyState = document.getElementById("wtp-buy-state");
+      const TOTAL_TIERS = 30;
+      const XP_PER_TIER = 250;
+      const REWARD_ITEMS = [
+        { icon: "🎟️", name: "تذكرة مالية (100 كريديت)", desc: "تذكرة نقدية من خزينة السيرفر", free: true },
+        { icon: "✨", name: "نقاط خبرة إضافية", desc: "دعم نقاط الخبرة المكتسبة", free: false },
+        { icon: "🔫", name: "سلاح حصري — ريفرلفر وينترفيل", desc: "سلاح بنقش خاص بصبغة السيرفر", free: false },
+        { icon: "💰", name: "زيادة في الرصيد المالي", desc: "المبلغ يحدده فريق الإدارة العليا", free: true },
+        { icon: "🔥", name: "وصفة تصنيع الطلق الناري", desc: "لإنتاج ذخيرة مخصصة في السيرفر", free: false },
+        { icon: "🎟️", name: "تذكرة مالية (300 كريديت)", desc: "الإدارة تحدد وأنت تختار", free: false },
+        { icon: "🐎", name: "تذكرة حصان مميز", desc: "الإدارة تحدد الأنواع وأنت تختار", free: false },
+        { icon: "💵", name: "زيادة في الرصيد المالي", desc: "مكافأة مالية تحددها الإدارة العليا", free: true },
+        { icon: "🧨", name: "وصفة ذخيرة متفجرة / خاصة", desc: "تصنيع طلقات مخصصة للعمليات", free: false },
+        { icon: "🎟️", name: "تذكرة مالية (500 كريديت)", desc: "تذكرة كريديت ضمن الخيارات المتاحة", free: false },
+        { icon: "🏠", name: "إمكانية فتح منزل أو حانة", desc: "لإدارة مشاريعك الخاصة داخل السيرفر", free: false },
+        { icon: "✨", name: "نقاط خبرة إضافية", desc: "إضافة XP للتقدم في المستويات", free: true },
+        { icon: "🏪", name: "متجر أسلحة شخصي", desc: "لبيع وشراء الأسلحة داخل السيرفر", free: false },
+        { icon: "🎟️", name: "تذكرة مالية (1,000 كريديت)", desc: "تذكرة كريديت عالية الفئة", free: false },
+        { icon: "🗺️", name: "ملكية أرض في وينترفيل", desc: "للاستثمار أو البناء عليها", free: true }
+      ];
 
-    let taskXp = 0;
-    let visualBuySelected = false;
+      const tiers = Array.from({ length: TOTAL_TIERS }, (_, idx) => {
+        const tier = idx + 1;
+        if (tier === TOTAL_TIERS) {
+          return {
+            tier,
+            icon: "👑",
+            name: "تذكرة Winterfell Pass القادم مجاناً + مكافأة كبرى",
+            desc: "الجائزة الختامية للمستوى الثلاثين في وينترفيل باس",
+            free: false,
+            requiredXp: tier * XP_PER_TIER
+          };
+        }
+        const tpl = REWARD_ITEMS[idx % REWARD_ITEMS.length];
+        return {
+          tier,
+          icon: tpl.icon,
+          name: tpl.name,
+          desc: tpl.desc,
+          free: tpl.free,
+          requiredXp: tier * XP_PER_TIER
+        };
+      });
 
-    function renderWinterfellPass() {
-      if (!tiersContainer) return;
-      const unlockedCount = tiers.filter((t) => taskXp >= t.requiredXp).length;
-      const currentTier = Math.min(TOTAL_TIERS, unlockedCount + 1);
-      const pct = Math.min(100, Math.round((taskXp / (TOTAL_TIERS * XP_PER_TIER)) * 100));
+      const tiersContainer = document.getElementById("wtp-tiers-container");
+      const tierLabel = document.getElementById("wtp-tier-label");
+      const xpLabel = document.getElementById("wtp-xp-label");
+      const xpBar = document.getElementById("wtp-xp-bar");
+      const buyBtn = document.getElementById("wtp-buy-btn");
+      const buyState = document.getElementById("wtp-buy-state");
 
-      if (tierLabel) tierLabel.textContent = `Tier ${currentTier} / ${TOTAL_TIERS}`;
-      if (xpLabel) xpLabel.textContent = `${taskXp} XP`;
-      if (xpBar) xpBar.style.width = `${pct}%`;
+      let taskXp = 0;
+      let visualBuySelected = false;
 
-      if (buyBtn && buyState) {
-        buyBtn.textContent = visualBuySelected
-          ? "تم تحديد الشراء ($15) — معاينة فقط"
-          : "شراء Winterfell Pass ($15)";
-        buyState.textContent = visualBuySelected
-          ? "وضع معاينة شكلية فقط (لم يتم تفعيل الدفع الحقيقي)"
-          : "النسخة المجانية متاحة • الشراء حالياً مظهر فقط";
+      function renderWinterfellPass() {
+        if (!tiersContainer) return;
+        const unlockedCount = tiers.filter((t) => taskXp >= t.requiredXp).length;
+        const currentTier = Math.min(TOTAL_TIERS, unlockedCount + 1);
+        const pct = Math.min(100, Math.round((taskXp / (TOTAL_TIERS * XP_PER_TIER)) * 100));
+
+        if (tierLabel) tierLabel.textContent = `Tier ${currentTier} / ${TOTAL_TIERS}`;
+        if (xpLabel) xpLabel.textContent = `${taskXp} XP`;
+        if (xpBar) xpBar.style.width = `${pct}%`;
+
+        if (buyBtn && buyState) {
+          buyBtn.textContent = visualBuySelected
+            ? "تم تحديد الشراء ($15) — معاينة فقط"
+            : "شراء Winterfell Pass ($15)";
+          buyState.textContent = visualBuySelected
+            ? "وضع معاينة شكلية فقط (لم يتم تفعيل الدفع الحقيقي)"
+            : "النسخة المجانية متاحة • الشراء حالياً مظهر فقط";
+        }
+
+        tiersContainer.innerHTML = tiers
+          .map((item) => {
+            const unlocked = taskXp >= item.requiredXp;
+            return `
+              <div class="wtp-card ${unlocked ? "unlocked" : ""}">
+                <div>
+                  <div class="wtp-card-head">
+                    <span>TIER ${item.tier}</span>
+                    <span>${item.icon}</span>
+                  </div>
+                  <div class="wtp-card-name">${item.name}</div>
+                  <div class="wtp-card-desc">${item.desc}</div>
+                </div>
+                <div class="wtp-card-foot">
+                  <span>${item.requiredXp} XP • ${item.free ? "مجاني" : "Pass ($15)"}</span>
+                  <span style="color:${unlocked ? "#68d391" : "#a0aec0"};font-weight:800;">
+                    ${unlocked ? "مفتوح" : "مقفل"}
+                  </span>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
       }
 
-      tiersContainer.innerHTML = tiers
-        .map((item) => {
-          const unlocked = taskXp >= item.requiredXp;
-          return `
-            <div class="wtp-card ${unlocked ? "unlocked" : ""}">
-              <div>
-                <div class="wtp-card-head">
-                  <span>TIER ${item.tier}</span>
-                  <span>${item.icon}</span>
-                </div>
-                <div class="wtp-card-name">${item.name}</div>
-                <div class="wtp-card-desc">${item.desc}</div>
-              </div>
-              <div class="wtp-card-foot">
-                <span>${item.requiredXp} XP • ${item.free ? "مجاني" : "Pass ($15)"}</span>
-                <span style="color:${unlocked ? "#68d391" : "#a0aec0"};font-weight:800;">
-                  ${unlocked ? "مفتوح" : "مقفل"}
-                </span>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
+      if (buyBtn) {
+        buyBtn.addEventListener("click", () => {
+          visualBuySelected = !visualBuySelected;
+          renderWinterfellPass();
+        });
+      }
 
-    if (buyBtn) {
-      buyBtn.addEventListener("click", () => {
-        visualBuySelected = !visualBuySelected;
+      window.setWinterfellPassTaskXp = function (xpValue) {
+        taskXp = Math.max(0, Number(xpValue) || 0);
         renderWinterfellPass();
-      });
-    }
+      };
 
-    window.setWinterfellPassTaskXp = function (xpValue) {
-      taskXp = Math.max(0, Number(xpValue) || 0);
       renderWinterfellPass();
-    };
-
-    renderWinterfellPass();
-  })();
-})();
+    })();
+  </script>
+</body>
+</html>
