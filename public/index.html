@@ -21,6 +21,7 @@
     body.vendor-focus-mode .wf-topbar,
     body.vendor-focus-mode #section-heists,
     body.vendor-focus-mode #section-health,
+    body.vendor-focus-mode #wtp-pass-section,
     body.vendor-focus-mode .bm-header-bar,
     body.vendor-focus-mode #vendorIntroCard {
       display: none !important;
@@ -284,6 +285,119 @@
     .patient-log-box { font-family: monospace; font-size: 12px; color: #cbd5e0; line-height: 1.7; max-height: 260px; overflow-y: auto; }
     .surgery-box { margin-top: 16px; background: #0d1016; border: 1px solid #4a5568; border-radius: 12px; padding: 16px; }
     .surgery-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+
+    /* وينترفيل باس (30 Tier) */
+    .wtp-pass-box {
+      background: #13161d;
+      border: 1px solid #6b5828;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 12px 0 24px;
+    }
+    .wtp-pass-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #2b3240;
+      margin-bottom: 16px;
+    }
+    .wtp-pass-top h2 {
+      margin: 4px 0;
+      color: #f0c855;
+      font-size: 22px;
+    }
+    .wtp-pass-top p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e0;
+      line-height: 1.7;
+    }
+    .wtp-buy-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .wtp-progress-wrap {
+      margin-bottom: 18px;
+      background: #0d1016;
+      border: 1px solid #28303e;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .wtp-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #f0c855;
+    }
+    .wtp-bar-track {
+      width: 100%;
+      height: 10px;
+      background: #1e2430;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .wtp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c59b27, #f5d061);
+      transition: width 0.25s ease;
+    }
+    .wtp-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .wtp-card {
+      background: #181c26;
+      border: 1px solid #2f3747;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wtp-card.unlocked {
+      border-color: #38a169;
+      background: rgba(56, 161, 105, 0.08);
+    }
+    .wtp-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #f0c855;
+      margin-bottom: 6px;
+    }
+    .wtp-card-name {
+      font-weight: 800;
+      font-size: 14px;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+    .wtp-card-desc {
+      font-size: 12px;
+      color: #a0aec0;
+      line-height: 1.5;
+    }
+    .wtp-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #cbd5e0;
+      padding-top: 8px;
+      border-top: 1px solid #262e3d;
+    }
 
     /* السرقات والميني-جيمز */
     .trial-box { border: 1px dashed #c59b27; background: rgba(20, 18, 15, 0.92); color: #f5efe6; padding: 20px; border-radius: 14px; margin: 22px 0; }
@@ -914,6 +1028,35 @@
         </div>
       </div>
     </div>
+
+    <!-- 4. قسم وينترفيل باس (30 Tier) -->
+    <section id="wtp-pass-section" class="view-section hidden">
+      <div class="wtp-pass-box">
+        <div class="wtp-pass-top">
+          <div>
+            <span class="trial-badge">SEASON PASS — 30 TIER</span>
+            <h2>وينترفيل باس (Winterfell Pass)</h2>
+            <p>تقدّم في المستويات عبر نقاط الخبرة (XP) لفتح المكافآت والأغراض والمزايا الحصرية داخل السيرفر.</p>
+          </div>
+          <div class="wtp-buy-box">
+            <button id="wtp-buy-btn" type="button" class="btn-gold">شراء Winterfell Pass ($15)</button>
+            <span id="wtp-buy-state" style="font-size:12px;color:#a0aec0;">النسخة المجانية متاحة • الشراء حالياً مظهر فقط</span>
+          </div>
+        </div>
+
+        <div class="wtp-progress-wrap">
+          <div class="wtp-progress-meta">
+            <span id="wtp-tier-label">Tier 1 / 30</span>
+            <span id="wtp-xp-label">0 XP</span>
+          </div>
+          <div class="wtp-bar-track">
+            <div id="wtp-xp-bar" class="wtp-bar-fill"></div>
+          </div>
+        </div>
+
+        <div id="wtp-tiers-container" class="wtp-tiers-grid"></div>
+      </div>
+    </section>
   </main>
 
   <!-- نافذة تسجيل اسم المسعف واليونت -->
