@@ -21,6 +21,8 @@
     body.vendor-focus-mode .wf-topbar,
     body.vendor-focus-mode #section-heists,
     body.vendor-focus-mode #section-health,
+    body.vendor-focus-mode #section-postal,
+    body.vendor-focus-mode #section-identity,
     body.vendor-focus-mode #wtp-pass-section,
     body.vendor-focus-mode .bm-header-bar,
     body.vendor-focus-mode #vendorIntroCard {
@@ -49,12 +51,14 @@
       background: rgba(14, 17, 22, 0.96);
       border-bottom: 1px solid #3c3420;
       backdrop-filter: blur(8px);
+      flex-wrap: wrap;
     }
     .wf-right-group {
       display: flex;
       align-items: center;
       gap: 14px;
       position: relative;
+      flex-wrap: wrap;
     }
     .wf-menu-btn {
       display: inline-flex;
@@ -75,7 +79,7 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 260px;
+      width: 275px;
       background: #151921;
       border: 1px solid #5c4b22;
       border-radius: 12px;
@@ -84,6 +88,7 @@
       display: none;
       flex-direction: column;
       gap: 6px;
+      z-index: 150;
     }
     .wf-dropdown.open { display: flex; }
     .wf-drop-item {
@@ -130,26 +135,29 @@
     .wf-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 7, 10, 0.82);
+      background: rgba(5, 7, 10, 0.84);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 250;
+      overflow-y: auto;
     }
     .wf-modal-backdrop.open { display: flex; }
     .wf-modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 520px;
       background: #141820;
-      border: 1px solid #4e637a;
+      border: 1px solid #6b5828;
       border-radius: 14px;
       padding: 22px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
+      max-height: 90vh;
+      overflow-y: auto;
     }
-    .wf-modal-card h3 { margin: 0 0 8px; font-size: 18px; color: #7cc4fa; }
-    .wf-modal-card p { margin: 0 0 14px; font-size: 13px; color: #b7c4d4; }
+    .wf-modal-card h3 { margin: 0 0 8px; font-size: 18px; color: #f0c855; }
+    .wf-modal-card p { margin: 0 0 14px; font-size: 13px; color: #b7c4d4; line-height: 1.6; }
     .wf-field { margin-bottom: 12px; }
     .wf-field label {
       display: block;
@@ -170,13 +178,173 @@
       font-family: inherit;
       font-size: 14px;
     }
-    .wf-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+    .wf-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
     .btn-gold { background: #c59b27; color: #14120f; border: none; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-block; }
     .btn-gold:hover { background: #dfb235; }
     .btn-med { background: #1f7ae0; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-weight: 800; cursor: pointer; }
     .btn-med-green { background: #1fa866; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-weight: 800; cursor: pointer; }
     .btn-med-red { background: #c93b3b; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-weight: 800; cursor: pointer; }
     .btn-med-ghost { background: #232a35; color: #d7e0eb; border: 1px solid #3c4859; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-weight: 700; cursor: pointer; }
+
+    /* =========================================================================
+       نظام البريد الوطني (National Postal Service - 1899)
+       ========================================================================= */
+    .nps-shell {
+      background:
+        linear-gradient(180deg, rgba(13, 15, 18, 0.90) 0%, rgba(18, 15, 11, 0.96) 100%),
+        repeating-linear-gradient(45deg, rgba(197, 155, 39, 0.03) 0px, rgba(197, 155, 39, 0.03) 2px, transparent 2px, transparent 10px);
+      border: 1px solid #785f24;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .nps-banner {
+      background: linear-gradient(135deg, rgba(38, 29, 14, 0.92), rgba(18, 21, 28, 0.92));
+      border: 1px solid #6b5828;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .nps-banner h2 {
+      margin: 4px 0 6px;
+      color: #f0c855;
+      font-size: 22px;
+    }
+    .nps-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: #d8ceb8;
+      line-height: 1.7;
+      max-width: 720px;
+    }
+    .nps-actions-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 760px) {
+      .nps-actions-bar { grid-template-columns: 1fr; }
+    }
+    .nps-action-card {
+      background: #171b23;
+      border: 1px solid #493c1d;
+      border-radius: 12px;
+      padding: 14px;
+      color: #f4efe6;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+    }
+    .nps-action-card:hover {
+      border-color: #f0c855;
+      background: #1f2430;
+      transform: translateY(-1px);
+    }
+    .nps-action-card.active-tab {
+      border-color: #f0c855;
+      background: rgba(197, 155, 39, 0.14);
+      box-shadow: 0 0 0 1px rgba(240, 200, 85, 0.35);
+    }
+    .nps-panel {
+      background: #12151c;
+      border: 1px solid #2e3646;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .nps-panel.hidden { display: none; }
+    .nps-msg-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .nps-msg-card {
+      background: #181d27;
+      border: 1px solid #323c4f;
+      border-radius: 10px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .nps-msg-card:hover { border-color: #f0c855; }
+    .nps-code-pill {
+      font-family: monospace;
+      font-weight: 800;
+      background: rgba(240, 200, 85, 0.14);
+      color: #f0c855;
+      border: 1px solid rgba(240, 200, 85, 0.4);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .nps-detail-box {
+      margin-top: 14px;
+      background: #191611;
+      border: 1px dashed #c59b27;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    /* =========================================================================
+       نظام إنشاء الهوية — مكتب الأحوال المدنية (Civil Registry Office)
+       ========================================================================= */
+    .cro-shell {
+      background: #12161f;
+      border: 1px solid #594922;
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .cro-hero {
+      background: linear-gradient(135deg, rgba(25, 31, 43, 0.96), rgba(37, 29, 15, 0.92));
+      border: 1px solid #493c1d;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .cro-hero h2 { margin: 4px 0 6px; color: #f0c855; font-size: 22px; }
+    .cro-hero p { margin: 0; font-size: 13px; color: #cbd5e0; line-height: 1.75; max-width: 720px; }
+    .cro-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .cro-grid-2 { grid-template-columns: 1fr; }
+    }
+    .cro-avatar-preview {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #c59b27;
+      background: #0b0e14;
+    }
+    .cro-id-card {
+      background: #171c26;
+      border: 1px solid #3c4659;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
 
     /* بطاقات السرقات */
     .heists-section {
@@ -424,162 +592,42 @@
     .rdr-code-btn { padding: 9px 6px; border-radius: 7px; background: #131a26; border: 1px solid #2b3a50; color: #dbeafe; font-family: monospace; font-size: 13px; font-weight: 800; cursor: pointer; }
     .rdr-code-btn:hover { border-color: #f59e0b; background: #1d2738; }
 
-    /* لعبة توصيل وتحريك الأحبال عبر الدوائر (الشبكة الخماسية / السداسية بالخطوط الخضراء المتوهجة) */
-    .rope-hud-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .rope-pill-timer {
-      background: rgba(197, 155, 39, 0.14);
-      border: 1px solid #c59b27;
-      color: #f0c855;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-    .rope-pill-shape {
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid #22c55e;
-      color: #4ade80;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-    }
+    /* لعبة توصيل وتحريك الأحبال عبر الدوائر */
+    .rope-hud-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .rope-pill-timer { background: rgba(197, 155, 39, 0.14); border: 1px solid #c59b27; color: #f0c855; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+    .rope-pill-shape { background: rgba(34, 197, 94, 0.14); border: 1px solid #22c55e; color: #4ade80; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; }
     .rope-canvas-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 560px;
-      height: 310px;
-      margin: 10px auto 14px;
+      position: relative; width: 100%; max-width: 560px; height: 310px; margin: 10px auto 14px;
       background-color: #090a0d;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 14px 14px;
-      border: 1px solid #2b3340;
-      border-radius: 12px;
-      overflow: hidden;
-      touch-action: none;
-      user-select: none;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 14px 14px; border: 1px solid #2b3340; border-radius: 12px; overflow: hidden; touch-action: none; user-select: none;
     }
-    .rope-svg-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
+    .rope-svg-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
     .rope-node {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      margin-left: -12px;
-      margin-top: -12px;
-      border-radius: 50%;
-      background: #4ade80;
-      border: 2.5px solid #bbf7d0;
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.9);
-      cursor: grab;
-      z-index: 3;
-      transition: transform 0.1s ease, background 0.15s ease;
+      position: absolute; width: 24px; height: 24px; margin-left: -12px; margin-top: -12px; border-radius: 50%;
+      background: #4ade80; border: 2.5px solid #bbf7d0; box-shadow: 0 0 14px rgba(74, 222, 128, 0.9);
+      cursor: grab; z-index: 3; transition: transform 0.1s ease, background 0.15s ease;
     }
     .rope-node:hover { transform: scale(1.15); }
-    .rope-node.selected {
-      background: #f0c855;
-      border-color: #fef08a;
-      box-shadow: 0 0 16px rgba(240, 200, 85, 0.95);
-      transform: scale(1.2);
-    }
-    .rope-actions-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn-rope-reset {
-      background: rgba(185, 28, 28, 0.25);
-      border: 1px solid #dc2626;
-      color: #fca5a5;
-      padding: 9px 18px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .rope-node.selected { background: #f0c855; border-color: #fef08a; box-shadow: 0 0 16px rgba(240, 200, 85, 0.95); transform: scale(1.2); }
+    .rope-actions-row { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-rope-reset { background: rgba(185, 28, 28, 0.25); border: 1px solid #dc2626; color: #fca5a5; padding: 9px 18px; border-radius: 8px; font-family: inherit; font-weight: 800; cursor: pointer; }
     .btn-rope-reset:hover { background: rgba(185, 28, 28, 0.4); }
 
     /* توصيل الأسلاك الملونة بأسلوب Among Us خلال 10 ثوانٍ */
-    .am-wires-box {
-      background: #0b0e14;
-      border: 2px solid #2b3a52;
-      border-radius: 12px;
-      padding: 16px;
-      max-width: 620px;
-      margin: 10px auto;
-      text-align: center;
-      user-select: none;
-    }
-    .am-wires-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .am-wires-board {
-      position: relative;
-      height: 250px;
-      background: #07090e;
-      border: 1px solid #233044;
-      border-radius: 10px;
-      margin: 12px 0;
-      touch-action: none;
-      overflow: hidden;
-    }
-    .am-wires-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .am-col-side {
-      position: absolute;
-      top: 16px;
-      bottom: 16px;
-      width: 66px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 3;
-    }
+    .am-wires-box { background: #0b0e14; border: 2px solid #2b3a52; border-radius: 12px; padding: 16px; max-width: 620px; margin: 10px auto; text-align: center; user-select: none; }
+    .am-wires-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 800; margin-bottom: 10px; }
+    .am-wires-board { position: relative; height: 250px; background: #07090e; border: 1px solid #233044; border-radius: 10px; margin: 12px 0; touch-action: none; overflow: hidden; }
+    .am-wires-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    .am-col-side { position: absolute; top: 16px; bottom: 16px; width: 66px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; z-index: 3; }
     .am-col-left { right: 22px; }
     .am-col-right { left: 22px; }
-    .am-socket-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 2px solid #cbd5e1;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
+    .am-socket-btn { width: 34px; height: 34px; border-radius: 8px; border: 2px solid #cbd5e1; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; }
     .am-socket-btn:hover { transform: scale(1.08); }
     .am-socket-btn.selected { transform: scale(1.16); box-shadow: 0 0 14px #ffffff; }
     .am-socket-btn.matched { box-shadow: 0 0 10px rgba(34, 197, 94, 0.8); border-color: #86efac; }
 
-    /* الأحرف المتحركة والحرف الأحمر (حد 4 أخطاء) */
+    /* الأحرف المتحركة والحرف الأحمر */
     .bf-box { background: #070a0f; border: 2px solid #25364c; border-radius: 12px; padding: 16px; max-width: 640px; margin: 10px auto; text-align: center; }
     .bf-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-weight: 800; }
     .bf-title-ar { color: #4ade80; font-size: 18px; }
@@ -669,6 +717,14 @@
           <span>السرقات والعمليات</span>
           <span>⚔️</span>
         </button>
+        <button type="button" class="wf-drop-item" data-nav="postal">
+          <span>نظام البريد الوطني</span>
+          <span>✉️</span>
+        </button>
+        <button type="button" class="wf-drop-item" data-nav="identity">
+          <span>نظام إنشاء الهوية</span>
+          <span>🪪</span>
+        </button>
         <button type="button" class="wf-drop-item" data-nav="health">
           <span>نظام الصحة</span>
           <span>🏥</span>
@@ -685,7 +741,8 @@
       </div>
     </div>
 
-    <div id="authBox" class="auth-box">
+    <div id="authBox" class="auth-box" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span id="wfUserSessionBadge" style="font-size:12px;color:#cbd5e0;">العضو: زائر / معرّف محلي</span>
       <a href="/auth/discord" class="btn btn-gold">تسجيل الدخول عبر ديسكورد</a>
     </div>
   </header>
@@ -757,7 +814,101 @@
       </section>
     </div>
 
-    <!-- 2. قسم البائع الغير القانوني -->
+    <!-- 2. قسم نظام البريد الوطني (National Postal Service — 1899) -->
+    <div id="section-postal" class="view-section hidden">
+      <section class="nps-shell">
+        <div class="nps-banner">
+          <div>
+            <span class="trial-badge">NATIONAL POSTAL &amp; TELEGRAPH OFFICE • 1899</span>
+            <h2>نظام البريد الوطني (National Postal Service)</h2>
+            <p>
+              مكتب البريد والتلغراف الرسمي لعام 1899 — إرسال برقيات التلغراف عبر البوت الأساسي إلى الخاص (DM) في ديسكورد، واستعراض الرسائل الواردة إليك والبحث في رسائلك المرسلة برقم الرسالة الفريد.
+            </p>
+          </div>
+          <div style="background:#0d1016;border:1px solid #493c1d;border-radius:10px;padding:10px 14px;font-size:12px;color:#d6cbb3;">
+            <div>معرّفك الحالي (Discord ID): <strong id="nps-my-id-label" style="color:#f0c855;font-family:monospace;">—</strong></div>
+            <div style="margin-top:4px;">الرسائل الواردة: <strong id="nps-inbox-count" style="color:#68d391;">0</strong> | المرسلة: <strong id="nps-sent-count" style="color:#f0c855;">0</strong></div>
+          </div>
+        </div>
+
+        <div class="nps-actions-bar">
+          <button type="button" id="nps-btn-open-compose" class="nps-action-card">
+            <div>
+              <div style="font-weight:800;font-size:15px;color:#f0c855;">1. إرسال رسالة تلغراف</div>
+              <div style="font-size:12px;color:#b7c4d4;margin-top:2px;">إرسال برقية برقم فريد (مثل NP-1001) عبر البوت</div>
+            </div>
+            <span style="font-size:20px;">📡</span>
+          </button>
+
+          <button type="button" id="nps-btn-tab-inbox" class="nps-action-card active-tab">
+            <div>
+              <div style="font-weight:800;font-size:15px;color:#f0c855;">2. الرسائل الواردة إليّ</div>
+              <div style="font-size:12px;color:#b7c4d4;margin-top:2px;">قراءة البرقيات التي وصلت إلى حسابك فقط</div>
+            </div>
+            <span style="font-size:20px;">📥</span>
+          </button>
+
+          <button type="button" id="nps-btn-tab-sent" class="nps-action-card">
+            <div>
+              <div style="font-weight:800;font-size:15px;color:#f0c855;">3. البحث عن رسائلي المرسلة</div>
+              <div style="font-size:12px;color:#b7c4d4;margin-top:2px;">البحث برقم التلغراف أو تصفح رسائلك المرسلة</div>
+            </div>
+            <span style="font-size:20px;">📤</span>
+          </button>
+        </div>
+
+        <!-- لوحة الرسائل الواردة -->
+        <div id="nps-panel-inbox" class="nps-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <h3 style="margin:0;color:#f0c855;">الرسائل الواردة إليّ</h3>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <input id="nps-override-id-input" type="text" placeholder="أدخل Discord User ID للتحقق" style="width:210px;padding:7px 10px;border-radius:8px;border:1px solid #3c4859;background:#0b0e14;color:#f4f8fc;font-size:12px;font-family:monospace;" />
+              <button type="button" id="nps-refresh-btn" class="btn-med-ghost" style="padding:7px 12px;font-size:12px;">تحديث الصندوق</button>
+            </div>
+          </div>
+          <div id="nps-inbox-list" class="nps-msg-list"></div>
+          <div id="nps-inbox-detail" class="nps-detail-box hidden"></div>
+        </div>
+
+        <!-- لوحة البحث عن الرسائل المرسلة -->
+        <div id="nps-panel-sent" class="nps-panel hidden">
+          <h3 style="margin:0 0 10px;color:#f0c855;">البحث عن رسائلي المرسلة</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="nps-sent-search-input" type="text" placeholder="ابحث برقم الرسالة مثل: NP-1001 أو اسم المستلم..." style="flex:1;min-width:220px;padding:10px 12px;border-radius:8px;border:1px solid #344456;background:#0d1117;color:#f4f8fc;font-family:inherit;" />
+            <button type="button" id="nps-sent-search-btn" class="btn-gold">بحث</button>
+            <button type="button" id="nps-sent-show-all-btn" class="btn-med-ghost">عرض الكل</button>
+          </div>
+          <div id="nps-sent-list" class="nps-msg-list"></div>
+          <div id="nps-sent-detail" class="nps-detail-box hidden"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. قسم نظام إنشاء الهوية — مكتب الأحوال المدنية (Civil Registry Office) -->
+    <div id="section-identity" class="view-section hidden">
+      <section class="cro-shell">
+        <div class="cro-hero">
+          <div>
+            <span class="trial-badge">CIVIL REGISTRY OFFICE • 1899</span>
+            <h2>مكتب الأحوال المدنية — نظام إنشاء الهوية</h2>
+            <p>
+              مكتب الأحوال المدنية هو الجهة الرسمية المعتمدة لتسجيل شخصيات السكان، وتوثيق بياناتهم المدنية، وإصدار الهويات الرسمية المعتمدة داخل السيرفر وإرسال طلبات المراجعة مباشرة إلى روم الإدارة عبر البوت الأساسي.
+            </p>
+          </div>
+          <button type="button" id="cro-btn-open-modal" class="btn-gold" style="padding:12px 20px;font-size:15px;">
+            إنشاء هوية جديدة
+          </button>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 8px;color:#f0c855;">طلبات الهوية الخاصة بك</h3>
+          <p style="margin:0 0 12px;font-size:13px;color:#a0aec0;">تظهر هنا طلبات الهوية المسجلة لحسابك فقط مع رقم الطلب الفريد وحالة المراجعة.</p>
+          <div id="cro-my-requests-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. قسم البائع الغير القانوني -->
     <div id="section-illegal-vendor" class="view-section hidden">
       <section id="blackMarketSection" class="blackmarket-section">
         <div class="bm-header-bar">
@@ -839,7 +990,7 @@
       </section>
     </div>
 
-    <!-- 3. قسم نظام وزارة الصحة (بواجهة تسجيل دخول الإيميل والباسورد + جميع الأنظمة) -->
+    <!-- 5. قسم نظام وزارة الصحة -->
     <div id="section-health" class="view-section hidden">
       <div class="moh-shell">
         <div class="moh-header">
@@ -853,7 +1004,6 @@
           </div>
         </div>
 
-        <!-- بوابة تسجيل الدخول بالإيميل وكلمة المرور -->
         <div id="moh-login-view" class="moh-auth-card">
           <h3 style="margin:0 0 6px;color:#63b3ed;">تسجيل دخول الكادر الطبي</h3>
           <p style="margin:0 0 14px;font-size:13px;color:#9fb3c8;">أدخل البريد الإلكتروني وكلمة المرور للوصول إلى لوحة وزارة الصحة والتقارير والإنعاش.</p>
@@ -874,7 +1024,6 @@
           <div id="moh-login-msg" class="mini-feedback"></div>
         </div>
 
-        <!-- لوحة تحكم وزارة الصحة الكاملة بعد الدخول -->
         <div id="moh-dashboard-view" class="hidden">
           <div class="moh-nav">
             <button id="btn-open-unit-modal" type="button" class="moh-tab-btn">1. تسجيل اسم و يونت</button>
@@ -1029,7 +1178,7 @@
       </div>
     </div>
 
-    <!-- 4. قسم وينترفيل باس (30 Tier) -->
+    <!-- 6. قسم وينترفيل باس (30 Tier) -->
     <section id="wtp-pass-section" class="view-section hidden">
       <div class="wtp-pass-box">
         <div class="wtp-pass-top">
@@ -1081,10 +1230,156 @@
     </div>
   </div>
 
+  <!-- نافذة إرسال رسالة تلغراف (National Postal Service) -->
+  <div id="nps-compose-modal" class="wf-modal-backdrop">
+    <div class="wf-modal-card">
+      <h3>إرسال رسالة تلغراف جديدة</h3>
+      <p>سيتم توليد رقم تلغراف تلقائي (مثل NP-1001) وحفظها وإرسالها إلى خاص المستلم في ديسكورد عبر البوت الأساسي.</p>
+      <form id="nps-compose-form">
+        <div class="wf-field">
+          <label>المرسل (اسم الشخصية)</label>
+          <input id="nps-sender-name" type="text" placeholder="مثال: آرثر مورغان / كولتون كيد" required />
+        </div>
+        <div class="wf-field">
+          <label>إلى (Discord User ID الخاص بالمستلم)</label>
+          <input id="nps-recipient-id" type="text" placeholder="مثال: 987654321098765432" required />
+        </div>
+        <div class="wf-field">
+          <label>محتوى الرسالة</label>
+          <textarea id="nps-message-body" rows="4" placeholder="اكتب نص برقية التلغراف هنا..." required></textarea>
+        </div>
+        <div id="nps-compose-feedback" class="mini-feedback"></div>
+        <div class="wf-modal-actions">
+          <button type="button" id="nps-cancel-compose" class="btn-med-ghost">إلغاء</button>
+          <button type="submit" id="nps-submit-compose" class="btn-gold">إرسال التلغراف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إنشاء هوية جديدة (Civil Registry Office) -->
+  <div id="cro-create-modal" class="wf-modal-backdrop">
+    <div class="wf-modal-card">
+      <h3>استبيان إنشاء هوية جديدة — مكتب الأحوال المدنية</h3>
+      <p>يرجى تعبئة جميع الحقول بدقة. سيتم إرسال الطلب إلى روم المراجعة عبر البوت الأساسي.</p>
+      <form id="cro-identity-form">
+        <div class="cro-grid-2">
+          <div class="wf-field">
+            <label>1. الرقم التعريفي للشخصية</label>
+            <input id="cro-char-id" type="text" placeholder="مثال: CHAR-204 / 1042" required />
+          </div>
+          <div class="wf-field">
+            <label>2. الاسم الكامل</label>
+            <input id="cro-full-name" type="text" placeholder="مثال: جون وايت مور" required />
+          </div>
+        </div>
+
+        <div class="cro-grid-2">
+          <div class="wf-field">
+            <label>3. تاريخ الميلاد</label>
+            <input id="cro-birth-date" type="text" placeholder="14/08/1860" required />
+          </div>
+          <div class="wf-field">
+            <label>4. الجنس</label>
+            <select id="cro-gender" required>
+              <option value="">اختر الجنس</option>
+              <option value="ذكر">ذكر</option>
+              <option value="أنثى">أنثى</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cro-grid-2">
+          <div class="wf-field">
+            <label>5. الجنسية</label>
+            <input id="cro-nationality" type="text" placeholder="مثال: أمريكي / بريطاني / مكسيكي" required />
+          </div>
+          <div class="wf-field">
+            <label>6. مكان الميلاد (عالم Red Dead Redemption فقط)</label>
+            <select id="cro-birthplace" required>
+              <option value="">اختر مدينة أو ولاية من عالم RDR</option>
+              <optgroup label="المدن والبلدات">
+                <option value="فالنتين (Valentine)">فالنتين (Valentine)</option>
+                <option value="سانت دينيس (Saint Denis)">سانت دينيس (Saint Denis)</option>
+                <option value="بلاك ووتر (Blackwater)">بلاك ووتر (Blackwater)</option>
+                <option value="رودس (Rhodes)">رودس (Rhodes)</option>
+                <option value="أرماديلو (Armadillo)">أرماديلو (Armadillo)</option>
+                <option value="تومبل ويد (Tumbleweed)">تومبل ويد (Tumbleweed)</option>
+                <option value="ستروبيري (Strawberry)">ستروبيري (Strawberry)</option>
+                <option value="أنسبيرغ (Annesburg)">أنسبيرغ (Annesburg)</option>
+                <option value="فان هورن (Van Horn)">فان هورن (Van Horn)</option>
+                <option value="لاغراس (Lagras)">لاغراس (Lagras)</option>
+                <option value="إميرالد رانش (Emerald Ranch)">إميرالد رانش (Emerald Ranch)</option>
+              </optgroup>
+              <optgroup label="الولايات والأقاليم">
+                <option value="نيو هانوفر (New Hanover)">نيو هانوفر (New Hanover)</option>
+                <option value="ليموين (Lemoyne)">ليموين (Lemoyne)</option>
+                <option value="ويست إليزابيث (West Elizabeth)">ويست إليزابيث (West Elizabeth)</option>
+                <option value="نيو أوستن (New Austin)">نيو أوستن (New Austin)</option>
+                <option value="أمبارينو (Ambarino)">أمبارينو (Ambarino)</option>
+                <option value="نويفو بارايسو (Nuevo Paraíso)">نويفو بارايسو (Nuevo Paraíso)</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div class="wf-field">
+          <label>7. صورة الشخصية (رفع من الجهاز أو رابط بديل)</label>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <input id="cro-photo-file" type="file" accept="image/*" style="flex:1;min-width:200px;" />
+            <img id="cro-photo-preview" src="" alt="معاينة الصورة" class="cro-avatar-preview hidden" />
+          </div>
+          <input id="cro-photo-url" type="url" placeholder="أو ضع رابط صورة الشخصية المباشر هنا (اختياري / بديل)" style="margin-top:8px;" />
+        </div>
+
+        <div id="cro-form-feedback" class="mini-feedback"></div>
+        <div class="wf-modal-actions">
+          <button type="button" id="cro-cancel-modal" class="btn-med-ghost">إلغاء</button>
+          <button type="submit" id="cro-submit-btn" class="btn-med-green">إرسال طلب إنشاء الهوية</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="app.js"></script>
   <script>
     // =========================================================================
-    // 1. إدارة القائمة المنسدلة والتنقل بين الأقسام
+    // 0. هوية العضو الحالي ومساعد قاعدة البيانات / الديسكورد عبر الخادم الخلفي
+    // =========================================================================
+    window.wfGetUserIdentity = function () {
+      const params = new URLSearchParams(window.location.search);
+      const queryUid = params.get("discord_id") || params.get("user_id");
+      if (queryUid) {
+        localStorage.setItem("wf_discord_user_id", queryUid.trim());
+      }
+      let uid = localStorage.getItem("wf_discord_user_id") || "";
+      let username = localStorage.getItem("wf_discord_username") || "عضو وينترفيل";
+
+      if (window.currentUser && (window.currentUser.id || window.currentUser.discordId)) {
+        uid = String(window.currentUser.id || window.currentUser.discordId);
+        username = window.currentUser.username || window.currentUser.global_name || username;
+        localStorage.setItem("wf_discord_user_id", uid);
+        localStorage.setItem("wf_discord_username", username);
+      }
+
+      if (!uid) {
+        uid = "LOCAL_MEMBER";
+      }
+      return { id: uid, username };
+    };
+
+    (function syncHeaderSessionBadge() {
+      const badge = document.getElementById("wfUserSessionBadge");
+      const user = window.wfGetUserIdentity();
+      if (badge) {
+        badge.textContent = user.id !== "LOCAL_MEMBER"
+          ? `${user.username} (${user.id})`
+          : "الحساب: مستخدم حالي (حدد ID من البريد لعرض رسائلك)";
+      }
+    })();
+
+    // =========================================================================
+    // 1. إدارة القائمة المنسدلة والتنقل بين الأقسام (متضمنة البريد والهوية)
     // =========================================================================
     (function () {
       const menuBtn = document.getElementById("wf-menu-toggle");
@@ -1094,6 +1389,8 @@
 
       const sections = {
         heists: { el: document.getElementById("section-heists"), label: "القسم الحالي: نظام السرقات والعمليات" },
+        postal: { el: document.getElementById("section-postal"), label: "القسم الحالي: نظام البريد الوطني" },
+        identity: { el: document.getElementById("section-identity"), label: "القسم الحالي: نظام إنشاء الهوية" },
         health: { el: document.getElementById("section-health"), label: "القسم الحالي: نظام الصحة" },
         illegal_vendor: { el: document.getElementById("section-illegal-vendor"), label: "القسم الحالي: البائع الغير القانوني" }
       };
@@ -1101,24 +1398,474 @@
       function switchSection(targetKey) {
         if (!sections[targetKey]) return;
         document.body.classList.remove("vendor-focus-mode");
-        Object.keys(sections).forEach((k) => sections[k].el.classList.toggle("hidden", k !== targetKey));
+        Object.keys(sections).forEach((k) => {
+          if (sections[k].el) sections[k].el.classList.toggle("hidden", k !== targetKey);
+        });
+        const passSec = document.getElementById("wtp-pass-section");
+        if (passSec) passSec.classList.add("hidden");
+
         navItems.forEach((btn) => btn.classList.toggle("active", btn.dataset.nav === targetKey));
-        sectionLabel.textContent = sections[targetKey].label;
-        dropdown.classList.remove("open");
+        if (sectionLabel) sectionLabel.textContent = sections[targetKey].label;
+        if (dropdown) dropdown.classList.remove("open");
+
+        if (targetKey === "postal" && typeof window.wfRefreshPostal === "function") {
+          window.wfRefreshPostal();
+        }
+        if (targetKey === "identity" && typeof window.wfRefreshIdentity === "function") {
+          window.wfRefreshIdentity();
+        }
       }
 
       window.wfSwitchSection = switchSection;
-      menuBtn.addEventListener("click", (e) => { e.stopPropagation(); dropdown.classList.toggle("open"); });
-      document.addEventListener("click", (e) => {
-        if (!dropdown.contains(e.target) && !menuBtn.contains(e.target)) dropdown.classList.remove("open");
-      });
+      if (menuBtn && dropdown) {
+        menuBtn.addEventListener("click", (e) => { e.stopPropagation(); dropdown.classList.toggle("open"); });
+        document.addEventListener("click", (e) => {
+          if (!dropdown.contains(e.target) && !menuBtn.contains(e.target)) dropdown.classList.remove("open");
+        });
+      }
       navItems.forEach((btn) => btn.addEventListener("click", () => switchSection(btn.dataset.nav)));
       const backBtn = document.getElementById("btnBackToHeists");
       if (backBtn) backBtn.addEventListener("click", () => switchSection("heists"));
     })();
 
     // =========================================================================
-    // 2. نظام البائع الغير القانوني
+    // 2. نظام البريد الوطني (National Postal Service — 1899)
+    // =========================================================================
+    (function () {
+      const STORAGE_KEY = "wf_national_postal_messages_v1";
+      const COUNTER_KEY = "wf_national_postal_counter_v1";
+
+      const composeModal = document.getElementById("nps-compose-modal");
+      const openComposeBtn = document.getElementById("nps-btn-open-compose");
+      const cancelComposeBtn = document.getElementById("nps-cancel-compose");
+      const composeForm = document.getElementById("nps-compose-form");
+      const composeFeedback = document.getElementById("nps-compose-feedback");
+
+      const tabInboxBtn = document.getElementById("nps-btn-tab-inbox");
+      const tabSentBtn = document.getElementById("nps-btn-tab-sent");
+      const panelInbox = document.getElementById("nps-panel-inbox");
+      const panelSent = document.getElementById("nps-panel-sent");
+
+      const myIdLabel = document.getElementById("nps-my-id-label");
+      const overrideIdInput = document.getElementById("nps-override-id-input");
+      const refreshBtn = document.getElementById("nps-refresh-btn");
+      const inboxCountEl = document.getElementById("nps-inbox-count");
+      const sentCountEl = document.getElementById("nps-sent-count");
+      const inboxListEl = document.getElementById("nps-inbox-list");
+      const inboxDetailEl = document.getElementById("nps-inbox-detail");
+
+      const sentSearchInput = document.getElementById("nps-sent-search-input");
+      const sentSearchBtn = document.getElementById("nps-sent-search-btn");
+      const sentShowAllBtn = document.getElementById("nps-sent-show-all-btn");
+      const sentListEl = document.getElementById("nps-sent-list");
+      const sentDetailEl = document.getElementById("nps-sent-detail");
+
+      function getActiveDiscordId() {
+        const typed = (overrideIdInput && overrideIdInput.value.trim()) || "";
+        if (typed) {
+          localStorage.setItem("wf_discord_user_id", typed);
+          return typed;
+        }
+        return window.wfGetUserIdentity().id;
+      }
+
+      function readLocalMessages() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function writeLocalMessages(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+
+      function generateNextCode() {
+        let num = Number(localStorage.getItem(COUNTER_KEY) || "1000");
+        const all = readLocalMessages();
+        all.forEach((m) => {
+          const match = String(m.code || "").match(/NP-(\d+)/i);
+          if (match && Number(match[1]) >= num) {
+            num = Number(match[1]);
+          }
+        });
+        num += 1;
+        localStorage.setItem(COUNTER_KEY, String(num));
+        return `NP-${num}`;
+      }
+
+      function setPostalTab(mode) {
+        const isInbox = mode === "inbox";
+        tabInboxBtn.classList.toggle("active-tab", isInbox);
+        tabSentBtn.classList.toggle("active-tab", !isInbox);
+        panelInbox.classList.toggle("hidden", !isInbox);
+        panelSent.classList.toggle("hidden", isInbox);
+      }
+
+      tabInboxBtn.addEventListener("click", () => {
+        setPostalTab("inbox");
+        refreshPostal();
+      });
+      tabSentBtn.addEventListener("click", () => {
+        setPostalTab("sent");
+        refreshPostal();
+      });
+
+      openComposeBtn.addEventListener("click", () => {
+        composeFeedback.textContent = "";
+        composeModal.classList.add("open");
+      });
+      cancelComposeBtn.addEventListener("click", () => composeModal.classList.remove("open"));
+
+      function renderDetail(container, msg, modeLabel) {
+        container.classList.remove("hidden");
+        container.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong style="color:#f0c855;">${modeLabel} — رقم البرقية: <span class="nps-code-pill">${msg.code}</span></strong>
+            <span style="font-size:12px;color:#b7c4d4;">${msg.receivedAt || msg.sentAt || ""}</span>
+          </div>
+          <div style="font-size:13px;color:#d6e1ee;margin-bottom:6px;"><strong>المرسل:</strong> ${msg.senderName}</div>
+          <div style="font-size:13px;color:#d6e1ee;margin-bottom:10px;"><strong>إلى (Discord ID):</strong> <span style="font-family:monospace;">${msg.recipientId}</span></div>
+          <div style="background:#0d1016;border:1px solid #2b3340;border-radius:8px;padding:12px;white-space:pre-wrap;line-height:1.8;color:#f4efe6;">${msg.content}</div>
+        `;
+      }
+
+      async function fetchRemoteMessages(uid) {
+        try {
+          const res = await fetch(`/api/postal/messages?discordId=${encodeURIComponent(uid)}`);
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (data && (Array.isArray(data.inbox) || Array.isArray(data.sent))) {
+            return data;
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      async function refreshPostal() {
+        const uid = getActiveDiscordId();
+        if (myIdLabel) myIdLabel.textContent = uid;
+        if (overrideIdInput && !overrideIdInput.value && uid !== "LOCAL_MEMBER") {
+          overrideIdInput.value = uid;
+        }
+
+        const localAll = readLocalMessages();
+        let inbox = localAll.filter((m) => String(m.recipientId).trim() === String(uid).trim());
+        let sent = localAll.filter((m) => String(m.senderDiscordId || "").trim() === String(uid).trim());
+
+        const remote = await fetchRemoteMessages(uid);
+        if (remote) {
+          if (Array.isArray(remote.inbox)) inbox = remote.inbox;
+          if (Array.isArray(remote.sent)) sent = remote.sent;
+        }
+
+        if (inboxCountEl) inboxCountEl.textContent = String(inbox.length);
+        if (sentCountEl) sentCountEl.textContent = String(sent.length);
+
+        inboxDetailEl.classList.add("hidden");
+        if (!inbox.length) {
+          inboxListEl.innerHTML = `<p style="color:#a0aec0;font-size:13px;">لا توجد رسائل تلغراف واردة لهذا المعرّف (${uid}).</p>`;
+        } else {
+          inboxListEl.innerHTML = inbox.map((m) => `
+            <div class="nps-msg-card" data-code="${m.code}" data-box="inbox">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong>من: ${m.senderName}</strong>
+                <span class="nps-code-pill">${m.code}</span>
+              </div>
+              <div style="font-size:12px;color:#9fb3c8;margin-top:4px;">${m.receivedAt || m.sentAt || ""}</div>
+            </div>
+          `).join("");
+
+          inboxListEl.querySelectorAll(".nps-msg-card").forEach((card) => {
+            card.addEventListener("click", () => {
+              const found = inbox.find((x) => x.code === card.dataset.code);
+              if (found) renderDetail(inboxDetailEl, found, "برقية واردة");
+            });
+          });
+        }
+
+        const filterQuery = (sentSearchInput && sentSearchInput.value.trim().toLowerCase()) || "";
+        const filteredSent = filterQuery
+          ? sent.filter((m) =>
+              String(m.code || "").toLowerCase().includes(filterQuery) ||
+              String(m.recipientId || "").toLowerCase().includes(filterQuery) ||
+              String(m.senderName || "").toLowerCase().includes(filterQuery)
+            )
+          : sent;
+
+        sentDetailEl.classList.add("hidden");
+        if (!filteredSent.length) {
+          sentListEl.innerHTML = `<p style="color:#a0aec0;font-size:13px;">لا توجد رسائل مرسلة مطابقة لهذا الحساب (${uid}).</p>`;
+        } else {
+          sentListEl.innerHTML = filteredSent.map((m) => `
+            <div class="nps-msg-card" data-code="${m.code}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong>إلى: <span style="font-family:monospace;">${m.recipientId}</span> • المرسل: ${m.senderName}</strong>
+                <span class="nps-code-pill">${m.code}</span>
+              </div>
+              <div style="font-size:12px;color:#9fb3c8;margin-top:4px;">${m.sentAt || ""} ${m.dmStatus ? "• " + m.dmStatus : ""}</div>
+            </div>
+          `).join("");
+
+          sentListEl.querySelectorAll(".nps-msg-card").forEach((card) => {
+            card.addEventListener("click", () => {
+              const found = filteredSent.find((x) => x.code === card.dataset.code);
+              if (found) renderDetail(sentDetailEl, found, "برقية مرسلة");
+            });
+          });
+        }
+      }
+
+      composeForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const senderName = document.getElementById("nps-sender-name").value.trim();
+        const recipientId = document.getElementById("nps-recipient-id").value.trim();
+        const content = document.getElementById("nps-message-body").value.trim();
+
+        if (!senderName || !recipientId || !content) {
+          composeFeedback.className = "mini-feedback err-text";
+          composeFeedback.textContent = "يرجى تعبئة اسم المرسل، معرّف المستلم، ومحتوى الرسالة.";
+          return;
+        }
+
+        const senderIdentity = window.wfGetUserIdentity();
+        const code = generateNextCode();
+        const nowText = new Date().toLocaleString("ar-EG");
+
+        const payload = {
+          code,
+          senderName,
+          senderDiscordId: senderIdentity.id,
+          recipientId,
+          content,
+          sentAt: nowText,
+          receivedAt: nowText
+        };
+
+        let dmDelivered = false;
+        try {
+          const res = await fetch("/api/postal/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.code) payload.code = data.code;
+            dmDelivered = Boolean(data && data.dmDelivered !== false);
+          }
+        } catch (_) {}
+
+        payload.dmStatus = dmDelivered ? "تم الإرسال إلى الخاص (DM)" : "محفوظ في السجل (بانتظار البوت)";
+
+        const list = readLocalMessages();
+        list.unshift(payload);
+        writeLocalMessages(list);
+
+        composeFeedback.className = "mini-feedback ok-text";
+        composeFeedback.textContent = `تم إرسال التلغراف بنجاح! رقم الرسالة: ${payload.code}`;
+        composeForm.reset();
+        refreshPostal();
+      });
+
+      refreshBtn.addEventListener("click", refreshPostal);
+      sentSearchBtn.addEventListener("click", refreshPostal);
+      sentShowAllBtn.addEventListener("click", () => {
+        if (sentSearchInput) sentSearchInput.value = "";
+        refreshPostal();
+      });
+      if (sentSearchInput) {
+        sentSearchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); refreshPostal(); }
+        });
+      }
+
+      window.wfRefreshPostal = refreshPostal;
+      refreshPostal();
+    })();
+
+    // =========================================================================
+    // 3. نظام إنشاء الهوية — مكتب الأحوال المدنية (Civil Registry Office)
+    // =========================================================================
+    (function () {
+      const CRO_STORAGE_KEY = "wf_civil_registry_requests_v1";
+      const CRO_COUNTER_KEY = "wf_civil_registry_counter_v1";
+      const CRO_DISCORD_CHANNEL_ID = "1547331344038629510";
+
+      const openModalBtn = document.getElementById("cro-btn-open-modal");
+      const modalEl = document.getElementById("cro-create-modal");
+      const cancelModalBtn = document.getElementById("cro-cancel-modal");
+      const formEl = document.getElementById("cro-identity-form");
+      const feedbackEl = document.getElementById("cro-form-feedback");
+
+      const photoFileInput = document.getElementById("cro-photo-file");
+      const photoUrlInput = document.getElementById("cro-photo-url");
+      const photoPreviewImg = document.getElementById("cro-photo-preview");
+      const myRequestsListEl = document.getElementById("cro-my-requests-list");
+
+      let uploadedPhotoDataUrl = "";
+
+      function readRequests() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(CRO_STORAGE_KEY) || "[]");
+          return Array.isArray(raw) ? raw : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function writeRequests(items) {
+        localStorage.setItem(CRO_STORAGE_KEY, JSON.stringify(items));
+      }
+
+      function nextRequestId() {
+        let n = Number(localStorage.getItem(CRO_COUNTER_KEY) || "100");
+        n += 1;
+        localStorage.setItem(CRO_COUNTER_KEY, String(n));
+        return `ID-REQ-${n}`;
+      }
+
+      photoFileInput.addEventListener("change", () => {
+        const file = photoFileInput.files && photoFileInput.files[0];
+        if (!file) {
+          uploadedPhotoDataUrl = "";
+          photoPreviewImg.classList.add("hidden");
+          return;
+        }
+        if (file.size > 2.5 * 1024 * 1024) {
+          feedbackEl.className = "mini-feedback err-text";
+          feedbackEl.textContent = "حجم الصورة كبير (الحد الأقصى 2.5MB)، أو يمكنك وضع رابط صورة بديل.";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          uploadedPhotoDataUrl = String(reader.result || "");
+          photoPreviewImg.src = uploadedPhotoDataUrl;
+          photoPreviewImg.classList.remove("hidden");
+          feedbackEl.textContent = "";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      photoUrlInput.addEventListener("input", () => {
+        const url = photoUrlInput.value.trim();
+        if (!uploadedPhotoDataUrl && url) {
+          photoPreviewImg.src = url;
+          photoPreviewImg.classList.remove("hidden");
+        } else if (!uploadedPhotoDataUrl) {
+          photoPreviewImg.classList.add("hidden");
+        }
+      });
+
+      openModalBtn.addEventListener("click", () => {
+        feedbackEl.textContent = "";
+        modalEl.classList.add("open");
+      });
+      cancelModalBtn.addEventListener("click", () => modalEl.classList.remove("open"));
+
+      function renderMyRequests() {
+        const owner = window.wfGetUserIdentity();
+        const mine = readRequests().filter((r) => String(r.ownerDiscordId) === String(owner.id));
+        if (!mine.length) {
+          myRequestsListEl.innerHTML = `<p style="color:#a0aec0;font-size:13px;">لم تقم برفع أي طلب هوية من هذا الحساب بعد.</p>`;
+          return;
+        }
+        myRequestsListEl.innerHTML = mine.map((req) => {
+          const imgSrc = req.photoDataUrl || req.photoUrl || "";
+          return `
+            <div class="cro-id-card">
+              ${imgSrc ? `<img src="${imgSrc}" alt="${req.fullName}" class="cro-avatar-preview" />` : `<div class="cro-avatar-preview" style="display:flex;align-items:center;justify-content:center;color:#a0aec0;font-size:11px;">بدون صورة</div>`}
+              <div style="flex:1;min-width:220px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="color:#f0c855;font-size:15px;">${req.fullName}</strong>
+                  <span class="nps-code-pill">${req.requestId}</span>
+                </div>
+                <div style="font-size:12px;color:#cbd5e0;margin-top:4px;">
+                  <strong>رقم الشخصية:</strong> ${req.charId} | <strong>تاريخ الميلاد:</strong> ${req.birthDate} | <strong>الجنس:</strong> ${req.gender}
+                </div>
+                <div style="font-size:12px;color:#a0aec0;margin-top:3px;">
+                  <strong>الجنسية:</strong> ${req.nationality} | <strong>مكان الميلاد:</strong> ${req.birthplace}
+                </div>
+                <div style="font-size:11px;color:#68d391;margin-top:4px;">
+                  الحالة: ${req.statusText || "تم الإرسال إلى روم المراجعة"} • ${req.createdAt}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      formEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const charId = document.getElementById("cro-char-id").value.trim();
+        const fullName = document.getElementById("cro-full-name").value.trim();
+        const birthDate = document.getElementById("cro-birth-date").value.trim();
+        const gender = document.getElementById("cro-gender").value;
+        const nationality = document.getElementById("cro-nationality").value.trim();
+        const birthplace = document.getElementById("cro-birthplace").value;
+        const photoUrl = photoUrlInput.value.trim();
+        const photoDataUrl = uploadedPhotoDataUrl || "";
+
+        if (!charId || !fullName || !birthDate || !gender || !nationality || !birthplace) {
+          feedbackEl.className = "mini-feedback err-text";
+          feedbackEl.textContent = "يرجى تعبئة جميع الحقول المطلوبة واختيار مكان ميلاد من عالم Red Dead Redemption.";
+          return;
+        }
+
+        const owner = window.wfGetUserIdentity();
+        const record = {
+          requestId: nextRequestId(),
+          ownerDiscordId: owner.id,
+          ownerUsername: owner.username,
+          discordChannelId: CRO_DISCORD_CHANNEL_ID,
+          charId,
+          fullName,
+          birthDate,
+          gender,
+          nationality,
+          birthplace,
+          photoDataUrl,
+          photoUrl,
+          createdAt: new Date().toLocaleString("ar-EG"),
+          statusText: "تم الحفظ والإرسال إلى روم المراجعة"
+        };
+
+        try {
+          const res = await fetch("/api/identity/create", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(record)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.requestId) record.requestId = data.requestId;
+            if (data && data.discordSent) {
+              record.statusText = `تم إرسال الطلب إلى الروم (${CRO_DISCORD_CHANNEL_ID})`;
+            }
+          }
+        } catch (_) {}
+
+        const all = readRequests();
+        all.unshift(record);
+        writeRequests(all);
+
+        feedbackEl.className = "mini-feedback ok-text";
+        feedbackEl.textContent = `تم إرسال طلب الهوية بنجاح! رقم الطلب: ${record.requestId}`;
+
+        formEl.reset();
+        uploadedPhotoDataUrl = "";
+        photoPreviewImg.classList.add("hidden");
+        renderMyRequests();
+      });
+
+      window.wfRefreshIdentity = renderMyRequests;
+      renderMyRequests();
+    })();
+
+    // =========================================================================
+    // 4. نظام البائع الغير القانوني
     // =========================================================================
     (function () {
       const BM_ITEMS = [
@@ -1333,7 +2080,7 @@
     })();
 
     // =========================================================================
-    // 3. نظام وزارة الصحة (تسجيل الدخول بالإيميل والباسورد + اليونت + التقارير + المناوبة + الإنعاش والجراحة)
+    // 5. نظام وزارة الصحة
     // =========================================================================
     (function () {
       const loginView = document.getElementById("moh-login-view");
@@ -1752,7 +2499,7 @@
     })();
 
     // =========================================================================
-    // 4. نظام السرقات ووضع التجربة التفاعلي الكامل
+    // 6. نظام السرقات ووضع التجربة التفاعلي الكامل
     // =========================================================================
     (function () {
       const heistsGridEl = document.getElementById("heistsGrid");
@@ -1808,7 +2555,6 @@
         }
       };
 
-      // تعبئة بطاقات السرقات في الأعلى بأزرارها التفاعلية
       if (heistsGridEl && !heistsGridEl.children.length) {
         Object.entries(HEIST_PLANS).forEach(([id, plan]) => {
           const card = document.createElement("div");
@@ -1898,30 +2644,14 @@
         else renderBreachGame();
       }
 
-      // =========================================================================
-      // لعبة توصيل وتحريك الأحبال عبر الدوائر (الشبكة الخماسية / السداسية - 20 ثانية)
-      // =========================================================================
       function renderRopesNetworkGame(nodeCount = 5) {
         const shapeLabel = nodeCount === 6 ? "شبكة سداسية (6 حبال)" : "شبكة خماسية (5 حبال)";
-        let timeLeft = 20.0;
-        let finished = false;
-        let selectedNode = null;
-        let draggingNode = null;
-
+        let timeLeft = 20.0, finished = false, selectedNode = null, draggingNode = null;
         const initialCoords = nodeCount === 6
-          ? [
-              { x: 24, y: 34 }, { x: 64, y: 20 }, { x: 75, y: 55 },
-              { x: 54, y: 78 }, { x: 35, y: 76 }, { x: 45, y: 48 }
-            ]
-          : [
-              { x: 26, y: 40 }, { x: 65, y: 18 }, { x: 74, y: 55 },
-              { x: 38, y: 79 }, { x: 56, y: 72 }
-            ];
-
+          ? [{ x: 24, y: 34 }, { x: 64, y: 20 }, { x: 75, y: 55 }, { x: 54, y: 78 }, { x: 35, y: 76 }, { x: 45, y: 48 }]
+          : [{ x: 26, y: 40 }, { x: 65, y: 18 }, { x: 74, y: 55 }, { x: 38, y: 79 }, { x: 56, y: 72 }];
         const nodes = initialCoords.map((pt, i) => ({ id: i, x: pt.x, y: pt.y }));
-        const edges = nodeCount === 6
-          ? [[0, 3], [1, 2], [2, 5], [4, 5]]
-          : [[0, 3], [1, 2], [2, 4]];
+        const edges = nodeCount === 6 ? [[0, 3], [1, 2], [2, 5], [4, 5]] : [[0, 3], [1, 2], [2, 4]];
 
         gameContentEl.innerHTML = `
           <div class="mini-title">توصيل وتحريك الأحبال عبر الدوائر</div>
@@ -1938,7 +2668,6 @@
             <button type="button" class="btn-gold" id="rope-confirm-btn">تأكيد الشكل</button>
             <button type="button" class="btn-rope-reset" id="rope-reset-btn">إعادة ترتيب الأحبال</button>
           </div>
-          <div style="text-align:center;font-size:12px;color:#f0c855;margin-top:8px;">اسحب الدوائر أو اضغط دائرتين لتوصيل حبل بينهما — لديك 20 ثانية فقط!</div>
           <div class="mini-feedback" id="rope-fb" style="text-align:center;"></div>
         `;
 
@@ -1946,173 +2675,93 @@
         const svg = document.getElementById("rope-svg");
         const timeEl = document.getElementById("rope-time");
         const fbEl = document.getElementById("rope-fb");
-        const confirmBtn = document.getElementById("rope-confirm-btn");
-        const resetBtn = document.getElementById("rope-reset-btn");
 
         function toggleEdge(a, b) {
           if (a === b) return;
           const idx = edges.findIndex(([u, v]) => (u === a && v === b) || (u === b && v === a));
-          if (idx !== -1) {
-            edges.splice(idx, 1);
-          } else {
-            edges.push([a, b]);
-          }
+          if (idx !== -1) edges.splice(idx, 1); else edges.push([a, b]);
           renderLines();
         }
-
         function renderLines() {
           if (!svg) return;
           svg.innerHTML = edges.map(([u, v]) => {
-            const n1 = nodes[u];
-            const n2 = nodes[v];
-            return `
-              <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="rgba(74,222,128,0.35)" stroke-width="1.6" />
-              <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="#4ade80" stroke-width="0.65" />
-            `;
+            const n1 = nodes[u], n2 = nodes[v];
+            return `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="rgba(74,222,128,0.35)" stroke-width="1.6" /><line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="#4ade80" stroke-width="0.65" />`;
           }).join("");
         }
-
         function checkClosedPolygon() {
           if (edges.length !== nodeCount) return false;
           const adj = Array.from({ length: nodeCount }, () => []);
-          edges.forEach(([u, v]) => {
-            adj[u].push(v);
-            adj[v].push(u);
-          });
+          edges.forEach(([u, v]) => { adj[u].push(v); adj[v].push(u); });
           if (adj.some((list) => list.length !== 2)) return false;
-
           const visited = new Set([0]);
-          let curr = 0;
-          let prev = -1;
+          let curr = 0, prev = -1;
           for (let step = 0; step < nodeCount; step++) {
             const next = adj[curr].find((x) => x !== prev);
             if (next === undefined) return false;
-            prev = curr;
-            curr = next;
-            visited.add(curr);
+            prev = curr; curr = next; visited.add(curr);
           }
           return visited.size === nodeCount && curr === 0;
         }
-
         let movedDuringDrag = false;
-
         nodes.forEach((n) => {
           const el = document.getElementById(`rope-node-${n.id}`);
-          el.addEventListener("pointerdown", (e) => {
-            if (finished) return;
-            e.preventDefault();
-            draggingNode = n.id;
-            movedDuringDrag = false;
-          });
-
+          el.addEventListener("pointerdown", (e) => { if (finished) return; e.preventDefault(); draggingNode = n.id; movedDuringDrag = false; });
           el.addEventListener("click", () => {
             if (finished || movedDuringDrag) return;
-            if (selectedNode === null) {
-              selectedNode = n.id;
-              el.classList.add("selected");
-            } else if (selectedNode === n.id) {
-              selectedNode = null;
-              el.classList.remove("selected");
-            } else {
-              toggleEdge(selectedNode, n.id);
-              board.querySelectorAll(".rope-node").forEach((nd) => nd.classList.remove("selected"));
-              selectedNode = null;
-            }
+            if (selectedNode === null) { selectedNode = n.id; el.classList.add("selected"); }
+            else if (selectedNode === n.id) { selectedNode = null; el.classList.remove("selected"); }
+            else { toggleEdge(selectedNode, n.id); board.querySelectorAll(".rope-node").forEach((nd) => nd.classList.remove("selected")); selectedNode = null; }
           });
         });
-
         function onPointerMove(e) {
           if (draggingNode === null || finished) return;
           movedDuringDrag = true;
           const rect = board.getBoundingClientRect();
           const nx = Math.max(6, Math.min(94, ((e.clientX - rect.left) / rect.width) * 100));
           const ny = Math.max(8, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
-          nodes[draggingNode].x = nx;
-          nodes[draggingNode].y = ny;
+          nodes[draggingNode].x = nx; nodes[draggingNode].y = ny;
           const el = document.getElementById(`rope-node-${draggingNode}`);
-          if (el) {
-            el.style.left = `${nx}%`;
-            el.style.top = `${ny}%`;
-          }
+          if (el) { el.style.left = `${nx}%`; el.style.top = `${ny}%`; }
           renderLines();
         }
-
-        function onPointerUp() {
-          draggingNode = null;
-        }
-
+        function onPointerUp() { draggingNode = null; }
         window.addEventListener("pointermove", onPointerMove);
         window.addEventListener("pointerup", onPointerUp);
 
-        confirmBtn.addEventListener("click", () => {
+        document.getElementById("rope-confirm-btn").addEventListener("click", () => {
           if (finished) return;
-          if (checkClosedPolygon()) {
-            finished = true;
-            cleanupRopes();
-            completeCurrentStep(`تم تكوين ${shapeLabel} بنجاح!`);
-          } else if (fbEl) {
-            fbEl.className = "mini-feedback err-text";
-            fbEl.textContent = `الشكل غير مكتمل بعد! المطلوب ${shapeLabel} مغلقة بـ ${nodeCount} حبال متصلة (الحالي: ${edges.length} حبال).`;
-          }
+          if (checkClosedPolygon()) { finished = true; cleanupRopes(); completeCurrentStep(`تم تكوين ${shapeLabel} بنجاح!`); }
+          else if (fbEl) { fbEl.className = "mini-feedback err-text"; fbEl.textContent = `الشكل غير مكتمل بعد! (${edges.length}/${nodeCount})`; }
         });
-
-        resetBtn.addEventListener("click", () => {
-          cleanupRopes();
-          renderRopesNetworkGame(nodeCount);
-        });
+        document.getElementById("rope-reset-btn").addEventListener("click", () => { cleanupRopes(); renderRopesNetworkGame(nodeCount); });
 
         const timer = setInterval(() => {
           if (finished) return;
           timeLeft = Math.max(0, timeLeft - 0.1);
           if (timeEl) timeEl.textContent = timeLeft.toFixed(1);
-          if (timeLeft <= 0) {
-            finished = true;
-            clearInterval(timer);
-            if (fbEl) {
-              fbEl.className = "mini-feedback err-text";
-              fbEl.textContent = "انتهت 20 ثانية! اضغط إعادة ترتيب الأحبال للمحاولة مرة أخرى.";
-            }
-          }
+          if (timeLeft <= 0) { finished = true; clearInterval(timer); if (fbEl) { fbEl.className = "mini-feedback err-text"; fbEl.textContent = "انتهت 20 ثانية!"; } }
         }, 100);
 
-        function cleanupRopes() {
-          clearInterval(timer);
-          window.removeEventListener("pointermove", onPointerMove);
-          window.removeEventListener("pointerup", onPointerUp);
-        }
-
+        function cleanupRopes() { clearInterval(timer); window.removeEventListener("pointermove", onPointerMove); window.removeEventListener("pointerup", onPointerUp); }
         renderLines();
         activeCleanup = cleanupRopes;
       }
 
-      // =========================================================================
-      // لعبة البحث عن كود منوّع (غير RDR) وسط 30 رمزاً
-      // =========================================================================
       function renderVariedCodeSearchGame() {
         const prefixes = ["WF", "BLK", "VLT", "HEX", "SYS", "GHOST", "IRON", "OUT", "ARC", "CRYPT"];
         const chosenPrefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-        const targetNum = String(100 + Math.floor(Math.random() * 899));
-        const targetCode = `${chosenPrefix}-${targetNum}`;
-
-        const totalPool = 30;
+        const targetCode = `${chosenPrefix}-${String(100 + Math.floor(Math.random() * 899))}`;
         const used = new Set([targetCode]);
         const codes = [targetCode];
-
-        while (codes.length < totalPool) {
+        while (codes.length < 30) {
           const p = Math.random() < 0.65 ? chosenPrefix : prefixes[Math.floor(Math.random() * prefixes.length)];
-          const n = String(100 + Math.floor(Math.random() * 899));
-          const candidate = `${p}-${n}`;
-          if (!used.has(candidate)) {
-            used.add(candidate);
-            codes.push(candidate);
-          }
+          const candidate = `${p}-${String(100 + Math.floor(Math.random() * 899))}`;
+          if (!used.has(candidate)) { used.add(candidate); codes.push(candidate); }
         }
         codes.sort(() => Math.random() - 0.5);
-
-        let timeLeft = 15.0;
-        let mistakes = 0;
+        let timeLeft = 15.0, mistakes = 0, locked = false;
         const maxMistakes = 4;
-        let locked = false;
 
         gameContentEl.innerHTML = `
           <div class="rdr-box">
@@ -2121,66 +2770,36 @@
               <span class="rdr-target-pill">ابحث عن: ${targetCode}</span>
               <span>الأخطاء: <strong id="rdr-err" style="color:#ff6b5b;">0</strong>/${maxMistakes} | الوقت: <strong id="rdr-time" style="color:#facc15;">15.0s</strong></span>
             </div>
-            <div class="mini-sub">ابحث عن الكود <strong>${targetCode}</strong> بين 30 رمزاً واضغط عليه خلال <strong>15 ثانية</strong> (4 أخطاء تقفل المرحلة).</div>
-            <div class="rdr-grid" id="rdr-grid">
+            <div class="rdr-grid">
               ${codes.map((c) => `<button type="button" class="rdr-code-btn" data-code="${c}">${c}</button>`).join("")}
             </div>
             <button type="button" class="btn-med-ghost hidden" id="rdr-retry-btn" style="margin-top:12px;">إعادة المحاولة</button>
             <div class="mini-feedback" id="rdr-fb"></div>
           </div>
         `;
-
-        const errEl = document.getElementById("rdr-err");
-        const timeEl = document.getElementById("rdr-time");
-        const fbEl = document.getElementById("rdr-fb");
-        const retryBtn = document.getElementById("rdr-retry-btn");
-
-        function lockSearch(msg) {
-          locked = true;
-          clearInterval(timer);
-          retryBtn.classList.remove("hidden");
-          if (fbEl) {
-            fbEl.className = "mini-feedback err-text";
-            fbEl.textContent = msg;
-          }
-        }
-
+        const errEl = document.getElementById("rdr-err"), timeEl = document.getElementById("rdr-time"), fbEl = document.getElementById("rdr-fb"), retryBtn = document.getElementById("rdr-retry-btn");
+        function lockSearch(msg) { locked = true; clearInterval(timer); retryBtn.classList.remove("hidden"); if (fbEl) { fbEl.className = "mini-feedback err-text"; fbEl.textContent = msg; } }
         const timer = setInterval(() => {
           if (locked) return;
           timeLeft = Math.max(0, timeLeft - 0.1);
           if (timeEl) timeEl.textContent = `${timeLeft.toFixed(1)}s`;
-          if (timeLeft <= 0) {
-            lockSearch(`انتهى الوقت ولم يتم العثور على ${targetCode}!`);
-          }
+          if (timeLeft <= 0) lockSearch(`انتهى الوقت ولم يتم العثور على ${targetCode}!`);
         }, 100);
-
         gameContentEl.querySelectorAll(".rdr-code-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             if (locked) return;
-            if (btn.dataset.code === targetCode) {
-              clearInterval(timer);
-              completeCurrentStep(`تم العثور على الكود ${targetCode} وتجاوز التهكير!`);
-            } else {
-              mistakes += 1;
-              btn.style.opacity = "0.35";
+            if (btn.dataset.code === targetCode) { clearInterval(timer); completeCurrentStep(`تم العثور على الكود ${targetCode}!`); }
+            else {
+              mistakes += 1; btn.style.opacity = "0.35";
               if (errEl) errEl.textContent = String(mistakes);
-              if (mistakes >= maxMistakes) {
-                lockSearch("تم قفل المرحلة بسبب 4 أخطاء!");
-              } else if (fbEl) {
-                fbEl.className = "mini-feedback err-text";
-                fbEl.textContent = `الكود (${btn.dataset.code}) غير صحيح! أخطاء: ${mistakes}/${maxMistakes}`;
-              }
+              if (mistakes >= maxMistakes) lockSearch("تم قفل المرحلة بسبب 4 أخطاء!");
             }
           });
         });
-
         retryBtn.addEventListener("click", () => { clearInterval(timer); renderVariedCodeSearchGame(); });
         activeCleanup = () => clearInterval(timer);
       }
 
-      // =========================================================================
-      // توصيل الأسلاك الملونة بأسلوب Among Us خلال 10 ثوانٍ (سحب + نقر)
-      // =========================================================================
       function renderAmongUsWires10sGame() {
         const palette = [
           { id: "red", color: "#ef4444", name: "أحمر" },
@@ -2188,15 +2807,9 @@
           { id: "yellow", color: "#eab308", name: "أصفر" },
           { id: "pink", color: "#ec4899", name: "وردي" }
         ];
-
         const leftOrder = [...palette].sort(() => Math.random() - 0.5);
         const rightOrder = [...palette].sort(() => Math.random() - 0.5);
-
-        let timeLeft = 10.0;
-        let finished = false;
-        let selectedLeft = null;
-        let draggingLeft = null;
-        let pointerPos = null;
+        let timeLeft = 10.0, finished = false, selectedLeft = null, draggingLeft = null, pointerPos = null;
         const connectedMap = {};
 
         gameContentEl.innerHTML = `
@@ -2205,202 +2818,100 @@
               <span style="color:#f0c855;">توصيل الأسلاك الملونة (Among Us)</span>
               <span>الموصول: <strong id="am-done">0</strong> / ${palette.length} | الوقت: <strong id="am-time" style="color:#ff5c5c;">10.0s</strong></span>
             </div>
-            <div class="mini-sub">اسحب كل لون من اليمين إلى اللون المطابق له على اليسار (أو اضغط على اللون ثم على المطابق له) خلال <strong>10 ثوانٍ</strong>.</div>
             <div class="am-wires-board" id="am-board">
               <svg class="am-wires-svg" id="am-svg"></svg>
-              <div class="am-col-side am-col-left" id="am-left">
-                ${leftOrder.map((p) => `<button type="button" class="am-socket-btn" data-side="left" data-id="${p.id}" style="background:${p.color};" title="${p.name}"></button>`).join("")}
+              <div class="am-col-side am-col-left">
+                ${leftOrder.map((p) => `<button type="button" class="am-socket-btn" data-side="left" data-id="${p.id}" style="background:${p.color};"></button>`).join("")}
               </div>
-              <div class="am-col-side am-col-right" id="am-right">
-                ${rightOrder.map((p) => `<button type="button" class="am-socket-btn" data-side="right" data-id="${p.id}" style="background:${p.color};" title="${p.name}"></button>`).join("")}
+              <div class="am-col-side am-col-right">
+                ${rightOrder.map((p) => `<button type="button" class="am-socket-btn" data-side="right" data-id="${p.id}" style="background:${p.color};"></button>`).join("")}
               </div>
             </div>
             <button type="button" class="btn-med-ghost hidden" id="am-retry-btn">إعادة المحاولة</button>
             <div class="mini-feedback" id="am-fb"></div>
           </div>
         `;
-
-        const board = document.getElementById("am-board");
-        const svg = document.getElementById("am-svg");
-        const doneEl = document.getElementById("am-done");
-        const timeEl = document.getElementById("am-time");
-        const fbEl = document.getElementById("am-fb");
-        const retryBtn = document.getElementById("am-retry-btn");
+        const board = document.getElementById("am-board"), svg = document.getElementById("am-svg"), doneEl = document.getElementById("am-done"), timeEl = document.getElementById("am-time"), fbEl = document.getElementById("am-fb"), retryBtn = document.getElementById("am-retry-btn");
 
         function getCenter(el) {
-          const bRect = board.getBoundingClientRect();
-          const r = el.getBoundingClientRect();
-          return {
-            x: r.left - bRect.left + r.width / 2,
-            y: r.top - bRect.top + r.height / 2
-          };
+          const bRect = board.getBoundingClientRect(), r = el.getBoundingClientRect();
+          return { x: r.left - bRect.left + r.width / 2, y: r.top - bRect.top + r.height / 2 };
         }
-
         function redrawWires() {
           if (!svg) return;
           let paths = "";
           Object.entries(connectedMap).forEach(([lId, rId]) => {
-            const lBtn = board.querySelector(`[data-side="left"][data-id="${lId}"]`);
-            const rBtn = board.querySelector(`[data-side="right"][data-id="${rId}"]`);
-            const colObj = palette.find((x) => x.id === lId);
-            if (lBtn && rBtn && colObj) {
-              const p1 = getCenter(lBtn);
-              const p2 = getCenter(rBtn);
-              paths += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${colObj.color}" stroke-width="6" stroke-linecap="round" />`;
-            }
+            const lBtn = board.querySelector(`[data-side="left"][data-id="${lId}"]`), rBtn = board.querySelector(`[data-side="right"][data-id="${rId}"]`), colObj = palette.find((x) => x.id === lId);
+            if (lBtn && rBtn && colObj) { const p1 = getCenter(lBtn), p2 = getCenter(rBtn); paths += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${colObj.color}" stroke-width="6" stroke-linecap="round" />`; }
           });
-
           const activeId = draggingLeft || selectedLeft;
           if (activeId && pointerPos) {
-            const lBtn = board.querySelector(`[data-side="left"][data-id="${activeId}"]`);
-            const colObj = palette.find((x) => x.id === activeId);
-            if (lBtn && colObj) {
-              const p1 = getCenter(lBtn);
-              paths += `<line x1="${p1.x}" y1="${p1.y}" x2="${pointerPos.x}" y2="${pointerPos.y}" stroke="${colObj.color}" stroke-width="5" stroke-dasharray="6 4" stroke-linecap="round" />`;
-            }
+            const lBtn = board.querySelector(`[data-side="left"][data-id="${activeId}"]`), colObj = palette.find((x) => x.id === activeId);
+            if (lBtn && colObj) { const p1 = getCenter(lBtn); paths += `<line x1="${p1.x}" y1="${p1.y}" x2="${pointerPos.x}" y2="${pointerPos.y}" stroke="${colObj.color}" stroke-width="5" stroke-dasharray="6 4" stroke-linecap="round" />`; }
           }
           svg.innerHTML = paths;
         }
-
         function tryMatch(leftId, rightId) {
-          if (finished) return;
-          if (leftId === rightId) {
-            connectedMap[leftId] = rightId;
-            selectedLeft = null;
-            draggingLeft = null;
-            pointerPos = null;
-
-            board.querySelectorAll(".am-socket-btn").forEach((b) => b.classList.remove("selected"));
-            const lBtn = board.querySelector(`[data-side="left"][data-id="${leftId}"]`);
-            const rBtn = board.querySelector(`[data-side="right"][data-id="${rightId}"]`);
-            if (lBtn) lBtn.classList.add("matched");
-            if (rBtn) rBtn.classList.add("matched");
-
-            const count = Object.keys(connectedMap).length;
-            if (doneEl) doneEl.textContent = String(count);
-            redrawWires();
-
-            if (count >= palette.length) {
-              finished = true;
-              clearInterval(timer);
-              completeCurrentStep("تم توصيل جميع الألوان بنجاح قبل انتهاء 10 ثوانٍ!");
-            } else if (fbEl) {
-              fbEl.className = "mini-feedback ok-text";
-              fbEl.textContent = `تم التوصيل (${count}/${palette.length})`;
-            }
-          } else if (fbEl) {
-            fbEl.className = "mini-feedback err-text";
-            fbEl.textContent = "اللون غير مطابق! وصّل كل لون باللون نفسه.";
-          }
+          if (finished || leftId !== rightId) return;
+          connectedMap[leftId] = rightId; selectedLeft = null; draggingLeft = null; pointerPos = null;
+          board.querySelectorAll(".am-socket-btn").forEach((b) => b.classList.remove("selected"));
+          board.querySelector(`[data-side="left"][data-id="${leftId}"]`)?.classList.add("matched");
+          board.querySelector(`[data-side="right"][data-id="${rightId}"]`)?.classList.add("matched");
+          const count = Object.keys(connectedMap).length;
+          if (doneEl) doneEl.textContent = String(count);
+          redrawWires();
+          if (count >= palette.length) { finished = true; clearInterval(timer); completeCurrentStep("تم توصيل جميع الألوان بنجاح!"); }
         }
-
         board.querySelectorAll(`[data-side="left"]`).forEach((btn) => {
-          const id = btn.dataset.id;
           btn.addEventListener("pointerdown", (e) => {
-            if (finished || connectedMap[id]) return;
-            e.preventDefault();
-            draggingLeft = id;
-            selectedLeft = id;
-            board.querySelectorAll(".am-socket-btn").forEach((b) => b.classList.remove("selected"));
-            btn.classList.add("selected");
+            if (finished || connectedMap[btn.dataset.id]) return;
+            e.preventDefault(); draggingLeft = btn.dataset.id; selectedLeft = btn.dataset.id;
             const bRect = board.getBoundingClientRect();
             pointerPos = { x: e.clientX - bRect.left, y: e.clientY - bRect.top };
             redrawWires();
           });
         });
-
         board.addEventListener("pointermove", (e) => {
           if (!draggingLeft || finished) return;
           const bRect = board.getBoundingClientRect();
           pointerPos = { x: e.clientX - bRect.left, y: e.clientY - bRect.top };
           redrawWires();
         });
-
         function onWindowPointerUp(e) {
           if (!draggingLeft || finished) return;
-          const bRect = board.getBoundingClientRect();
-          const px = e.clientX - bRect.left;
-          const py = e.clientY - bRect.top;
-
+          const bRect = board.getBoundingClientRect(), px = e.clientX - bRect.left, py = e.clientY - bRect.top;
           let matchedRight = null;
           board.querySelectorAll(`[data-side="right"]`).forEach((rBtn) => {
             const rect = rBtn.getBoundingClientRect();
-            const rx1 = rect.left - bRect.left - 14;
-            const rx2 = rect.right - bRect.left + 14;
-            const ry1 = rect.top - bRect.top - 14;
-            const ry2 = rect.bottom - bRect.top + 14;
-            if (px >= rx1 && px <= rx2 && py >= ry1 && py <= ry2) {
-              matchedRight = rBtn.dataset.id;
-            }
+            if (px >= rect.left - bRect.left - 14 && px <= rect.right - bRect.left + 14 && py >= rect.top - bRect.top - 14 && py <= rect.bottom - bRect.top + 14) matchedRight = rBtn.dataset.id;
           });
-
-          const currentDrag = draggingLeft;
-          draggingLeft = null;
-          pointerPos = null;
-          if (matchedRight) {
-            tryMatch(currentDrag, matchedRight);
-          } else {
-            redrawWires();
-          }
+          const cur = draggingLeft; draggingLeft = null; pointerPos = null;
+          if (matchedRight) tryMatch(cur, matchedRight); else redrawWires();
         }
         window.addEventListener("pointerup", onWindowPointerUp);
-
-        board.querySelectorAll(`[data-side="right"]`).forEach((rBtn) => {
-          rBtn.addEventListener("click", () => {
-            if (finished || !selectedLeft) return;
-            tryMatch(selectedLeft, rBtn.dataset.id);
-          });
-        });
+        board.querySelectorAll(`[data-side="right"]`).forEach((rBtn) => rBtn.addEventListener("click", () => { if (!finished && selectedLeft) tryMatch(selectedLeft, rBtn.dataset.id); }));
 
         const timer = setInterval(() => {
           if (finished) return;
           timeLeft = Math.max(0, timeLeft - 0.1);
           if (timeEl) timeEl.textContent = `${timeLeft.toFixed(1)}s`;
-          if (timeLeft <= 0) {
-            finished = true;
-            clearInterval(timer);
-            retryBtn.classList.remove("hidden");
-            if (fbEl) {
-              fbEl.className = "mini-feedback err-text";
-              fbEl.textContent = "انتهت 10 ثوانٍ قبل إكمال توصيل الألوان! أعد المحاولة.";
-            }
-          }
+          if (timeLeft <= 0) { finished = true; clearInterval(timer); retryBtn.classList.remove("hidden"); if (fbEl) { fbEl.className = "mini-feedback err-text"; fbEl.textContent = "انتهت 10 ثوانٍ!"; } }
         }, 100);
-
-        retryBtn.addEventListener("click", () => {
-          window.removeEventListener("pointerup", onWindowPointerUp);
-          clearInterval(timer);
-          renderAmongUsWires10sGame();
-        });
-
-        activeCleanup = () => {
-          window.removeEventListener("pointerup", onWindowPointerUp);
-          clearInterval(timer);
-        };
+        retryBtn.addEventListener("click", () => { window.removeEventListener("pointerup", onWindowPointerUp); clearInterval(timer); renderAmongUsWires10sGame(); });
+        activeCleanup = () => { window.removeEventListener("pointerup", onWindowPointerUp); clearInterval(timer); };
       }
 
-      // التقاط الحرف الأحمر المتحرك (يتقفل إذا غلط 4 مرات)
       function renderBruteForceFallingGame() {
         const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
-        let caught = 0;
-        const needed = 4;
-        let mistakes = 0;
-        const maxMistakes = 4;
-        let timeLeft = 20;
-        let locked = false;
-        const items = [];
-        let keyHandler = null;
-
+        let caught = 0, mistakes = 0, timeLeft = 20, locked = false, keyHandler = null;
+        const needed = 4, maxMistakes = 4, items = [];
         gameContentEl.innerHTML = `
           <div class="bf-box">
             <div class="bf-header">
               <span class="bf-title-ar">اختراق النظام — التقاط الحرف الأحمر</span>
               <span>الهدف: <strong id="bf-caught">0</strong>/${needed} | الأخطاء: <strong id="bf-err" style="color:#ff6b5b;">0</strong>/${maxMistakes} | الوقت: <strong id="bf-time">${timeLeft}s</strong></span>
             </div>
-            <div class="mini-sub">اضغط على <strong>الحرف الأحمر</strong> أو <strong>Enter</strong>. تنبيه: <strong>4 أخطاء تقفل المرحلة</strong>.</div>
-            <div class="bf-stage" id="bf-stage">
-              <div class="bf-scan-line"></div>
-            </div>
+            <div class="bf-stage" id="bf-stage"><div class="bf-scan-line"></div></div>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
               <button type="button" class="btn btn-gold" id="bf-enter-btn">التقاط الحرف الأحمر (Enter)</button>
               <button type="button" class="btn-med-ghost hidden" id="bf-retry-btn">إعادة المحاولة</button>
@@ -2408,155 +2919,65 @@
             <div class="mini-feedback" id="bf-fb"></div>
           </div>
         `;
+        const stage = document.getElementById("bf-stage"), caughtEl = document.getElementById("bf-caught"), errEl = document.getElementById("bf-err"), timeEl = document.getElementById("bf-time"), fbEl = document.getElementById("bf-fb"), enterBtn = document.getElementById("bf-enter-btn"), retryBtn = document.getElementById("bf-retry-btn");
 
-        const stage = document.getElementById("bf-stage");
-        const caughtEl = document.getElementById("bf-caught");
-        const errEl = document.getElementById("bf-err");
-        const timeEl = document.getElementById("bf-time");
-        const fbEl = document.getElementById("bf-fb");
-        const enterBtn = document.getElementById("bf-enter-btn");
-        const retryBtn = document.getElementById("bf-retry-btn");
-
-        function lockStage(msg) {
-          locked = true;
-          clearInterval(spawnTimer);
-          clearInterval(moveTimer);
-          clearInterval(clockTimer);
-          enterBtn.disabled = true;
-          retryBtn.classList.remove("hidden");
-          if (fbEl) {
-            fbEl.className = "mini-feedback err-text";
-            fbEl.textContent = msg;
-          }
-        }
-
+        function lockStage(msg) { locked = true; clearInterval(spawnTimer); clearInterval(moveTimer); clearInterval(clockTimer); enterBtn.disabled = true; retryBtn.classList.remove("hidden"); if (fbEl) { fbEl.className = "mini-feedback err-text"; fbEl.textContent = msg; } }
         function registerMistake(msg) {
           if (locked) return;
-          mistakes += 1;
-          if (errEl) errEl.textContent = String(mistakes);
-          if (mistakes >= maxMistakes) {
-            lockStage("تم قفل المرحلة بسبب ارتكاب 4 أخطاء!");
-          } else if (fbEl) {
-            fbEl.className = "mini-feedback err-text";
-            fbEl.textContent = `${msg} (${mistakes}/${maxMistakes})`;
-          }
+          mistakes += 1; if (errEl) errEl.textContent = String(mistakes);
+          if (mistakes >= maxMistakes) lockStage("تم قفل المرحلة بسبب 4 أخطاء!");
+          else if (fbEl) { fbEl.className = "mini-feedback err-text"; fbEl.textContent = `${msg} (${mistakes}/${maxMistakes})`; }
         }
-
         function spawnLetter(forceRed = false) {
           if (!stage || locked) return;
           const el = document.createElement("div");
           const isRed = forceRed || items.filter((x) => x.isRed).length === 0;
-          const ch = letters[Math.floor(Math.random() * letters.length)];
-          const xPct = 8 + Math.random() * 82;
-          const speed = isRed ? 2.7 + Math.random() * 1.1 : 3.2 + Math.random() * 1.6;
-
           el.className = `bf-falling-char ${isRed ? "red-target" : ""}`;
-          el.textContent = ch;
-          el.style.left = `${xPct}%`;
+          el.textContent = letters[Math.floor(Math.random() * letters.length)];
+          el.style.left = `${8 + Math.random() * 82}%`;
           el.style.top = `-36px`;
-
-          const obj = { el, y: -36, speed, isRed, hit: false };
-
+          const obj = { el, y: -36, speed: isRed ? 2.7 + Math.random() * 1.1 : 3.2 + Math.random() * 1.6, isRed, hit: false };
           function handleHit(e) {
             if (e) e.stopPropagation();
             if (locked || obj.hit) return;
             if (obj.isRed) {
-              obj.hit = true;
-              caught += 1;
-              if (caughtEl) caughtEl.textContent = String(caught);
-              el.remove();
-              const idx = items.indexOf(obj);
-              if (idx !== -1) items.splice(idx, 1);
-
-              if (caught >= needed) {
-                cleanupAll();
-                completeCurrentStep("تم التقاط جميع الأحرف الحمراء بنجاح!");
-              } else if (fbEl) {
-                fbEl.className = "mini-feedback ok-text";
-                fbEl.textContent = `ممتاز! تم التقاط حرف أحمر (${caught}/${needed}).`;
-              }
-            } else {
-              registerMistake("خطأ! هذا ليس الحرف الأحمر.");
-            }
+              obj.hit = true; caught += 1; if (caughtEl) caughtEl.textContent = String(caught);
+              el.remove(); const idx = items.indexOf(obj); if (idx !== -1) items.splice(idx, 1);
+              if (caught >= needed) { cleanupAll(); completeCurrentStep("تم التقاط جميع الأحرف الحمراء بنجاح!"); }
+            } else registerMistake("خطأ! هذا ليس الحرف الأحمر.");
           }
-
-          el.addEventListener("click", handleHit);
-          obj.triggerHit = handleHit;
-          stage.appendChild(el);
-          items.push(obj);
+          el.addEventListener("click", handleHit); obj.triggerHit = handleHit;
+          stage.appendChild(el); items.push(obj);
         }
-
-        function captureCurrentRed() {
-          if (locked) return;
-          const redObj = items.find((x) => x.isRed && !x.hit);
-          if (redObj && redObj.triggerHit) redObj.triggerHit();
-        }
-
-        enterBtn.addEventListener("click", captureCurrentRed);
+        enterBtn.addEventListener("click", () => { const r = items.find((x) => x.isRed && !x.hit); if (r?.triggerHit) r.triggerHit(); });
         retryBtn.addEventListener("click", () => { cleanupAll(); renderBruteForceFallingGame(); });
-
-        keyHandler = (e) => {
-          if (e.key === "Enter" && document.getElementById("bf-stage")) {
-            e.preventDefault();
-            captureCurrentRed();
-          }
-        };
+        keyHandler = (e) => { if (e.key === "Enter" && document.getElementById("bf-stage")) { e.preventDefault(); const r = items.find((x) => x.isRed && !x.hit); if (r?.triggerHit) r.triggerHit(); } };
         document.addEventListener("keydown", keyHandler);
-
         spawnLetter(true);
         const spawnTimer = setInterval(() => spawnLetter(false), 680);
-
         const moveTimer = setInterval(() => {
           if (locked) return;
           for (let i = items.length - 1; i >= 0; i--) {
-            const it = items[i];
-            it.y += it.speed * 2.2;
-            it.el.style.top = `${it.y}px`;
+            const it = items[i]; it.y += it.speed * 2.2; it.el.style.top = `${it.y}px`;
             if (it.y > 235) {
-              const missedRed = it.isRed && !it.hit;
-              it.el.remove();
-              items.splice(i, 1);
-              if (missedRed) {
-                registerMistake("فاتك الحرف الأحمر قبل التقاطه!");
-                if (locked) return;
-              }
+              const missedRed = it.isRed && !it.hit; it.el.remove(); items.splice(i, 1);
+              if (missedRed) { registerMistake("فاتك الحرف الأحمر قبل التقاطه!"); if (locked) return; }
             }
           }
           if (!items.some((x) => x.isRed)) spawnLetter(true);
         }, 24);
-
-        const clockTimer = setInterval(() => {
-          timeLeft -= 1;
-          if (timeEl) timeEl.textContent = `${timeLeft}s`;
-          if (timeLeft <= 0 && !locked) {
-            lockStage("انتهى الوقت وتم قفل المرحلة!");
-          }
-        }, 1000);
-
-        function cleanupAll() {
-          clearInterval(spawnTimer); clearInterval(moveTimer); clearInterval(clockTimer);
-          if (keyHandler) document.removeEventListener("keydown", keyHandler);
-          items.forEach((x) => x.el.remove());
-          items.length = 0;
-        }
+        const clockTimer = setInterval(() => { timeLeft -= 1; if (timeEl) timeEl.textContent = `${timeLeft}s`; if (timeLeft <= 0 && !locked) lockStage("انتهى الوقت وتم قفل المرحلة!"); }, 1000);
+        function cleanupAll() { clearInterval(spawnTimer); clearInterval(moveTimer); clearInterval(clockTimer); if (keyHandler) document.removeEventListener("keydown", keyHandler); items.forEach((x) => x.el.remove()); items.length = 0; }
         activeCleanup = cleanupAll;
       }
 
-      // المستطيلات المتحركة والخط الأحمر الثابت (15 ثانية + حد 4 أخطاء)
       function renderDataCrackBarsGame() {
         const colsCount = 7;
-        let activeCol = 0;
-        let lockedCount = 0;
-        let mistakes = 0;
+        let activeCol = 0, lockedCount = 0, mistakes = 0, timeLeft = 15.0, stageLocked = false, keyHandler = null;
         const maxMistakes = 4;
-        let timeLeft = 15.0;
-        let stageLocked = false;
-        let keyHandler = null;
-
         gameContentEl.innerHTML = `
           <div class="dc-box">
             <div class="dc-title-ar">كسر البيانات — إيقاف المستطيلات على الخط الأحمر</div>
-            <div class="mini-sub">أوقف المستطيلات على <strong>الخط الأحمر الثابت</strong> خلال <strong>15 ثانية</strong> (4 أخطاء تقفل المرحلة).</div>
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:800;font-size:13px;">
               <span>المثبّت: <strong id="dc-count">0</strong>/${colsCount}</span>
               <span>الأخطاء: <strong id="dc-err" style="color:#ff6b5b;">0</strong>/${maxMistakes}</span>
@@ -2565,139 +2986,66 @@
             <div class="dc-arena">
               <div class="dc-red-line"></div>
               <div class="dc-bars-row" id="dc-bars-row">
-                ${Array.from({ length: colsCount }, (_, idx) => `
-                  <div class="dc-bar-col">
-                    <div class="dc-mover ${idx === 0 ? "active-col" : ""}" id="dc-mover-${idx}" data-col="${idx}"></div>
-                  </div>
-                `).join("")}
+                ${Array.from({ length: colsCount }, (_, idx) => `<div class="dc-bar-col"><div class="dc-mover ${idx === 0 ? "active-col" : ""}" id="dc-mover-${idx}" data-col="${idx}"></div></div>`).join("")}
               </div>
             </div>
-            <div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;">
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
               <button type="button" class="btn btn-gold" id="dc-stop-btn">تثبيت المستطيل (Enter)</button>
               <button type="button" class="btn-med-ghost hidden" id="dc-retry-btn">إعادة المحاولة</button>
             </div>
             <div class="mini-feedback" id="dc-fb"></div>
           </div>
         `;
-
-        const fbEl = document.getElementById("dc-fb");
-        const countEl = document.getElementById("dc-count");
-        const errEl = document.getElementById("dc-err");
-        const timeEl = document.getElementById("dc-time");
-        const stopBtn = document.getElementById("dc-stop-btn");
-        const retryBtn = document.getElementById("dc-retry-btn");
-
-        const movers = Array.from({ length: colsCount }, (_, idx) => ({
-          idx,
-          el: document.getElementById(`dc-mover-${idx}`),
-          y: 25 + ((idx * 23) % 120),
-          dir: idx % 2 === 0 ? 1 : -1,
-          speed: 2.3 + (idx % 3) * 0.65,
-          locked: false
-        }));
-
-        function lockBarsStage(msg) {
-          stageLocked = true;
-          clearInterval(moveTimer);
-          clearInterval(clockTimer);
-          stopBtn.disabled = true;
-          retryBtn.classList.remove("hidden");
-          if (fbEl) {
-            fbEl.className = "mini-feedback err-text";
-            fbEl.textContent = msg;
-          }
-        }
-
+        const fbEl = document.getElementById("dc-fb"), countEl = document.getElementById("dc-count"), errEl = document.getElementById("dc-err"), timeEl = document.getElementById("dc-time"), stopBtn = document.getElementById("dc-stop-btn"), retryBtn = document.getElementById("dc-retry-btn");
+        const movers = Array.from({ length: colsCount }, (_, idx) => ({ idx, el: document.getElementById(`dc-mover-${idx}`), y: 25 + ((idx * 23) % 120), dir: idx % 2 === 0 ? 1 : -1, speed: 2.3 + (idx % 3) * 0.65, locked: false }));
+        function lockBarsStage(msg) { stageLocked = true; clearInterval(moveTimer); clearInterval(clockTimer); stopBtn.disabled = true; retryBtn.classList.remove("hidden"); if (fbEl) { fbEl.className = "mini-feedback err-text"; fbEl.textContent = msg; } }
         const moveTimer = setInterval(() => {
           if (stageLocked) return;
           movers.forEach((m) => {
             if (m.locked || !m.el) return;
             m.y += m.dir * m.speed;
-            if (m.y >= 152) { m.y = 152; m.dir = -1; }
-            else if (m.y <= 8) { m.y = 8; m.dir = 1; }
+            if (m.y >= 152) { m.y = 152; m.dir = -1; } else if (m.y <= 8) { m.y = 8; m.dir = 1; }
             m.el.style.top = `${m.y}px`;
           });
         }, 20);
-
         const clockTimer = setInterval(() => {
           if (stageLocked) return;
           timeLeft = Math.max(0, timeLeft - 0.1);
           if (timeEl) timeEl.textContent = `${timeLeft.toFixed(1)}s`;
-          if (timeLeft <= 0) {
-            lockBarsStage("انتهت 15 ثانية وتم قفل المرحلة!");
-          }
+          if (timeLeft <= 0) lockBarsStage("انتهت 15 ثانية وتم قفل المرحلة!");
         }, 100);
-
         function tryLockCol(colIndex) {
           if (stageLocked) return;
           const target = movers[colIndex];
           if (!target || target.locked) return;
-
-          const diff = Math.abs(target.y - 81);
-          if (diff <= 24) {
-            target.locked = true;
-            target.y = 81;
-            target.el.style.top = "81px";
-            target.el.classList.remove("active-col");
-            target.el.classList.add("locked-ok");
-            lockedCount += 1;
-            if (countEl) countEl.textContent = String(lockedCount);
-
-            if (lockedCount >= colsCount) {
-              cleanupAll();
-              completeCurrentStep("تم تثبيت جميع المستطيلات على الخط الأحمر بنجاح!");
-              return;
-            }
+          if (Math.abs(target.y - 81) <= 24) {
+            target.locked = true; target.y = 81; target.el.style.top = "81px";
+            target.el.classList.remove("active-col"); target.el.classList.add("locked-ok");
+            lockedCount += 1; if (countEl) countEl.textContent = String(lockedCount);
+            if (lockedCount >= colsCount) { cleanupAll(); completeCurrentStep("تم تثبيت جميع المستطيلات بنجاح!"); return; }
             const nextFree = movers.find((x) => !x.locked);
-            if (nextFree) {
-              activeCol = nextFree.idx;
-              nextFree.el.classList.add("active-col");
-            }
+            if (nextFree) { activeCol = nextFree.idx; nextFree.el.classList.add("active-col"); }
           } else {
-            mistakes += 1;
-            if (errEl) errEl.textContent = String(mistakes);
-            if (mistakes >= maxMistakes) {
-              lockBarsStage("تم قفل المرحلة بسبب 4 أخطاء!");
-            } else if (fbEl) {
-              fbEl.className = "mini-feedback err-text";
-              fbEl.textContent = `خطأ (${mistakes}/${maxMistakes})! أوقف المستطيل عند الخط الأحمر.`;
-            }
+            mistakes += 1; if (errEl) errEl.textContent = String(mistakes);
+            if (mistakes >= maxMistakes) lockBarsStage("تم قفل المرحلة بسبب 4 أخطاء!");
           }
         }
-
         movers.forEach((m) => m.el.addEventListener("click", () => tryLockCol(m.idx)));
         stopBtn.addEventListener("click", () => tryLockCol(activeCol));
         retryBtn.addEventListener("click", () => { cleanupAll(); renderDataCrackBarsGame(); });
-
-        keyHandler = (e) => {
-          if (e.key === "Enter" && document.getElementById("dc-bars-row")) {
-            e.preventDefault();
-            tryLockCol(activeCol);
-          }
-        };
+        keyHandler = (e) => { if (e.key === "Enter" && document.getElementById("dc-bars-row")) { e.preventDefault(); tryLockCol(activeCol); } };
         document.addEventListener("keydown", keyHandler);
-
-        function cleanupAll() {
-          clearInterval(moveTimer); clearInterval(clockTimer);
-          if (keyHandler) document.removeEventListener("keydown", keyHandler);
-        }
+        function cleanupAll() { clearInterval(moveTimer); clearInterval(clockTimer); if (keyHandler) document.removeEventListener("keydown", keyHandler); }
         activeCleanup = cleanupAll;
       }
 
-      // شبكة الرموز والتسلسلات (متغيرة 5×5 و 7×7 + 15 ثانية + حد 4 أخطاء)
       function renderBreachMatrixGame() {
         const gridSize = Math.random() < 0.5 ? 5 : 7;
-        const totalCells = gridSize * gridSize;
         const pool = ["55", "E9", "1C", "7A", "BD", "3F", "92", "C4"];
-        const matrix = Array.from({ length: totalCells }, () => pool[Math.floor(Math.random() * pool.length)]);
-        const seqLen = gridSize === 7 ? 4 : 3;
-        const targetSeq = Array.from({ length: seqLen }, () => pool[Math.floor(Math.random() * pool.length)]);
-
-        let stepIdx = 0;
-        let mistakes = 0;
+        const matrix = Array.from({ length: gridSize * gridSize }, () => pool[Math.floor(Math.random() * pool.length)]);
+        const targetSeq = Array.from({ length: gridSize === 7 ? 4 : 3 }, () => pool[Math.floor(Math.random() * pool.length)]);
+        let stepIdx = 0, mistakes = 0, timeLeft = 15.0, locked = false;
         const maxMistakes = 4;
-        let timeLeft = 15.0;
-        let locked = false;
 
         gameContentEl.innerHTML = `
           <div class="bg-box">
@@ -2705,79 +3053,39 @@
               <span style="color:#60a5fa;">اختراق شبكة الرموز (${gridSize}×${gridSize})</span>
               <span>الأخطاء: <strong id="bg-err" style="color:#ff6b5b;">0</strong>/${maxMistakes} | الوقت: <strong id="bg-time" style="color:#facc15;">15.0s</strong></span>
             </div>
-            <div class="mini-sub">اضغط على الرموز المطلوبة بالترتيب الموضح خلال <strong>15 ثانية</strong> (4 أخطاء تقفل المرحلة).</div>
             <div class="bg-layout">
-              <div class="bg-matrix" id="bg-matrix" style="grid-template-columns: repeat(${gridSize}, 1fr);">
-                ${matrix.map((code, i) => `<button type="button" class="bg-cell-btn" data-idx="${i}" data-code="${code}" style="padding:${gridSize === 7 ? "8px 4px" : "12px 6px"};font-size:${gridSize === 7 ? "13px" : "16px"};">${code}</button>`).join("")}
+              <div class="bg-matrix" style="grid-template-columns: repeat(${gridSize}, 1fr);">
+                ${matrix.map((code, i) => `<button type="button" class="bg-cell-btn" data-idx="${i}" data-code="${code}">${code}</button>`).join("")}
               </div>
               <div class="bg-side-panel">
-                <div style="font-size:13px;font-weight:800;color:#93c5fd;">التسلسل المطلوب (${gridSize}×${gridSize}):</div>
-                <div class="bg-seq-chips" id="bg-seq-chips">
-                  ${targetSeq.map((c, i) => `<span class="bg-chip" id="bg-chip-${i}">${c}</span>`).join("")}
-                </div>
+                <div style="font-size:13px;font-weight:800;color:#93c5fd;">التسلسل المطلوب:</div>
+                <div class="bg-seq-chips">${targetSeq.map((c, i) => `<span class="bg-chip" id="bg-chip-${i}">${c}</span>`).join("")}</div>
                 <button type="button" class="btn-med-ghost hidden" id="bg-retry-btn" style="margin-top:14px;width:100%;">إعادة المحاولة</button>
               </div>
             </div>
             <div class="mini-feedback" id="bg-fb"></div>
           </div>
         `;
-
-        const errEl = document.getElementById("bg-err");
-        const timeEl = document.getElementById("bg-time");
-        const fbEl = document.getElementById("bg-fb");
-        const retryBtn = document.getElementById("bg-retry-btn");
-
-        function lockBreach(msg) {
-          locked = true;
-          clearInterval(clockTimer);
-          retryBtn.classList.remove("hidden");
-          if (fbEl) {
-            fbEl.className = "mini-feedback err-text";
-            fbEl.textContent = msg;
-          }
-        }
-
+        const errEl = document.getElementById("bg-err"), timeEl = document.getElementById("bg-time"), fbEl = document.getElementById("bg-fb"), retryBtn = document.getElementById("bg-retry-btn");
+        function lockBreach(msg) { locked = true; clearInterval(clockTimer); retryBtn.classList.remove("hidden"); if (fbEl) { fbEl.className = "mini-feedback err-text"; fbEl.textContent = msg; } }
         const clockTimer = setInterval(() => {
           if (locked) return;
           timeLeft = Math.max(0, timeLeft - 0.1);
           if (timeEl) timeEl.textContent = `${timeLeft.toFixed(1)}s`;
-          if (timeLeft <= 0) {
-            lockBreach("انتهت 15 ثانية وتم قفل المرحلة!");
-          }
+          if (timeLeft <= 0) lockBreach("انتهت 15 ثانية وتم قفل المرحلة!");
         }, 100);
-
         gameContentEl.querySelectorAll(".bg-cell-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             if (locked || btn.classList.contains("picked")) return;
-            const pickedCode = btn.dataset.code;
-            const expectedCode = targetSeq[stepIdx];
-
-            if (pickedCode === expectedCode) {
-              btn.classList.add("picked");
-              const chip = document.getElementById(`bg-chip-${stepIdx}`);
-              if (chip) chip.classList.add("done");
-              stepIdx += 1;
-
-              if (stepIdx >= targetSeq.length) {
-                clearInterval(clockTimer);
-                completeCurrentStep(`تم إكمال تسلسل شبكة ${gridSize}×${gridSize} بنجاح!`);
-              } else if (fbEl) {
-                fbEl.className = "mini-feedback ok-text";
-                fbEl.textContent = `تم التقاط الرمز ${pickedCode} (${stepIdx}/${targetSeq.length})`;
-              }
+            if (btn.dataset.code === targetSeq[stepIdx]) {
+              btn.classList.add("picked"); document.getElementById(`bg-chip-${stepIdx}`)?.classList.add("done"); stepIdx += 1;
+              if (stepIdx >= targetSeq.length) { clearInterval(clockTimer); completeCurrentStep(`تم إكمال تسلسل شبكة ${gridSize}×${gridSize}!`); }
             } else {
-              mistakes += 1;
-              if (errEl) errEl.textContent = String(mistakes);
-              if (mistakes >= maxMistakes) {
-                lockBreach("تم قفل المرحلة بسبب 4 أخطاء!");
-              } else if (fbEl) {
-                fbEl.className = "mini-feedback err-text";
-                fbEl.textContent = `رمز خاطئ! المطلوب الآن: ${expectedCode} (أخطاء ${mistakes}/${maxMistakes})`;
-              }
+              mistakes += 1; if (errEl) errEl.textContent = String(mistakes);
+              if (mistakes >= maxMistakes) lockBreach("تم قفل المرحلة بسبب 4 أخطاء!");
             }
           });
         });
-
         retryBtn.addEventListener("click", () => { clearInterval(clockTimer); renderBreachMatrixGame(); });
         activeCleanup = () => clearInterval(clockTimer);
       }
@@ -2790,65 +3098,39 @@
           `<path d="M55 35 L105 135 M105 35 L55 135" fill="none" stroke="#9be7c4" stroke-width="4"/>`
         ];
         const targetIdx = Math.floor(Math.random() * patterns.length);
-        let picked = [];
-        let timeLeft = 25;
-
+        let picked = [], timeLeft = 25;
         gameContentEl.innerHTML = `
           <div class="mini-title">تهكير واستنساخ البصمة</div>
           <div class="fp-terminal">
             <div class="fp-topbar"><span>FINGERPRINT HACKER</span><span class="fp-clock" id="fp-timer">${timeLeft}s</span></div>
             <div class="fp-workspace">
-              <div class="fp-panel-box">
-                <div class="fp-panel-label">TARGET</div>
-                <div class="fp-target-view"><svg class="fp-target-svg" viewBox="0 0 160 190">${patterns[targetIdx]}</svg></div>
-              </div>
-              <div class="fp-panel-box">
-                <div class="fp-panel-label">PATTERNS</div>
-                <div class="fp-components-grid">
-                  ${patterns.map((p, i) => `<button type="button" class="fp-comp-btn" data-fp="${i}"><svg viewBox="0 0 160 190" style="width:100%;height:100%;">${p}</svg></button>`).join("")}
-                </div>
-              </div>
+              <div class="fp-panel-box"><div class="fp-panel-label">TARGET</div><div class="fp-target-view"><svg class="fp-target-svg" viewBox="0 0 160 190">${patterns[targetIdx]}</svg></div></div>
+              <div class="fp-panel-box"><div class="fp-panel-label">PATTERNS</div><div class="fp-components-grid">${patterns.map((p, i) => `<button type="button" class="fp-comp-btn" data-fp="${i}"><svg viewBox="0 0 160 190" style="width:100%;height:100%;">${p}</svg></button>`).join("")}</div></div>
             </div>
             <div class="fp-actions"><button type="button" class="btn btn-gold" id="fp-verify-btn">مطابقة البصمة</button></div>
           </div>
           <div class="mini-feedback" id="fp-fb"></div>
         `;
-
-        const timerEl = document.getElementById("fp-timer");
-        const fbEl = document.getElementById("fp-fb");
-        const interval = setInterval(() => {
-          timeLeft -= 1;
-          if (timerEl) timerEl.textContent = `${timeLeft}s`;
-          if (timeLeft <= 0) clearInterval(interval);
-        }, 1000);
-
+        const timerEl = document.getElementById("fp-timer"), fbEl = document.getElementById("fp-fb");
+        const interval = setInterval(() => { timeLeft -= 1; if (timerEl) timerEl.textContent = `${timeLeft}s`; if (timeLeft <= 0) clearInterval(interval); }, 1000);
         gameContentEl.querySelectorAll(".fp-comp-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.fp);
-            btn.classList.toggle("picked");
-            if (picked.includes(idx)) picked = picked.filter((x) => x !== idx);
-            else picked.push(idx);
+            const idx = Number(btn.dataset.fp); btn.classList.toggle("picked");
+            if (picked.includes(idx)) picked = picked.filter((x) => x !== idx); else picked.push(idx);
           });
         });
-
         document.getElementById("fp-verify-btn").addEventListener("click", () => {
           if (picked.includes(targetIdx)) { clearInterval(interval); completeCurrentStep("تمت مطابقة البصمة."); }
           else if (fbEl) { fbEl.className = "mini-feedback err-text"; fbEl.textContent = "البصمة غير مطابقة."; }
         });
-
         activeCleanup = () => clearInterval(interval);
       }
 
       function renderLockpickGame() {
         let pos = 0, dir = 1;
         gameContentEl.innerHTML = `<div class="mini-title">فك القفل المتحرك</div><div class="lockpick-track"><div class="lock-zone"></div><div class="lock-pin" id="lp-pin"></div></div><button type="button" class="btn btn-gold" id="lp-stop-btn">تثبيت القفل</button><div class="mini-feedback" id="lp-fb"></div>`;
-        const pin = document.getElementById("lp-pin");
-        const fb = document.getElementById("lp-fb");
-        const timer = setInterval(() => {
-          pos += dir * 2.5;
-          if (pos >= 94) { pos = 94; dir = -1; } else if (pos <= 0) { pos = 0; dir = 1; }
-          if (pin) pin.style.left = `${pos}%`;
-        }, 20);
+        const pin = document.getElementById("lp-pin"), fb = document.getElementById("lp-fb");
+        const timer = setInterval(() => { pos += dir * 2.5; if (pos >= 94) { pos = 94; dir = -1; } else if (pos <= 0) { pos = 0; dir = 1; } if (pin) pin.style.left = `${pos}%`; }, 20);
         document.getElementById("lp-stop-btn").addEventListener("click", () => {
           if (pos >= 39 && pos <= 54) { clearInterval(timer); completeCurrentStep("تم فتح القفل المتحرك."); }
           else if (fb) { fb.className = "mini-feedback err-text"; fb.textContent = "خارج المنطقة الخضراء!"; }
@@ -2856,20 +3138,11 @@
         activeCleanup = () => clearInterval(timer);
       }
 
-      // قفل الخزنة الدائري (180°)
       function renderVaultRingGame() {
-        let angle = 0;
-        let progress = 0;
-        let hits = 0;
-        const neededHits = 3;
-        const targetAngle = 180;
-        const tolerance = 42;
-        let finished = false;
-        let keyHandler = null;
-
+        let angle = 0, progress = 0, hits = 0, finished = false, keyHandler = null;
+        const neededHits = 3, targetAngle = 180, tolerance = 42;
         gameContentEl.innerHTML = `
           <div class="mini-title">قفل الخزنة الدائري (180°)</div>
-          <div class="mini-sub">اضغط زر <strong>تثبيت المؤشر (Space / Enter)</strong> عندما يصل المؤشر الأبيض إلى العلامة الخضراء بالأسفل (حول 180°).</div>
           <div class="vault-lock-panel">
             <div class="vault-lock-header">
               <span>الزاوية الحالية: <strong id="vr-angle" style="color:#f0c855;">0°</strong></span>
@@ -2878,9 +3151,7 @@
             <div class="vault-lock-stage">
               <div class="vault-target-marker"></div>
               <div class="vault-cylinder-core"></div>
-              <div class="vault-pick-line" id="vr-line" style="transform:rotate(0deg);">
-                <div class="vault-pick-tip"></div>
-              </div>
+              <div class="vault-pick-line" id="vr-line" style="transform:rotate(0deg);"><div class="vault-pick-tip"></div></div>
               <div class="vault-center-cap"></div>
             </div>
             <div class="vault-meter-bar"><div class="vault-meter-fill" id="vr-bar"></div></div>
@@ -2891,65 +3162,27 @@
             <div class="mini-feedback" id="vr-fb"></div>
           </div>
         `;
-
-        const lineEl = document.getElementById("vr-line");
-        const barEl = document.getElementById("vr-bar");
-        const angleEl = document.getElementById("vr-angle");
-        const hitsEl = document.getElementById("vr-hits");
-        const fbEl = document.getElementById("vr-fb");
-        const fixBtn = document.getElementById("vr-btn");
-        const retryBtn = document.getElementById("vr-retry-btn");
-
+        const lineEl = document.getElementById("vr-line"), barEl = document.getElementById("vr-bar"), angleEl = document.getElementById("vr-angle"), hitsEl = document.getElementById("vr-hits"), fbEl = document.getElementById("vr-fb"), fixBtn = document.getElementById("vr-btn"), retryBtn = document.getElementById("vr-retry-btn");
         const timer = setInterval(() => {
           if (finished) return;
           angle = (angle + 3.0) % 360;
           if (lineEl) lineEl.style.transform = `rotate(${angle.toFixed(0)}deg)`;
           if (angleEl) angleEl.textContent = `${Math.round(angle)}°`;
         }, 25);
-
         function triggerLock() {
           if (finished) return;
-          const diff = Math.abs(angle - targetAngle);
-          if (diff <= tolerance) {
-            hits += 1;
-            progress = Math.min(100, Math.round((hits / neededHits) * 100));
+          if (Math.abs(angle - targetAngle) <= tolerance) {
+            hits += 1; progress = Math.min(100, Math.round((hits / neededHits) * 100));
             if (hitsEl) hitsEl.textContent = String(hits);
             if (barEl) barEl.style.width = `${progress}%`;
-
-            if (hits >= neededHits) {
-              finished = true;
-              clearInterval(timer);
-              if (keyHandler) document.removeEventListener("keydown", keyHandler);
-              completeCurrentStep("تم فتح قفل الخزنة الدائري بنجاح!");
-            } else if (fbEl) {
-              fbEl.className = "mini-feedback ok-text";
-              fbEl.textContent = `تم التثبيت (${hits}/${neededHits})! انتظر الدورة القادمة عند 180°.`;
-            }
-          } else if (fbEl) {
-            fbEl.className = "mini-feedback err-text";
-            fbEl.textContent = `الزاوية الآن ${Math.round(angle)}° — اضغط عندما يكون المؤشر عند العلامة الخضراء بالأسفل (180°).`;
-          }
+            if (hits >= neededHits) { finished = true; clearInterval(timer); if (keyHandler) document.removeEventListener("keydown", keyHandler); completeCurrentStep("تم فتح قفل الخزنة الدائري بنجاح!"); }
+          } else if (fbEl) { fbEl.className = "mini-feedback err-text"; fbEl.textContent = `الزاوية الآن ${Math.round(angle)}° — اضغط عند 180°.`; }
         }
-
         fixBtn.addEventListener("click", triggerLock);
-        retryBtn.addEventListener("click", () => {
-          clearInterval(timer);
-          if (keyHandler) document.removeEventListener("keydown", keyHandler);
-          renderVaultRingGame();
-        });
-
-        keyHandler = (e) => {
-          if ((e.key === " " || e.key === "Enter") && document.getElementById("vr-btn")) {
-            e.preventDefault();
-            triggerLock();
-          }
-        };
+        retryBtn.addEventListener("click", () => { clearInterval(timer); if (keyHandler) document.removeEventListener("keydown", keyHandler); renderVaultRingGame(); });
+        keyHandler = (e) => { if ((e.key === " " || e.key === "Enter") && document.getElementById("vr-btn")) { e.preventDefault(); triggerLock(); } };
         document.addEventListener("keydown", keyHandler);
-
-        activeCleanup = () => {
-          clearInterval(timer);
-          if (keyHandler) document.removeEventListener("keydown", keyHandler);
-        };
+        activeCleanup = () => { clearInterval(timer); if (keyHandler) document.removeEventListener("keydown", keyHandler); };
       }
 
       function renderNumbersGame() {
@@ -2960,11 +3193,7 @@
         const timer = setInterval(() => { timeLeft -= 0.2; if (timeEl) timeEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`; if (timeLeft <= 0) clearInterval(timer); }, 200);
         gameContentEl.querySelectorAll(".num-tile").forEach((tile) => {
           tile.addEventListener("click", () => {
-            if (Number(tile.dataset.n) === nextNum) {
-              tile.classList.add("done"); nextNum += 1;
-              if (nextEl) nextEl.textContent = String(nextNum);
-              if (nextNum > 16) { clearInterval(timer); completeCurrentStep("تم ترتيب جميع الأرقام."); }
-            }
+            if (Number(tile.dataset.n) === nextNum) { tile.classList.add("done"); nextNum += 1; if (nextEl) nextEl.textContent = String(nextNum); if (nextNum > 16) { clearInterval(timer); completeCurrentStep("تم ترتيب جميع الأرقام."); } }
           });
         });
         activeCleanup = () => clearInterval(timer);
@@ -3015,7 +3244,7 @@
     })();
 
     // =========================================================================
-    // 5. نظام وينترفيل باس (Winterfell Pass - 30 Tier)
+    // 7. نظام وينترفيل باس (Winterfell Pass - 30 Tier)
     // =========================================================================
     (function () {
       const passSection = document.getElementById("wtp-pass-section");
