@@ -255,7 +255,7 @@
     }
     .nps-detail-box { margin-top: 14px; background: #191611; border: 1px dashed #c59b27; border-radius: 12px; padding: 16px; }
 
-    /* واجهة الكتابة المباشرة فوق قالب التلغراف القديم (نسبة مرجعية 1024x792) */
+    /* واجهة الكتابة المباشرة فوق قالب التلغراف القديم + عرض الرسائل بنفس الخط */
     .tg-editor-stage {
       background: #17130e;
       border: 1px solid #785f24;
@@ -278,24 +278,27 @@
       background-position: center;
       background-repeat: no-repeat;
     }
-    .tg-overlay-field {
+    .tg-overlay-field,
+    .tg-readonly-value {
       position: absolute;
       direction: rtl;
       text-align: right;
       font-family: 'Amiri', 'Cairo', serif;
       font-weight: 700;
       color: #23180d;
-      background: rgba(250, 239, 214, 0.35);
-      border: 1px dashed rgba(92, 62, 24, 0.45);
-      border-radius: 4px;
-      padding: 2px 6px;
       line-height: 1.25;
+    }
+    .tg-overlay-field {
+      background: rgba(250, 239, 214, 0.42);
+      border: 1px dashed rgba(92, 62, 24, 0.5);
+      border-radius: 4px;
+      padding: 2px 8px;
       outline: none;
       transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .tg-overlay-field:hover,
     .tg-overlay-field:focus {
-      background: rgba(255, 249, 232, 0.85);
+      background: rgba(255, 249, 232, 0.88);
       border-color: #8b5a1e;
       border-style: solid;
       box-shadow: 0 0 0 2px rgba(139, 90, 30, 0.25);
@@ -305,54 +308,71 @@
       font-size: 0.85em;
       font-weight: 400;
     }
-    /* إحداثيات الحقول بدقة النسبة من 1024x792 */
+    .tg-readonly-value {
+      background: transparent;
+      border: none;
+      padding: 2px 8px;
+      overflow: hidden;
+    }
+
+    /* إحداثيات الحقول المصحّحة بدقة داخل مستطيلات القالب (1024x792) */
     .tg-field-sender {
-      left: 74.5%;
-      top: 45.16%;
-      width: 13.5%;
-      height: 5.5%;
-      font-size: clamp(11px, 1.55vw, 17px);
+      top: 34.4%;
+      right: 17.5%;
+      width: 27.5%;
+      height: 4.5%;
+      font-size: clamp(12px, 1.55vw, 17px);
+      display: flex;
+      align-items: center;
     }
     .tg-field-code {
-      left: 35.02%;
-      top: 45.16%;
-      width: 12.22%;
-      height: 5.19%;
-      font-size: clamp(11px, 1.45vw, 16px);
-      font-family: monospace;
-      font-weight: 800;
+      top: 34.4%;
+      left: 17.5%;
+      width: 24.5%;
+      height: 4.5%;
+      font-size: clamp(12px, 1.5vw, 16px);
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .tg-field-title {
-      left: 75.2%;
-      top: 55.43%;
-      width: 13.2%;
-      height: 5.19%;
-      font-size: clamp(11px, 1.5vw, 16px);
+      top: 40.6%;
+      right: 17.5%;
+      width: 27.5%;
+      height: 4.5%;
+      font-size: clamp(12px, 1.55vw, 17px);
+      display: flex;
+      align-items: center;
     }
     .tg-field-city {
-      left: 39.22%;
-      top: 55.43%;
-      width: 12.22%;
-      height: 5.19%;
-      font-size: clamp(11px, 1.5vw, 16px);
+      top: 40.6%;
+      left: 17.5%;
+      width: 24.5%;
+      height: 4.5%;
+      font-size: clamp(12px, 1.55vw, 17px);
+      display: flex;
+      align-items: center;
     }
     .tg-field-subject {
-      left: 73.5%;
-      top: 68.6%;
-      width: 13.8%;
-      height: 5.19%;
-      font-size: clamp(11px, 1.5vw, 16px);
+      top: 47.4%;
+      right: 17.5%;
+      width: 64.5%;
+      height: 4.5%;
+      font-size: clamp(12px, 1.55vw, 17px);
+      display: flex;
+      align-items: center;
     }
     .tg-field-body {
-      left: 24%;
-      top: 75.5%;
-      width: 58%;
-      height: 15.5%;
+      top: 56.5%;
+      left: 14.5%;
+      width: 71%;
+      height: 28.5%;
       resize: none;
-      font-size: clamp(12px, 1.65vw, 18px);
-      line-height: 1.45;
+      font-size: clamp(13px, 1.65vw, 18px);
+      line-height: 1.5;
       padding: 6px 10px;
+      white-space: pre-wrap;
     }
     .tg-bottom-bar {
       max-width: 1024px;
@@ -1800,7 +1820,7 @@
     })();
 
     // =========================================================================
-    // 2. نظام البريد الوطني (National Postal Service — 1899) مع الكتابة على القالب
+    // 2. نظام البريد الوطني (National Postal Service — 1899)
     // =========================================================================
     (function () {
       const STORAGE_KEY = "wf_national_postal_messages_v1";
@@ -1832,6 +1852,14 @@
       const sentShowAllBtn = document.getElementById("nps-sent-show-all-btn");
       const sentListEl = document.getElementById("nps-sent-list");
       const sentDetailEl = document.getElementById("nps-sent-detail");
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
       function getActiveDiscordId() {
         const typed = (overrideIdInput && overrideIdInput.value.trim()) || "";
@@ -1882,20 +1910,22 @@
         if (tab === "sent") renderSent(sentSearchInput ? sentSearchInput.value.trim() : "");
       }
 
+      // عرض البرقية في البحث والرسائل الواردة بنفس قالب الكتابة ونفس الخط تماماً
       function renderDetailBox(container, msg) {
         if (!container || !msg) return;
         container.classList.remove("hidden");
         container.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <strong style="color:#f0c855;font-size:16px;">برقية تلغراف — ${msg.code}</strong>
-            <span class="nps-code-pill">${msg.city || "وينترفيل"} • ${msg.createdAt || ""}</span>
+            <strong style="color:#f0c855;font-size:15px;">معاينة البرقية — ${escapeHtml(msg.code)}</strong>
+            <span class="nps-code-pill">معرّف المستلم: ${escapeHtml(msg.recipientDiscordId)} • ${escapeHtml(msg.createdAt || "")}</span>
           </div>
-          <div style="font-size:13px;color:#e6decb;line-height:1.9;">
-            <div><strong>المرسل:</strong> ${msg.senderName} <span style="color:#94a3b8;font-family:monospace;">(${msg.senderDiscordId})</span></div>
-            <div><strong>العنوان / المستلم:</strong> ${msg.titleOrRecipient || "—"} <span style="color:#94a3b8;font-family:monospace;">(${msg.recipientDiscordId})</span></div>
-            <div><strong>المدينة:</strong> ${msg.city || "—"}</div>
-            <div><strong>الموضوع:</strong> ${msg.subject || "—"}</div>
-            <div style="margin-top:8px;padding:12px;background:#120f0a;border-radius:8px;border:1px solid #493c1d;white-space:pre-wrap;">${msg.body}</div>
+          <div class="tg-template-canvas" aria-label="عرض البرقية">
+            <div class="tg-readonly-value tg-field-sender">${escapeHtml(msg.senderName)}</div>
+            <div class="tg-readonly-value tg-field-code">${escapeHtml(msg.code)}</div>
+            <div class="tg-readonly-value tg-field-title">${escapeHtml(msg.titleOrRecipient)}</div>
+            <div class="tg-readonly-value tg-field-city">${escapeHtml(msg.city)}</div>
+            <div class="tg-readonly-value tg-field-subject">${escapeHtml(msg.subject)}</div>
+            <div class="tg-readonly-value tg-field-body">${escapeHtml(msg.body)}</div>
           </div>
         `;
       }
@@ -1912,7 +1942,7 @@
 
         if (!inboxListEl) return;
         if (!mineInbox.length) {
-          inboxListEl.innerHTML = `<div class="hint" style="padding:12px;">لا توجد رسائل واردة إلى حسابك (${myId}) حتى الآن.</div>`;
+          inboxListEl.innerHTML = `<div class="hint" style="padding:12px;">لا توجد رسائل واردة إلى حسابك (${escapeHtml(myId)}) حتى الآن.</div>`;
           return;
         }
         inboxListEl.innerHTML = "";
@@ -1921,10 +1951,10 @@
           card.className = "nps-msg-card";
           card.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="color:#f0c855;">${msg.subject || msg.titleOrRecipient}</strong>
-              <span class="nps-code-pill">${msg.code}</span>
+              <strong style="color:#f0c855;font-family:'Amiri','Cairo',serif;font-size:17px;">${escapeHtml(msg.subject || msg.titleOrRecipient)}</strong>
+              <span class="nps-code-pill">${escapeHtml(msg.code)}</span>
             </div>
-            <div class="hint" style="margin-top:4px;">من: ${msg.senderName} • المدينة: ${msg.city || "—"} • ${msg.createdAt || ""}</div>
+            <div class="hint" style="margin-top:4px;">من: ${escapeHtml(msg.senderName)} • المدينة: ${escapeHtml(msg.city || "—")} • ${escapeHtml(msg.createdAt || "")}</div>
           `;
           card.addEventListener("click", () => renderDetailBox(inboxDetailEl, msg));
           inboxListEl.appendChild(card);
@@ -1948,6 +1978,7 @@
             String(m.titleOrRecipient || "").toLowerCase().includes(q) ||
             String(m.subject || "").toLowerCase().includes(q) ||
             String(m.city || "").toLowerCase().includes(q) ||
+            String(m.senderName || "").toLowerCase().includes(q) ||
             String(m.recipientDiscordId || "").toLowerCase().includes(q)
           );
         }
@@ -1963,10 +1994,10 @@
           card.className = "nps-msg-card";
           card.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="color:#f0c855;">${msg.subject || msg.titleOrRecipient}</strong>
-              <span class="nps-code-pill">${msg.code}</span>
+              <strong style="color:#f0c855;font-family:'Amiri','Cairo',serif;font-size:17px;">${escapeHtml(msg.subject || msg.titleOrRecipient)}</strong>
+              <span class="nps-code-pill">${escapeHtml(msg.code)}</span>
             </div>
-            <div class="hint" style="margin-top:4px;">إلى: ${msg.titleOrRecipient} (${msg.recipientDiscordId}) • المدينة: ${msg.city || "—"} • ${msg.createdAt || ""}</div>
+            <div class="hint" style="margin-top:4px;">إلى: ${escapeHtml(msg.titleOrRecipient)} (${escapeHtml(msg.recipientDiscordId)}) • المدينة: ${escapeHtml(msg.city || "—")} • ${escapeHtml(msg.createdAt || "")}</div>
           `;
           card.addEventListener("click", () => renderDetailBox(sentDetailEl, msg));
           sentListEl.appendChild(card);
