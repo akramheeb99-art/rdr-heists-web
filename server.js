@@ -1,21 +1,37 @@
 const express = require("express");
 const session = require("express-session");
 const path = require("path");
+const fs = require("fs");
 
 const app = express();
 const PORT = process.env.PORT || 10000;
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(
   session({
     secret: process.env.SESSION_SECRET || "rdr-heists-secret-1885",
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      maxAge: 1000 * 60 * 60 * 24 * 7
+    }
   })
 );
 
-app.use(express.static(path.join(__dirname, "public")));
+const publicDir = path.join(__dirname, "public");
+app.use(express.static(publicDir));
+
+// الصفحة الرئيسية
+app.get("/", (req, res) => {
+  const indexPath = path.join(publicDir, "index.html");
+  if (fs.existsSync(indexPath)) {
+    return res.sendFile(indexPath);
+  }
+  return res.status(404).send("ملف public/index.html غير موجود.");
+});
 
 // ==========================================
 // بيانات السرقات الأساسية والتجريبية
@@ -37,7 +53,6 @@ const TRIAL_HEISTS = [
   }
 ];
 
-// مسار تجريبي لعرض قائمة السرقات التجريبية
 app.get("/api/heists/trial-list", (req, res) => {
   return res.json({
     ok: true,
@@ -46,7 +61,6 @@ app.get("/api/heists/trial-list", (req, res) => {
   });
 });
 
-// مسار بدء تجربة سرقة بدون أدوات أو خصم موارد
 app.post("/api/heists/:id/trial/start", (req, res) => {
   const { id } = req.params;
   const heist = TRIAL_HEISTS.find((h) => h.id === id) || {
@@ -80,7 +94,6 @@ app.post("/api/heists/:id/trial/start", (req, res) => {
   });
 });
 
-// مسار الانتقال للمرحلة التالية في وضع التجربة
 app.post("/api/heists/trial/next-step", (req, res) => {
   const trialRun = req.session?.trialRun;
   if (!trialRun) {
@@ -103,7 +116,6 @@ app.post("/api/heists/trial/next-step", (req, res) => {
   });
 });
 
-// مسار إنهاء التجربة بدون حفظ في قاعدة البيانات
 app.post("/api/heists/trial/finish", (req, res) => {
   const trialRun = req.session?.trialRun || null;
   if (req.session) {
@@ -126,6 +138,60 @@ app.post("/api/heists/trial/finish", (req, res) => {
 });
 
 // ==========================================
+// مسارات البريد والهوية والصحف والبنك (مع ربط اختياري بـ Discord Bot Webhook)
+// ==========================================
+async function sendDiscordWebhookIfConfigured(content) {
+  const webhookUrl = (process.env.DISCORD_WEBHOOK_URL || "").trim();
+  if (!webhookUrl) return false;
+  try {
+    const resp = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ content })
+    });
+    return resp.ok;
+  } catch (err) {
+    console.error("[Discord Webhook] Error:", err);
+    return false;
+  }
+}
+
+app.post("/api/postal/send", async (req, res) => {
+  const payload = req.body || {};
+  const sentWebhook = await sendDiscordWebhookIfConfigured(
+    payload.discordMessage ||
+      `📡 برقية جديدة (${payload.code || ""}) من ${payload.senderName || ""} إلى ${payload.titleOrRecipient || ""}`
+  );
+  return res.json({ ok: true, sentWebhook, record: payload });
+});
+
+app.post("/api/identity/requests", async (req, res) => {
+  const payload = req.body || {};
+  const sentWebhook = await sendDiscordWebhookIfConfigured(
+    payload.discordEmbedText ||
+      `🪪 طلب هوية جديد (${payload.requestCode || ""}): ${payload.fullName || ""}`
+  );
+  return res.json({ ok: true, sentWebhook, request: payload });
+});
+
+app.post("/api/newspaper/publish", async (req, res) => {
+  const payload = req.body || {};
+  const sentWebhook = await sendDiscordWebhookIfConfigured(
+    `📰 **صحيفة جديدة (${payload.id || ""})**\n• **المرسل:** ${payload.sender || ""}\n• **إلى:** ${payload.target || ""}\n• **المحتوى:** ${payload.content || ""}`
+  );
+  return res.json({ ok: true, sentWebhook, post: payload });
+});
+
+app.post("/api/bank/transfer", async (req, res) => {
+  const payload = req.body || {};
+  const sentWebhook = await sendDiscordWebhookIfConfigured(
+    payload.discordDmText ||
+      `🏦 تحويل بنكي بقيمة $${payload.amount || 0} إلى ${payload.toDiscordId || ""}`
+  );
+  return res.json({ ok: true, sentWebhook, transfer: payload });
+});
+
+// ==========================================
 // محادثة الذكاء الاصطناعي مع البائع الغير القانوني
 // ==========================================
 app.post("/api/vendor/chat", async (req, res) => {
@@ -137,7 +203,6 @@ app.post("/api/vendor/chat", async (req, res) => {
 
     const apiKey = (process.env.GEMINI_API_KEY || "").trim();
     if (!apiKey) {
-      console.log("[Vendor AI] GEMINI_API_KEY is missing in environment variables.");
       return res.json({ ok: true, reply: null, fallback: true, reason: "missing_key" });
     }
 
@@ -207,9 +272,15 @@ app.post("/api/vendor/chat", async (req, res) => {
   }
 });
 
+// معالجة أي خطأ غير متوقع
+app.use((err, req, res, next) => {
+  console.error("[Server Error]:", err);
+  res.status(500).json({ ok: false, error: "حدث خطأ داخلي في الخادم" });
+});
+
 // ==========================================
 // تشغيل السيرفر
 // ==========================================
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`Server running on http://localhost:${PORT}`);
 });
