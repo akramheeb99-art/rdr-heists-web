@@ -6,10 +6,10 @@
   <title>سيرفر وينترفيل - نظام اللعب</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Cairo', sans-serif;
@@ -21,11 +21,6 @@
     body.vendor-focus-mode .wf-topbar,
     body.vendor-focus-mode #section-heists,
     body.vendor-focus-mode #section-health,
-    body.vendor-focus-mode #section-postal,
-    body.vendor-focus-mode #section-identity,
-    body.vendor-focus-mode #section-newspaper,
-    body.vendor-focus-mode #section-bank,
-    body.vendor-focus-mode #wtp-pass-section,
     body.vendor-focus-mode .bm-header-bar,
     body.vendor-focus-mode #vendorIntroCard {
       display: none !important;
@@ -53,14 +48,12 @@
       background: rgba(14, 17, 22, 0.96);
       border-bottom: 1px solid #3c3420;
       backdrop-filter: blur(8px);
-      flex-wrap: wrap;
     }
     .wf-right-group {
       display: flex;
       align-items: center;
       gap: 14px;
       position: relative;
-      flex-wrap: wrap;
     }
     .wf-menu-btn {
       display: inline-flex;
@@ -81,7 +74,7 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 285px;
+      width: 260px;
       background: #151921;
       border: 1px solid #5c4b22;
       border-radius: 12px;
@@ -90,7 +83,6 @@
       display: none;
       flex-direction: column;
       gap: 6px;
-      z-index: 150;
     }
     .wf-dropdown.open { display: flex; }
     .wf-drop-item {
@@ -137,29 +129,26 @@
     .wf-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 7, 10, 0.84);
+      background: rgba(5, 7, 10, 0.82);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 250;
-      overflow-y: auto;
     }
     .wf-modal-backdrop.open { display: flex; }
     .wf-modal-card {
       width: 100%;
-      max-width: 530px;
+      max-width: 460px;
       background: #141820;
-      border: 1px solid #6b5828;
+      border: 1px solid #4e637a;
       border-radius: 14px;
       padding: 22px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
-      max-height: 90vh;
-      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
     }
-    .wf-modal-card h3 { margin: 0 0 8px; font-size: 18px; color: #f0c855; }
-    .wf-modal-card p { margin: 0 0 14px; font-size: 13px; color: #b7c4d4; line-height: 1.6; }
+    .wf-modal-card h3 { margin: 0 0 8px; font-size: 18px; color: #7cc4fa; }
+    .wf-modal-card p { margin: 0 0 14px; font-size: 13px; color: #b7c4d4; }
     .wf-field { margin-bottom: 12px; }
     .wf-field label {
       display: block;
@@ -180,376 +169,13 @@
       font-family: inherit;
       font-size: 14px;
     }
-    .wf-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .wf-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
     .btn-gold { background: #c59b27; color: #14120f; border: none; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-block; }
     .btn-gold:hover { background: #dfb235; }
     .btn-med { background: #1f7ae0; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-weight: 800; cursor: pointer; }
     .btn-med-green { background: #1fa866; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-weight: 800; cursor: pointer; }
     .btn-med-red { background: #c93b3b; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-weight: 800; cursor: pointer; }
     .btn-med-ghost { background: #232a35; color: #d7e0eb; border: 1px solid #3c4859; padding: 9px 16px; border-radius: 8px; font-family: inherit; font-weight: 700; cursor: pointer; }
-
-    /* =========================================================================
-       نظام البريد الوطني (National Postal Service - 1899)
-       ========================================================================= */
-    .nps-shell {
-      background:
-        linear-gradient(180deg, rgba(13, 15, 18, 0.90) 0%, rgba(18, 15, 11, 0.96) 100%),
-        repeating-linear-gradient(45deg, rgba(197, 155, 39, 0.03) 0px, rgba(197, 155, 39, 0.03) 2px, transparent 2px, transparent 10px);
-      border: 1px solid #785f24;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    }
-    .nps-banner {
-      background: linear-gradient(135deg, rgba(38, 29, 14, 0.92), rgba(18, 21, 28, 0.92));
-      border: 1px solid #6b5828;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .nps-banner h2 { margin: 4px 0 6px; color: #f0c855; font-size: 22px; }
-    .nps-banner p { margin: 0; font-size: 13px; color: #d8ceb8; line-height: 1.7; max-width: 720px; }
-    .nps-actions-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    @media (max-width: 760px) { .nps-actions-bar { grid-template-columns: 1fr; } }
-    .nps-action-card {
-      background: #171b23;
-      border: 1px solid #493c1d;
-      border-radius: 12px;
-      padding: 14px;
-      color: #f4efe6;
-      font-family: inherit;
-      cursor: pointer;
-      text-align: right;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
-    }
-    .nps-action-card:hover { border-color: #f0c855; background: #1f2430; transform: translateY(-1px); }
-    .nps-action-card.active-tab { border-color: #f0c855; background: rgba(197, 155, 39, 0.14); box-shadow: 0 0 0 1px rgba(240, 200, 85, 0.35); }
-    .nps-panel { background: #12151c; border: 1px solid #2e3646; border-radius: 14px; padding: 18px; }
-    .nps-panel.hidden { display: none; }
-    .nps-msg-list { display: grid; gap: 10px; margin-top: 12px; }
-    .nps-msg-card { background: #181d27; border: 1px solid #323c4f; border-radius: 10px; padding: 13px 15px; cursor: pointer; transition: border-color 0.15s ease; }
-    .nps-msg-card:hover { border-color: #f0c855; }
-    .nps-code-pill {
-      font-family: monospace;
-      font-weight: 800;
-      background: rgba(240, 200, 85, 0.14);
-      color: #f0c855;
-      border: 1px solid rgba(240, 200, 85, 0.4);
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-    }
-    .nps-detail-box { margin-top: 14px; background: #191611; border: 1px dashed #c59b27; border-radius: 12px; padding: 16px; }
-
-    /* واجهة الكتابة المباشرة فوق قالب التلغراف القديم (نسبة مرجعية 1024x792) */
-    .tg-editor-stage {
-      background: #17130e;
-      border: 1px solid #785f24;
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 14px;
-    }
-    .tg-template-canvas {
-      position: relative;
-      width: 100%;
-      max-width: 1024px;
-      aspect-ratio: 1024 / 792;
-      margin: 0 auto;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
-      background-color: #d8c39e;
-      background-image: url("https://media.discordapp.net/attachments/1275904634812104724/1579398747702431887/d9e3f0062e71f65c.png?ex=6b17b135&is=6b165fb5&hm=932c01d38fdc9481b12b4376b09e8397d3c89edba76985a931d9ce923d5dbfe6&format=webp&quality=lossless&width=1024&height=792");
-      background-size: 100% 100%;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-    .tg-overlay-field {
-      position: absolute;
-      direction: rtl;
-      text-align: right;
-      font-family: 'Amiri', 'Cairo', serif;
-      font-weight: 700;
-      color: #23180d;
-      background: rgba(250, 239, 214, 0.35);
-      border: 1px dashed rgba(92, 62, 24, 0.45);
-      border-radius: 4px;
-      padding: 2px 6px;
-      line-height: 1.25;
-      outline: none;
-      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .tg-overlay-field:hover,
-    .tg-overlay-field:focus {
-      background: rgba(255, 249, 232, 0.85);
-      border-color: #8b5a1e;
-      border-style: solid;
-      box-shadow: 0 0 0 2px rgba(139, 90, 30, 0.25);
-    }
-    .tg-overlay-field::placeholder {
-      color: rgba(54, 36, 18, 0.55);
-      font-size: 0.85em;
-      font-weight: 400;
-    }
-    /* إحداثيات الحقول بدقة النسبة من 1024x792 */
-    .tg-field-sender {
-      left: 74.5%;
-      top: 45.16%;
-      width: 13.5%;
-      height: 5.5%;
-      font-size: clamp(11px, 1.55vw, 17px);
-    }
-    .tg-field-code {
-      left: 35.02%;
-      top: 45.16%;
-      width: 12.22%;
-      height: 5.19%;
-      font-size: clamp(11px, 1.45vw, 16px);
-      font-family: monospace;
-      font-weight: 800;
-      text-align: center;
-    }
-    .tg-field-title {
-      left: 75.2%;
-      top: 55.43%;
-      width: 13.2%;
-      height: 5.19%;
-      font-size: clamp(11px, 1.5vw, 16px);
-    }
-    .tg-field-city {
-      left: 39.22%;
-      top: 55.43%;
-      width: 12.22%;
-      height: 5.19%;
-      font-size: clamp(11px, 1.5vw, 16px);
-    }
-    .tg-field-subject {
-      left: 73.5%;
-      top: 68.6%;
-      width: 13.8%;
-      height: 5.19%;
-      font-size: clamp(11px, 1.5vw, 16px);
-    }
-    .tg-field-body {
-      left: 24%;
-      top: 75.5%;
-      width: 58%;
-      height: 15.5%;
-      resize: none;
-      font-size: clamp(12px, 1.65vw, 18px);
-      line-height: 1.45;
-      padding: 6px 10px;
-    }
-    .tg-bottom-bar {
-      max-width: 1024px;
-      margin: 14px auto 0;
-      background: #12151c;
-      border: 1px solid #493c1d;
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* =========================================================================
-       نظام إنشاء الهوية — مكتب الأحوال المدنية (Civil Registry Office)
-       ========================================================================= */
-    .cro-shell { background: #12161f; border: 1px solid #594922; border-radius: 16px; padding: 22px; }
-    .cro-hero {
-      background: linear-gradient(135deg, rgba(25, 31, 43, 0.96), rgba(37, 29, 15, 0.92));
-      border: 1px solid #493c1d;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .cro-hero h2 { margin: 4px 0 6px; color: #f0c855; font-size: 22px; }
-    .cro-hero p { margin: 0; font-size: 13px; color: #cbd5e0; line-height: 1.75; max-width: 720px; }
-    .cro-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 600px) { .cro-grid-2 { grid-template-columns: 1fr; } }
-    .cro-avatar-preview { width: 84px; height: 84px; border-radius: 10px; object-fit: cover; border: 2px solid #c59b27; background: #0b0e14; }
-    .cro-id-card {
-      background: #171c26;
-      border: 1px solid #3c4659;
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    /* =========================================================================
-       نظام الصحف وأخبار البلدة (Newspaper & Town News)
-       ========================================================================= */
-    .news-shell {
-      background: #12151c;
-      border: 1px solid #785f24;
-      border-radius: 16px;
-      padding: 22px;
-    }
-    .news-banner {
-      background: linear-gradient(135deg, rgba(39, 30, 14, 0.95), rgba(17, 20, 27, 0.95));
-      border: 1px solid #6b5828;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .news-banner h2 { margin: 4px 0 6px; color: #f0c855; font-size: 22px; }
-    .news-banner p { margin: 0; font-size: 13px; color: #d6cbb3; line-height: 1.7; max-width: 740px; }
-    .news-tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    @media (max-width: 760px) { .news-tabs-bar { grid-template-columns: 1fr; } }
-    .news-feed-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
-    }
-    .news-article-card {
-      background: #171b24;
-      border: 1px solid #394356;
-      border-radius: 12px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .news-article-img {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid #4c4125;
-    }
-
-    /* =========================================================================
-       نظام البنك الوطني (National Bank — Lemoyne National Bank)
-       ========================================================================= */
-    .nb-shell {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #8a6d28;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
-      background:
-        linear-gradient(180deg, rgba(10, 12, 16, 0.78) 0%, rgba(12, 14, 19, 0.88) 100%),
-        url("https://static.wikia.nocookie.net/reddeadredemption/images/1/10/Lemoyne_National_Bank_interior.jpg/revision/latest/scale-to-width-down/250?cb=20190624080104") center / cover no-repeat;
-      padding: 24px;
-      min-height: 520px;
-    }
-    .nb-top-header {
-      background: rgba(13, 16, 22, 0.84);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(240, 200, 85, 0.35);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .nb-top-header h2 { margin: 4px 0 4px; color: #f0c855; font-size: 22px; }
-    .nb-top-header p { margin: 0; font-size: 13px; color: #e2e8f0; }
-    .nb-actions-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    @media (max-width: 960px) { .nb-actions-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .nb-actions-grid { grid-template-columns: 1fr; } }
-    .nb-action-btn {
-      background: rgba(18, 22, 30, 0.90);
-      backdrop-filter: blur(5px);
-      border: 1px solid rgba(240, 200, 85, 0.45);
-      color: #f8fafc;
-      padding: 13px 12px;
-      border-radius: 11px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    .nb-action-btn:hover,
-    .nb-action-btn.active {
-      border-color: #f0c855;
-      background: rgba(197, 155, 39, 0.24);
-      color: #f0c855;
-      transform: translateY(-2px);
-    }
-    .nb-panel {
-      background: rgba(13, 16, 22, 0.88);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .nb-panel.hidden { display: none; }
-    .nb-balances-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .nb-stat-card {
-      background: rgba(20, 25, 35, 0.92);
-      border: 1px solid #3a475c;
-      border-radius: 12px;
-      padding: 15px;
-    }
-    .nb-stat-card .label { font-size: 12px; color: #9fb3c8; }
-    .nb-stat-card .val { font-size: 21px; font-weight: 800; color: #f0c855; margin-top: 4px; font-family: monospace; }
-    .nb-tx-item {
-      background: rgba(22, 27, 38, 0.9);
-      border: 1px solid #323e52;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
 
     /* بطاقات السرقات */
     .heists-section {
@@ -659,24 +285,6 @@
     .surgery-box { margin-top: 16px; background: #0d1016; border: 1px solid #4a5568; border-radius: 12px; padding: 16px; }
     .surgery-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 
-    /* وينترفيل باس (30 Tier) */
-    .wtp-pass-box { background: #13161d; border: 1px solid #6b5828; border-radius: 16px; padding: 20px; margin: 12px 0 24px; }
-    .wtp-pass-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid #2b3240; margin-bottom: 16px; }
-    .wtp-pass-top h2 { margin: 4px 0; color: #f0c855; font-size: 22px; }
-    .wtp-pass-top p { margin: 0; font-size: 13px; color: #cbd5e0; line-height: 1.7; }
-    .wtp-buy-box { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-    .wtp-progress-wrap { margin-bottom: 18px; background: #0d1016; border: 1px solid #28303e; border-radius: 12px; padding: 12px 14px; }
-    .wtp-progress-meta { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 14px; margin-bottom: 8px; color: #f0c855; }
-    .wtp-bar-track { width: 100%; height: 10px; background: #1e2430; border-radius: 999px; overflow: hidden; }
-    .wtp-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #c59b27, #f5d061); transition: width 0.25s ease; }
-    .wtp-tiers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-    .wtp-card { background: #181c26; border: 1px solid #2f3747; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .wtp-card.unlocked { border-color: #38a169; background: rgba(56, 161, 105, 0.08); }
-    .wtp-card-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13px; color: #f0c855; margin-bottom: 6px; }
-    .wtp-card-name { font-weight: 800; font-size: 14px; color: #f8fafc; margin-bottom: 4px; }
-    .wtp-card-desc { font-size: 12px; color: #a0aec0; line-height: 1.5; }
-    .wtp-card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #cbd5e0; padding-top: 8px; border-top: 1px solid #262e3d; }
-
     /* السرقات والميني-جيمز */
     .trial-box { border: 1px dashed #c59b27; background: rgba(20, 18, 15, 0.92); color: #f5efe6; padding: 20px; border-radius: 14px; margin: 22px 0; }
     .trial-badge { display: inline-block; background: #c59b27; color: #14120f; font-weight: 800; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
@@ -702,42 +310,162 @@
     .rdr-code-btn { padding: 9px 6px; border-radius: 7px; background: #131a26; border: 1px solid #2b3a50; color: #dbeafe; font-family: monospace; font-size: 13px; font-weight: 800; cursor: pointer; }
     .rdr-code-btn:hover { border-color: #f59e0b; background: #1d2738; }
 
-    /* لعبة توصيل وتحريك الأحبال عبر الدوائر */
-    .rope-hud-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-    .rope-pill-timer { background: rgba(197, 155, 39, 0.14); border: 1px solid #c59b27; color: #f0c855; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; }
-    .rope-pill-shape { background: rgba(34, 197, 94, 0.14); border: 1px solid #22c55e; color: #4ade80; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; }
-    .rope-canvas-wrap {
-      position: relative; width: 100%; max-width: 560px; height: 310px; margin: 10px auto 14px;
-      background-color: #090a0d;
-      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 14px 14px; border: 1px solid #2b3340; border-radius: 12px; overflow: hidden; touch-action: none; user-select: none;
+    /* لعبة توصيل وتحريك الأحبال عبر الدوائر (الشبكة الخماسية / السداسية بالخطوط الخضراء المتوهجة) */
+    .rope-hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
     }
-    .rope-svg-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .rope-pill-timer {
+      background: rgba(197, 155, 39, 0.14);
+      border: 1px solid #c59b27;
+      color: #f0c855;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .rope-pill-shape {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid #22c55e;
+      color: #4ade80;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .rope-canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      height: 310px;
+      margin: 10px auto 14px;
+      background-color: #090a0d;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 14px 14px;
+      border: 1px solid #2b3340;
+      border-radius: 12px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+    .rope-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
     .rope-node {
-      position: absolute; width: 24px; height: 24px; margin-left: -12px; margin-top: -12px; border-radius: 50%;
-      background: #4ade80; border: 2.5px solid #bbf7d0; box-shadow: 0 0 14px rgba(74, 222, 128, 0.9);
-      cursor: grab; z-index: 3; transition: transform 0.1s ease, background 0.15s ease;
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      border-radius: 50%;
+      background: #4ade80;
+      border: 2.5px solid #bbf7d0;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.9);
+      cursor: grab;
+      z-index: 3;
+      transition: transform 0.1s ease, background 0.15s ease;
     }
     .rope-node:hover { transform: scale(1.15); }
-    .rope-node.selected { background: #f0c855; border-color: #fef08a; box-shadow: 0 0 16px rgba(240, 200, 85, 0.95); transform: scale(1.2); }
-    .rope-actions-row { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .btn-rope-reset { background: rgba(185, 28, 28, 0.25); border: 1px solid #dc2626; color: #fca5a5; padding: 9px 18px; border-radius: 8px; font-family: inherit; font-weight: 800; cursor: pointer; }
+    .rope-node.selected {
+      background: #f0c855;
+      border-color: #fef08a;
+      box-shadow: 0 0 16px rgba(240, 200, 85, 0.95);
+      transform: scale(1.2);
+    }
+    .rope-actions-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-rope-reset {
+      background: rgba(185, 28, 28, 0.25);
+      border: 1px solid #dc2626;
+      color: #fca5a5;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
     .btn-rope-reset:hover { background: rgba(185, 28, 28, 0.4); }
 
     /* توصيل الأسلاك الملونة بأسلوب Among Us خلال 10 ثوانٍ */
-    .am-wires-box { background: #0b0e14; border: 2px solid #2b3a52; border-radius: 12px; padding: 16px; max-width: 620px; margin: 10px auto; text-align: center; user-select: none; }
-    .am-wires-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 800; margin-bottom: 10px; }
-    .am-wires-board { position: relative; height: 250px; background: #07090e; border: 1px solid #233044; border-radius: 10px; margin: 12px 0; touch-action: none; overflow: hidden; }
-    .am-wires-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
-    .am-col-side { position: absolute; top: 16px; bottom: 16px; width: 66px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; z-index: 3; }
+    .am-wires-box {
+      background: #0b0e14;
+      border: 2px solid #2b3a52;
+      border-radius: 12px;
+      padding: 16px;
+      max-width: 620px;
+      margin: 10px auto;
+      text-align: center;
+      user-select: none;
+    }
+    .am-wires-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .am-wires-board {
+      position: relative;
+      height: 250px;
+      background: #07090e;
+      border: 1px solid #233044;
+      border-radius: 10px;
+      margin: 12px 0;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .am-wires-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .am-col-side {
+      position: absolute;
+      top: 16px;
+      bottom: 16px;
+      width: 66px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+    }
     .am-col-left { right: 22px; }
     .am-col-right { left: 22px; }
-    .am-socket-btn { width: 34px; height: 34px; border-radius: 8px; border: 2px solid #cbd5e1; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .am-socket-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
     .am-socket-btn:hover { transform: scale(1.08); }
     .am-socket-btn.selected { transform: scale(1.16); box-shadow: 0 0 14px #ffffff; }
     .am-socket-btn.matched { box-shadow: 0 0 10px rgba(34, 197, 94, 0.8); border-color: #86efac; }
 
-    /* الأحرف المتحركة والحرف الأحمر */
+    /* الأحرف المتحركة والحرف الأحمر (حد 4 أخطاء) */
     .bf-box { background: #070a0f; border: 2px solid #25364c; border-radius: 12px; padding: 16px; max-width: 640px; margin: 10px auto; text-align: center; }
     .bf-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-weight: 800; }
     .bf-title-ar { color: #4ade80; font-size: 18px; }
@@ -827,22 +555,6 @@
           <span>السرقات والعمليات</span>
           <span>⚔️</span>
         </button>
-        <button type="button" class="wf-drop-item" data-nav="newspaper">
-          <span>الصحف وأخبار البلدة</span>
-          <span>📰</span>
-        </button>
-        <button type="button" class="wf-drop-item" data-nav="bank">
-          <span>نظام البنك الوطني</span>
-          <span>🏦</span>
-        </button>
-        <button type="button" class="wf-drop-item" data-nav="postal">
-          <span>نظام البريد الوطني</span>
-          <span>✉️</span>
-        </button>
-        <button type="button" class="wf-drop-item" data-nav="identity">
-          <span>نظام إنشاء الهوية</span>
-          <span>🪪</span>
-        </button>
         <button type="button" class="wf-drop-item" data-nav="health">
           <span>نظام الصحة</span>
           <span>🏥</span>
@@ -859,8 +571,7 @@
       </div>
     </div>
 
-    <div id="authBox" class="auth-box" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-      <span id="wfUserSessionBadge" style="font-size:12px;color:#cbd5e0;">العضو: زائر / معرّف محلي</span>
+    <div id="authBox" class="auth-box">
       <a href="/auth/discord" class="btn btn-gold">تسجيل الدخول عبر ديسكورد</a>
     </div>
   </header>
@@ -932,323 +643,7 @@
       </section>
     </div>
 
-    <!-- 2. قسم الصحف وأخبار البلدة (Newspaper & Town News + إنشاء هوية) -->
-    <div id="section-newspaper" class="view-section hidden">
-      <section class="news-shell">
-        <div class="news-banner">
-          <div>
-            <span class="trial-badge">WINTERFELL CHRONICLE &amp; TOWN GAZETTE • 1899</span>
-            <h2>الصحف وأخبار البلدة (Newspaper &amp; Town News)</h2>
-            <p>
-              منصة أخبار البلدة وإعلانات المواطنين، وإصدار الصحف والمنشورات، مع إتاحة الوصول المباشر إلى خدمة إنشاء الهوية الرسمية.
-            </p>
-          </div>
-        </div>
-
-        <div class="news-tabs-bar">
-          <button type="button" id="news-tab-feed-btn" class="nps-action-card active-tab">
-            <div>
-              <div style="font-weight:800;font-size:15px;color:#f0c855;">1. أخبار البلدة</div>
-              <div style="font-size:12px;color:#b7c4d4;margin-top:2px;">استعراض وقراءة الأخبار والصحف المنشورة</div>
-            </div>
-            <span style="font-size:20px;">🗞️</span>
-          </button>
-
-          <button type="button" id="news-tab-identity-btn" class="nps-action-card">
-            <div>
-              <div style="font-weight:800;font-size:15px;color:#f0c855;">2. إنشاء هوية</div>
-              <div style="font-size:12px;color:#b7c4d4;margin-top:2px;">مكتب الأحوال المدنية وتسجيل الهويات الرسمية</div>
-            </div>
-            <span style="font-size:20px;">🪪</span>
-          </button>
-
-          <button type="button" id="news-btn-open-publish" class="nps-action-card">
-            <div>
-              <div style="font-weight:800;font-size:15px;color:#f0c855;">3. إرسال صحيفة</div>
-              <div style="font-size:12px;color:#b7c4d4;margin-top:2px;">نشر خبر أو صحيفة جديدة في أخبار البلدة</div>
-            </div>
-            <span style="font-size:20px;">✍️</span>
-          </button>
-        </div>
-
-        <div id="news-panel-feed" class="nps-panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-            <h3 style="margin:0;color:#f0c855;">أخبار البلدة والصحف المنشورة</h3>
-            <span id="news-count-badge" class="nps-code-pill">0 منشور</span>
-          </div>
-          <div id="news-feed-container" class="news-feed-grid"></div>
-        </div>
-
-        <div id="news-panel-identity" class="nps-panel hidden">
-          <div class="cro-hero" style="margin-bottom:14px;">
-            <div>
-              <span class="trial-badge">CIVIL REGISTRY OFFICE • 1899</span>
-              <h3 style="margin:6px 0 6px;color:#f0c855;font-size:19px;">مكتب الأحوال المدنية — إنشاء هوية</h3>
-              <p>
-                مكتب الأحوال المدنية هو الجهة الرسمية المسؤولة عن تسجيل الشخصيات وإصدار الهويات الرسمية لسكان المدينة، وإرسال الطلبات إلى روم المراجعة عبر البوت الأساسي.
-              </p>
-            </div>
-            <button type="button" id="news-cro-open-modal" class="btn-gold" style="padding:11px 18px;font-size:14px;">
-              إنشاء هوية جديدة
-            </button>
-          </div>
-          <div id="news-cro-requests-mirror"></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- 3. قسم نظام البنك الوطني (National Bank) -->
-    <div id="section-bank" class="view-section hidden">
-      <section class="nb-shell">
-        <div class="nb-top-header">
-          <div>
-            <span class="trial-badge">LEMOYNE &amp; WINTERFELL NATIONAL BANK</span>
-            <h2>نظام البنك الوطني (National Bank)</h2>
-            <p id="nb-char-status-text">الشخصية النشطة: #1 • حالة الحساب: نشط</p>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <label style="font-size:12px;color:#cbd5e0;">رقم الشخصية:</label>
-            <select id="nb-char-select" style="background:#0d1117;color:#f0c855;border:1px solid #6b5828;border-radius:8px;padding:6px 10px;font-family:inherit;font-weight:700;">
-              <option value="0">الشخصية 1</option>
-              <option value="1">الشخصية 2</option>
-              <option value="2">الشخصية 3</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="nb-actions-grid">
-          <button type="button" id="nb-btn-balances" class="nb-action-btn active">
-            <span>💰</span>
-            <span>أموالي في الخزينة</span>
-          </button>
-          <button type="button" id="nb-btn-withdraw" class="nb-action-btn">
-            <span>🏧</span>
-            <span>سحب</span>
-          </button>
-          <button type="button" id="nb-btn-deposit" class="nb-action-btn">
-            <span>📥</span>
-            <span>إيداع</span>
-          </button>
-          <button type="button" id="nb-btn-transfer" class="nb-action-btn">
-            <span>💸</span>
-            <span>تحويل</span>
-          </button>
-          <button type="button" id="nb-btn-reports" class="nb-action-btn">
-            <span>📜</span>
-            <span>التقارير المالية</span>
-          </button>
-        </div>
-
-        <div id="nb-feedback-banner" class="mini-feedback" style="margin-bottom:10px;"></div>
-
-        <div id="nb-panel-balances" class="nb-panel">
-          <h3 style="margin:0;color:#f0c855;">أموالي في الخزينة</h3>
-          <div class="nb-balances-grid">
-            <div class="nb-stat-card">
-              <div class="label">المبلغ الموجود نقدًا (Cash)</div>
-              <div class="val" id="nb-val-cash">$0</div>
-            </div>
-            <div class="nb-stat-card">
-              <div class="label">حسابي البنكي (Bank Balance)</div>
-              <div class="val" id="nb-val-bank">$5,000</div>
-            </div>
-            <div class="nb-stat-card">
-              <div class="label">الإجمالي (Total)</div>
-              <div class="val" id="nb-val-total">$5,000</div>
-            </div>
-            <div class="nb-stat-card">
-              <div class="label">رقم الهوية (ID Number)</div>
-              <div class="val" id="nb-val-id-num">0</div>
-            </div>
-          </div>
-        </div>
-
-        <div id="nb-panel-reports" class="nb-panel hidden">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <h3 style="margin:0;color:#f0c855;">التقارير المالية والإشعارات الخاصة بك</h3>
-            <span id="nb-tx-owner-label" style="font-size:12px;color:#9fb3c8;font-family:monospace;"></span>
-          </div>
-          <div id="nb-tx-list"></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- 4. قسم نظام البريد الوطني (National Postal Service — 1899) -->
-    <div id="section-postal" class="view-section hidden">
-      <section class="nps-shell">
-        <div class="nps-banner">
-          <div>
-            <span class="trial-badge">NATIONAL POSTAL &amp; TELEGRAPH OFFICE • 1899</span>
-            <h2>نظام البريد الوطني (National Postal Service)</h2>
-            <p>
-              مكتب البريد والتلغراف الرسمي لعام 1899 — اكتب مباشرة فوق قالب التلغراف القديم وأرسل برقياتك عبر البوت الأساسي إلى الخاص (DM) في ديسكورد، مع استعراض الرسائل الواردة والبحث في رسائلك المرسلة برقم الرسالة الفريد.
-            </p>
-          </div>
-          <div style="background:#0d1016;border:1px solid #493c1d;border-radius:10px;padding:10px 14px;font-size:12px;color:#d6cbb3;">
-            <div>معرّفك الحالي (Discord ID): <strong id="nps-my-id-label" style="color:#f0c855;font-family:monospace;">—</strong></div>
-            <div style="margin-top:4px;">الرسائل الواردة: <strong id="nps-inbox-count" style="color:#68d391;">0</strong> | المرسلة: <strong id="nps-sent-count" style="color:#f0c855;">0</strong></div>
-          </div>
-        </div>
-
-        <div class="nps-actions-bar">
-          <button type="button" id="nps-btn-open-compose" class="nps-action-card active-tab">
-            <div>
-              <div style="font-weight:800;font-size:15px;color:#f0c855;">1. إرسال رسالة تلغراف</div>
-              <div style="font-size:12px;color:#b7c4d4;margin-top:2px;">الكتابة المباشرة على قالب التلغراف وإرسالها</div>
-            </div>
-            <span style="font-size:20px;">📡</span>
-          </button>
-
-          <button type="button" id="nps-btn-tab-inbox" class="nps-action-card">
-            <div>
-              <div style="font-weight:800;font-size:15px;color:#f0c855;">2. الرسائل الواردة إليّ</div>
-              <div style="font-size:12px;color:#b7c4d4;margin-top:2px;">قراءة البرقيات التي وصلت إلى حسابك فقط</div>
-            </div>
-            <span style="font-size:20px;">📥</span>
-          </button>
-
-          <button type="button" id="nps-btn-tab-sent" class="nps-action-card">
-            <div>
-              <div style="font-weight:800;font-size:15px;color:#f0c855;">3. البحث عن رسائلي المرسلة</div>
-              <div style="font-size:12px;color:#b7c4d4;margin-top:2px;">البحث برقم التلغراف أو تصفح رسائلك المرسلة</div>
-            </div>
-            <span style="font-size:20px;">📤</span>
-          </button>
-        </div>
-
-        <!-- واجهة إرسال رسالة تلغراف المباشرة فوق القالب القديم -->
-        <div id="nps-panel-compose" class="nps-panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-            <h3 style="margin:0;color:#f0c855;">قالب برقية التلغراف — اكتب مباشرة داخل الحقول</h3>
-            <span class="nps-code-pill">رقم تلقائي: <span id="tg-auto-code-badge">NP-1001</span></span>
-          </div>
-
-          <form id="nps-compose-form" class="tg-editor-stage">
-            <div id="tg-template-canvas" class="tg-template-canvas" aria-label="قالب التلغراف القديم">
-              <input
-                id="nps-sender-name"
-                type="text"
-                class="tg-overlay-field tg-field-sender"
-                placeholder="المرسل"
-                required
-              />
-
-              <input
-                id="nps-telegram-code"
-                type="text"
-                class="tg-overlay-field tg-field-code"
-                placeholder="رقم البرقية"
-                readonly
-              />
-
-              <input
-                id="nps-title-or-recipient"
-                type="text"
-                class="tg-overlay-field tg-field-title"
-                placeholder="العنوان / المستلم"
-                required
-              />
-
-              <input
-                id="nps-city-name"
-                type="text"
-                class="tg-overlay-field tg-field-city"
-                placeholder="المدينة"
-                required
-              />
-
-              <input
-                id="nps-subject-line"
-                type="text"
-                class="tg-overlay-field tg-field-subject"
-                placeholder="الموضوع"
-                required
-              />
-
-              <textarea
-                id="nps-message-body"
-                class="tg-overlay-field tg-field-body"
-                placeholder="اكتب محتوى الرسالة هنا..."
-                required
-              ></textarea>
-            </div>
-
-            <div class="tg-bottom-bar">
-              <div style="flex:1;min-width:240px;">
-                <label for="nps-recipient-id" style="display:block;font-size:12px;font-weight:700;color:#d6e1ee;margin-bottom:4px;">
-                  معرّف المستلم في ديسكورد (Discord User ID — Copy ID)
-                </label>
-                <input
-                  id="nps-recipient-id"
-                  type="text"
-                  placeholder="مثال: 987654321098765432"
-                  style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #344456;background:#0d1117;color:#f4f8fc;font-family:monospace;font-size:13px;"
-                  required
-                />
-              </div>
-
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <button type="button" id="nps-new-code-btn" class="btn-med-ghost">رقم برقية جديد</button>
-                <button type="submit" id="nps-submit-compose" class="btn-gold" style="padding:10px 22px;font-size:14px;">
-                  إرسال التلغراف
-                </button>
-              </div>
-            </div>
-
-            <div id="nps-compose-feedback" class="mini-feedback" style="max-width:1024px;margin:10px auto 0;"></div>
-          </form>
-        </div>
-
-        <div id="nps-panel-inbox" class="nps-panel hidden">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-            <h3 style="margin:0;color:#f0c855;">الرسائل الواردة إليّ</h3>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <input id="nps-override-id-input" type="text" placeholder="أدخل Discord User ID للتحقق" style="width:210px;padding:7px 10px;border-radius:8px;border:1px solid #3c4859;background:#0b0e14;color:#f4f8fc;font-size:12px;font-family:monospace;" />
-              <button type="button" id="nps-refresh-btn" class="btn-med-ghost" style="padding:7px 12px;font-size:12px;">تحديث الصندوق</button>
-            </div>
-          </div>
-          <div id="nps-inbox-list" class="nps-msg-list"></div>
-          <div id="nps-inbox-detail" class="nps-detail-box hidden"></div>
-        </div>
-
-        <div id="nps-panel-sent" class="nps-panel hidden">
-          <h3 style="margin:0 0 10px;color:#f0c855;">البحث عن رسائلي المرسلة</h3>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="nps-sent-search-input" type="text" placeholder="ابحث برقم الرسالة مثل: NP-1001 أو اسم المستلم..." style="flex:1;min-width:220px;padding:10px 12px;border-radius:8px;border:1px solid #344456;background:#0d1117;color:#f4f8fc;font-family:inherit;" />
-            <button type="button" id="nps-sent-search-btn" class="btn-gold">بحث</button>
-            <button type="button" id="nps-sent-show-all-btn" class="btn-med-ghost">عرض الكل</button>
-          </div>
-          <div id="nps-sent-list" class="nps-msg-list"></div>
-          <div id="nps-sent-detail" class="nps-detail-box hidden"></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- 5. قسم نظام إنشاء الهوية — مكتب الأحوال المدنية (Civil Registry Office) -->
-    <div id="section-identity" class="view-section hidden">
-      <section class="cro-shell">
-        <div class="cro-hero">
-          <div>
-            <span class="trial-badge">CIVIL REGISTRY OFFICE • 1899</span>
-            <h2>مكتب الأحوال المدنية — نظام إنشاء الهوية</h2>
-            <p>
-              مكتب الأحوال المدنية هو الجهة الرسمية المعتمدة لتسجيل شخصيات السكان، وتوثيق بياناتهم المدنية، وإصدار الهويات الرسمية المعتمدة داخل السيرفر وإرسال طلبات المراجعة مباشرة إلى روم الإدارة عبر البوت الأساسي.
-            </p>
-          </div>
-          <button type="button" id="cro-btn-open-modal" class="btn-gold" style="padding:12px 20px;font-size:15px;">
-            إنشاء هوية جديدة
-          </button>
-        </div>
-
-        <div>
-          <h3 style="margin:0 0 8px;color:#f0c855;">طلبات الهوية الخاصة بك</h3>
-          <p style="margin:0 0 12px;font-size:13px;color:#a0aec0;">تظهر هنا طلبات الهوية المسجلة لحسابك فقط مع رقم الطلب الفريد وحالة المراجعة.</p>
-          <div id="cro-my-requests-list"></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- 6. قسم البائع الغير القانوني -->
+    <!-- 2. قسم البائع الغير القانوني -->
     <div id="section-illegal-vendor" class="view-section hidden">
       <section id="blackMarketSection" class="blackmarket-section">
         <div class="bm-header-bar">
@@ -1330,7 +725,7 @@
       </section>
     </div>
 
-    <!-- 7. قسم نظام وزارة الصحة -->
+    <!-- 3. قسم نظام وزارة الصحة (بواجهة تسجيل دخول الإيميل والباسورد + جميع الأنظمة) -->
     <div id="section-health" class="view-section hidden">
       <div class="moh-shell">
         <div class="moh-header">
@@ -1344,6 +739,7 @@
           </div>
         </div>
 
+        <!-- بوابة تسجيل الدخول بالإيميل وكلمة المرور -->
         <div id="moh-login-view" class="moh-auth-card">
           <h3 style="margin:0 0 6px;color:#63b3ed;">تسجيل دخول الكادر الطبي</h3>
           <p style="margin:0 0 14px;font-size:13px;color:#9fb3c8;">أدخل البريد الإلكتروني وكلمة المرور للوصول إلى لوحة وزارة الصحة والتقارير والإنعاش.</p>
@@ -1364,6 +760,7 @@
           <div id="moh-login-msg" class="mini-feedback"></div>
         </div>
 
+        <!-- لوحة تحكم وزارة الصحة الكاملة بعد الدخول -->
         <div id="moh-dashboard-view" class="hidden">
           <div class="moh-nav">
             <button id="btn-open-unit-modal" type="button" class="moh-tab-btn">1. تسجيل اسم و يونت</button>
@@ -1493,7 +890,7 @@
                   <rect id="zone-left_arm" class="human-zone" data-part="left_arm" x="34" y="68" width="22" height="88" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
                   <rect id="zone-right_arm" class="human-zone" data-part="right_arm" x="124" y="68" width="22" height="88" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
                   <rect id="zone-left_leg" class="human-zone" data-part="left_leg" x="64" y="184" width="23" height="118" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
-                  <rect id="zone-right_leg" class="human-zone" data-part="right_leg" x="93" y="184" width="23" height="118" rx="10" stroke="#cbd5e0" stroke-width="2" fill="#4a5568" />
+                  <rect id="zone-right_leg" class="human-zone" data-part="right_leg" x="93" y="184" width="23" height="118" rx="10" fill="#4a5568" stroke="#cbd5e0" stroke-width="2" />
                 </svg>
                 <span style="font-size:11px;color:#a0aec0;">أحمر = إصابة نشطة | أخضر = تم العلاج</span>
               </div>
@@ -1517,35 +914,6 @@
         </div>
       </div>
     </div>
-
-    <!-- 8. قسم وينترفيل باس (30 Tier) -->
-    <section id="wtp-pass-section" class="view-section hidden">
-      <div class="wtp-pass-box">
-        <div class="wtp-pass-top">
-          <div>
-            <span class="trial-badge">SEASON PASS — 30 TIER</span>
-            <h2>وينترفيل باس (Winterfell Pass)</h2>
-            <p>تقدّم في المستويات عبر نقاط الخبرة (XP) لفتح المكافآت والأغراض والمزايا الحصرية داخل السيرفر.</p>
-          </div>
-          <div class="wtp-buy-box">
-            <button id="wtp-buy-btn" type="button" class="btn-gold">شراء Winterfell Pass ($15)</button>
-            <span id="wtp-buy-state" style="font-size:12px;color:#a0aec0;">النسخة المجانية متاحة • الشراء حالياً مظهر فقط</span>
-          </div>
-        </div>
-
-        <div class="wtp-progress-wrap">
-          <div class="wtp-progress-meta">
-            <span id="wtp-tier-label">Tier 1 / 30</span>
-            <span id="wtp-xp-label">0 XP</span>
-          </div>
-          <div class="wtp-bar-track">
-            <div id="wtp-xp-bar" class="wtp-bar-fill"></div>
-          </div>
-        </div>
-
-        <div id="wtp-tiers-container" class="wtp-tiers-grid"></div>
-      </div>
-    </section>
   </main>
 
   <!-- نافذة تسجيل اسم المسعف واليونت -->
@@ -1570,185 +938,8 @@
     </div>
   </div>
 
-  <!-- نافذة إنشاء هوية جديدة (Civil Registry Office) -->
-  <div id="cro-create-modal" class="wf-modal-backdrop">
-    <div class="wf-modal-card">
-      <h3>استبيان إنشاء هوية جديدة — مكتب الأحوال المدنية</h3>
-      <p>يرجى تعبئة جميع الحقول بدقة. سيتم إرسال الطلب إلى روم المراجعة عبر البوت الأساسي.</p>
-      <form id="cro-identity-form">
-        <div class="cro-grid-2">
-          <div class="wf-field">
-            <label>1. الرقم التعريفي للشخصية</label>
-            <input id="cro-char-id" type="text" placeholder="مثال: CHAR-204 / 1042" required />
-          </div>
-          <div class="wf-field">
-            <label>2. الاسم الكامل</label>
-            <input id="cro-full-name" type="text" placeholder="مثال: جون وايت مور" required />
-          </div>
-        </div>
-
-        <div class="cro-grid-2">
-          <div class="wf-field">
-            <label>3. تاريخ الميلاد</label>
-            <input id="cro-birth-date" type="text" placeholder="14/08/1860" required />
-          </div>
-          <div class="wf-field">
-            <label>4. الجنس</label>
-            <select id="cro-gender" required>
-              <option value="">اختر الجنس</option>
-              <option value="ذكر">ذكر</option>
-              <option value="أنثى">أنثى</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="cro-grid-2">
-          <div class="wf-field">
-            <label>5. الجنسية</label>
-            <input id="cro-nationality" type="text" placeholder="مثال: أمريكي / بريطاني / مكسيكي" required />
-          </div>
-          <div class="wf-field">
-            <label>6. مكان الميلاد (عالم Red Dead Redemption فقط)</label>
-            <select id="cro-birthplace" required>
-              <option value="">اختر مدينة أو ولاية من عالم RDR</option>
-              <optgroup label="المدن والبلدات">
-                <option value="فالنتين (Valentine)">فالنتين (Valentine)</option>
-                <option value="سانت دينيس (Saint Denis)">سانت دينيس (Saint Denis)</option>
-                <option value="بلاك ووتر (Blackwater)">بلاك ووتر (Blackwater)</option>
-                <option value="رودس (Rhodes)">رودس (Rhodes)</option>
-                <option value="أرماديلو (Armadillo)">أرماديلو (Armadillo)</option>
-                <option value="تومبل ويد (Tumbleweed)">تومبل ويد (Tumbleweed)</option>
-                <option value="ستروبيري (Strawberry)">ستروبيري (Strawberry)</option>
-                <option value="أنسبيرغ (Annesburg)">أنسبيرغ (Annesburg)</option>
-                <option value="فان هورن (Van Horn)">فان هورن (Van Horn)</option>
-                <option value="لاغراس (Lagras)">لاغراس (Lagras)</option>
-                <option value="إميرالد رانش (Emerald Ranch)">إميرالد رانش (Emerald Ranch)</option>
-              </optgroup>
-              <optgroup label="الولايات والأقاليم">
-                <option value="نيو هانوفر (New Hanover)">نيو هانوفر (New Hanover)</option>
-                <option value="ليموين (Lemoyne)">ليموين (Lemoyne)</option>
-                <option value="ويست إليزابيث (West Elizabeth)">ويست إليزابيث (West Elizabeth)</option>
-                <option value="نيو أوستن (New Austin)">نيو أوستن (New Austin)</option>
-                <option value="أمبارينو (Ambarino)">أمبارينو (Ambarino)</option>
-                <option value="نويفو بارايسو (Nuevo Paraíso)">نويفو بارايسو (Nuevo Paraíso)</option>
-              </optgroup>
-            </select>
-          </div>
-        </div>
-
-        <div class="wf-field">
-          <label>7. صورة الشخصية (رفع من الجهاز أو رابط بديل)</label>
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <input id="cro-photo-file" type="file" accept="image/*" style="flex:1;min-width:200px;" />
-            <img id="cro-photo-preview" src="" alt="معاينة الصورة" class="cro-avatar-preview hidden" />
-          </div>
-          <input id="cro-photo-url" type="url" placeholder="أو ضع رابط صورة الشخصية المباشر هنا (اختياري / بديل)" style="margin-top:8px;" />
-        </div>
-
-        <div id="cro-form-feedback" class="mini-feedback"></div>
-        <div class="wf-modal-actions">
-          <button type="button" id="cro-cancel-modal" class="btn-med-ghost">إلغاء</button>
-          <button type="submit" id="cro-submit-btn" class="btn-med-green">إرسال طلب إنشاء الهوية</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- نافذة إرسال صحيفة (Newspaper & Town News) -->
-  <div id="news-publish-modal" class="wf-modal-backdrop">
-    <div class="wf-modal-card">
-      <h3>إرسال صحيفة جديدة إلى أخبار البلدة</h3>
-      <p>سيتم نشر الصحيفة تلقائياً في قسم أخبار البلدة مع عرض اسم المرسل والمحتوى والصورة المرفقة إن وجدت.</p>
-      <form id="news-publish-form">
-        <div class="wf-field">
-          <label>المرسل (اسم الشخصية المرسلة)</label>
-          <input id="news-sender" type="text" placeholder="مثال: هارون ميلر — صحفي وينترفيل" required />
-        </div>
-        <div class="wf-field">
-          <label>إلى (اسم أو معرف الجهة أو الشخص المستهدف)</label>
-          <input id="news-target" type="text" placeholder="مثال: سكان البلدة / عمدة فالنتين / ID" required />
-        </div>
-        <div class="wf-field">
-          <label>محتوى الرسالة (نص الصحيفة)</label>
-          <textarea id="news-content" rows="4" placeholder="اكتب تفاصيل الخبر أو الإعلان أو المقال الصحفي..." required></textarea>
-        </div>
-        <div class="wf-field">
-          <label>إرفاق صورة (اختياري — من الجهاز أو رابط)</label>
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <input id="news-photo-file" type="file" accept="image/*" style="flex:1;min-width:200px;" />
-            <img id="news-photo-preview" src="" alt="معاينة صورة الصحيفة" class="cro-avatar-preview hidden" />
-          </div>
-          <input id="news-photo-url" type="url" placeholder="رابط صورة اختياري (في حال عدم رفع ملف)" style="margin-top:8px;" />
-        </div>
-        <div id="news-publish-feedback" class="mini-feedback"></div>
-        <div class="wf-modal-actions">
-          <button type="button" id="news-cancel-publish" class="btn-med-ghost">إلغاء</button>
-          <button type="submit" class="btn-gold">نشر الصحيفة الآن</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- نافذة عمليات البنك (سحب / إيداع / تحويل) -->
-  <div id="nb-tx-modal" class="wf-modal-backdrop">
-    <div class="wf-modal-card">
-      <h3 id="nb-modal-title">عملية بنكية</h3>
-      <p id="nb-modal-desc">أدخل البيانات المطلوبة ثم أكد العملية.</p>
-      <form id="nb-tx-form">
-        <div id="nb-transfer-target-wrap" class="wf-field hidden">
-          <label>إلى (Discord User ID الخاص بالعضو المستلم)</label>
-          <input id="nb-recipient-discord-id" type="text" placeholder="الصق Discord User ID (Copy ID) هنا" />
-        </div>
-        <div class="wf-field">
-          <label id="nb-amount-label">المبلغ</label>
-          <input id="nb-tx-amount" type="number" min="1" step="1" placeholder="مثال: 2000" required />
-        </div>
-        <div id="nb-modal-feedback" class="mini-feedback"></div>
-        <div class="wf-modal-actions">
-          <button type="button" id="nb-cancel-modal" class="btn-med-ghost">إلغاء</button>
-          <button type="submit" id="nb-confirm-modal-btn" class="btn-med-green">تأكيد العملية</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script src="app.js"></script>
   <script>
-    // =========================================================================
-    // 0. هوية العضو الحالي ومساعد قاعدة البيانات / الديسكورد عبر الخادم الخلفي
-    // =========================================================================
-    window.wfGetUserIdentity = function () {
-      const params = new URLSearchParams(window.location.search);
-      const queryUid = params.get("discord_id") || params.get("user_id");
-      if (queryUid) {
-        localStorage.setItem("wf_discord_user_id", queryUid.trim());
-      }
-      let uid = localStorage.getItem("wf_discord_user_id") || "";
-      let username = localStorage.getItem("wf_discord_username") || "عضو وينترفيل";
-
-      if (window.currentUser && (window.currentUser.id || window.currentUser.discordId)) {
-        uid = String(window.currentUser.id || window.currentUser.discordId);
-        username = window.currentUser.username || window.currentUser.global_name || username;
-        localStorage.setItem("wf_discord_user_id", uid);
-        localStorage.setItem("wf_discord_username", username);
-      }
-
-      if (!uid) {
-        uid = "LOCAL_MEMBER";
-      }
-      return { id: uid, username };
-    };
-
-    (function syncHeaderSessionBadge() {
-      const badge = document.getElementById("wfUserSessionBadge");
-      const user = window.wfGetUserIdentity();
-      if (badge) {
-        badge.textContent = user.id !== "LOCAL_MEMBER"
-          ? `${user.username} (${user.id})`
-          : "الحساب: مستخدم حالي (حدد ID من الرابط لعرض سجلاتك)";
-      }
-    })();
-
     // =========================================================================
     // 1. إدارة القائمة المنسدلة والتنقل بين الأقسام
     // =========================================================================
@@ -1760,10 +951,6 @@
 
       const sections = {
         heists: { el: document.getElementById("section-heists"), label: "القسم الحالي: نظام السرقات والعمليات" },
-        newspaper: { el: document.getElementById("section-newspaper"), label: "القسم الحالي: الصحف وأخبار البلدة" },
-        bank: { el: document.getElementById("section-bank"), label: "القسم الحالي: نظام البنك الوطني" },
-        postal: { el: document.getElementById("section-postal"), label: "القسم الحالي: نظام البريد الوطني" },
-        identity: { el: document.getElementById("section-identity"), label: "القسم الحالي: نظام إنشاء الهوية" },
         health: { el: document.getElementById("section-health"), label: "القسم الحالي: نظام الصحة" },
         illegal_vendor: { el: document.getElementById("section-illegal-vendor"), label: "القسم الحالي: البائع الغير القانوني" }
       };
@@ -1771,869 +958,2071 @@
       function switchSection(targetKey) {
         if (!sections[targetKey]) return;
         document.body.classList.remove("vendor-focus-mode");
-        Object.keys(sections).forEach((k) => {
-          if (sections[k].el) sections[k].el.classList.toggle("hidden", k !== targetKey);
-        });
-        const passSec = document.getElementById("wtp-pass-section");
-        if (passSec) passSec.classList.add("hidden");
-
+        Object.keys(sections).forEach((k) => sections[k].el.classList.toggle("hidden", k !== targetKey));
         navItems.forEach((btn) => btn.classList.toggle("active", btn.dataset.nav === targetKey));
-        if (sectionLabel) sectionLabel.textContent = sections[targetKey].label;
-        if (dropdown) dropdown.classList.remove("open");
-
-        if (targetKey === "postal" && typeof window.wfRefreshPostal === "function") window.wfRefreshPostal();
-        if (targetKey === "identity" && typeof window.wfRefreshIdentity === "function") window.wfRefreshIdentity();
-        if (targetKey === "newspaper" && typeof window.wfRefreshNewspaper === "function") window.wfRefreshNewspaper();
-        if (targetKey === "bank" && typeof window.wfRefreshBank === "function") window.wfRefreshBank();
+        sectionLabel.textContent = sections[targetKey].label;
+        dropdown.classList.remove("open");
       }
 
       window.wfSwitchSection = switchSection;
-      if (menuBtn && dropdown) {
-        menuBtn.addEventListener("click", (e) => { e.stopPropagation(); dropdown.classList.toggle("open"); });
-        document.addEventListener("click", (e) => {
-          if (!dropdown.contains(e.target) && !menuBtn.contains(e.target)) dropdown.classList.remove("open");
-        });
-      }
+      menuBtn.addEventListener("click", (e) => { e.stopPropagation(); dropdown.classList.toggle("open"); });
+      document.addEventListener("click", (e) => {
+        if (!dropdown.contains(e.target) && !menuBtn.contains(e.target)) dropdown.classList.remove("open");
+      });
       navItems.forEach((btn) => btn.addEventListener("click", () => switchSection(btn.dataset.nav)));
       const backBtn = document.getElementById("btnBackToHeists");
       if (backBtn) backBtn.addEventListener("click", () => switchSection("heists"));
     })();
 
     // =========================================================================
-    // 2. نظام البريد الوطني (National Postal Service — 1899) مع الكتابة على القالب
+    // 2. نظام البائع الغير القانوني
     // =========================================================================
     (function () {
-      const STORAGE_KEY = "wf_national_postal_messages_v1";
-      const COUNTER_KEY = "wf_national_postal_counter_v1";
+      const BM_ITEMS = [
+        { id: "moonshine", name: "مونشاين مقطّر (Moonshine)", price: 120, miserOk: false },
+        { id: "tobacco", name: "دخان مهرب فاخر (Smuggled Tobacco)", price: 85, miserOk: true },
+        { id: "ammo", name: "رصاص خارق مهرب (Express Ammo)", price: 110, miserOk: true },
+        { id: "powder", name: "بارود أسود عسكري (Black Powder)", price: 140, miserOk: false },
+        { id: "opium", name: "صبغة أفيون خام (Opium Tincture)", price: 165, miserOk: false },
+        { id: "bonds", name: "سندات مالية مزورة (Forged Bonds)", price: 220, miserOk: false },
+        { id: "coins", name: "عملات فضية مزيفة (Counterfeit Coins)", price: 95, miserOk: true },
+        { id: "venom", name: "سم أفاعٍ مركّز (Snake Venom)", price: 150, miserOk: false },
+        { id: "nitro", name: "قارورة نيترو (Nitro Flask)", price: 240, miserOk: false },
+        { id: "schedule", name: "جدول شحن القطارات (Rail Schedule)", price: 190, miserOk: true },
+        { id: "blueprint", name: "مخطط خزنة البنك (Vault Blueprint)", price: 260, miserOk: false },
+        { id: "watch", name: "ساعة جيب ذهبية مسروقة (Gold Watch)", price: 175, miserOk: true },
+        { id: "stimulant", name: "منشط خيول غير قانوني (Stimulant)", price: 105, miserOk: true },
+        { id: "parts", name: "قطع سلاح مقصوصة (Sawed-Off Parts)", price: 155, miserOk: false },
+        { id: "ledger", name: "سجل رشاوى المأمور (Sheriff Ledger)", price: 250, miserOk: false }
+      ];
 
-      const composeForm = document.getElementById("nps-compose-form");
-      const composeFeedback = document.getElementById("nps-compose-feedback");
-      const codeInput = document.getElementById("nps-telegram-code");
-      const autoCodeBadge = document.getElementById("tg-auto-code-badge");
-      const newCodeBtn = document.getElementById("nps-new-code-btn");
+      const BM_VENDORS = [
+        { archetype: "normal", label: "بائع عادي", name: "أدريان كول — تاجر السوق الخلفية", photo: "https://cdn.discordapp.com/attachments/1462568880839852277/1578659088043343922/uxgypjdkytp81.png?ex=6b150058&is=6b13aed8&hm=897bbaa4bf14386f62d0eb5fa8e70ce23522bf0a0a5320e574356be89847b8fa&", bio: "تاجر مباشر يقدّر قيمة السلع ويعرض أسعاراً واضحة للصفقات." },
+        { archetype: "miser", label: "بائع بخيل", name: "كلارنس ويت — شحيح الجيب", photo: "https://cdn.discordapp.com/attachments/1462568880839852277/1578658963568861295/xd7hrwa2TtAYPs4j4ggCDd-1024-80.png?ex=6b15003a&is=6b13aeba&hm=8103a33dc83c32de79f5610f623df499c2c08ec8460971633612428c720dd27b&", bio: "يمسك على قرشه بقوة، يرفض بعض الأغراض ويبخس في الأسعار." },
+        { archetype: "thief", label: "بائع سارق", name: "كولتون كيد — خاطف الظلال", photo: "https://cdn.discordapp.com/attachments/1462568880839852277/1578658818538213536/latest.png?ex=6b150018&is=6b13ae98&hm=e3d1e12daae1709e7fc35501191b5afac2abf2225dc381852ecd2130cad2d7f0&", bio: "يحاول خطف غرضك فور تسليمه؛ أوقف مؤشر القفل المتحرك داخل المنطقة الخضراء!" },
+        { archetype: "fool", label: "بائع غبي", name: "بوبو تود — ساذج الحدود", photo: "https://cdn.discordapp.com/attachments/1462568880839852277/1578658770580545596/latest.png?ex=6b15000c&is=6b13ae8c&hm=0f1c267e73c55215148931b718d9d03d4d0434996fa033451f0f0ba8855af9dd&", bio: "سهل النصب عليه ويقبل بأي غرض تسلّمه له." }
+      ];
 
-      const tabComposeBtn = document.getElementById("nps-btn-open-compose");
-      const tabInboxBtn = document.getElementById("nps-btn-tab-inbox");
-      const tabSentBtn = document.getElementById("nps-btn-tab-sent");
-      const panelCompose = document.getElementById("nps-panel-compose");
-      const panelInbox = document.getElementById("nps-panel-inbox");
-      const panelSent = document.getElementById("nps-panel-sent");
+      const startBtn = document.getElementById("btnStartVendorChat");
+      const switchBtn = document.getElementById("btnSwitchVendor");
+      const stageSwitchBtn = document.getElementById("btnStageSwitchVendor");
+      const exitFocusBtn = document.getElementById("btnExitVendorFocus");
+      const stageEl = document.getElementById("vendorStage");
+      const photoEl = document.getElementById("vendorPhoto");
+      const badgeEl = document.getElementById("vendorArchetypeBadge");
+      const nameEl = document.getElementById("vendorName");
+      const bioEl = document.getElementById("vendorBio");
+      const chatBoxEl = document.getElementById("bmChatMessages");
+      const chatFormEl = document.getElementById("bmChatForm");
+      const chatInputEl = document.getElementById("bmChatInput");
+      const playerBagEl = document.getElementById("playerBagItems");
+      const vendorBagEl = document.getElementById("vendorBagItems");
+      const summaryEl = document.getElementById("vendorBagSummary");
+      const deliverBtn = document.getElementById("btnDeliverItem");
+      const theftBox = document.getElementById("bmTheftMinigame");
+      const lockCursor = document.getElementById("bmLockCursor");
+      const stopLockBtn = document.getElementById("btnStopLock");
+      const lockResult = document.getElementById("bmLockResult");
 
-      const myIdLabel = document.getElementById("nps-my-id-label");
-      const overrideIdInput = document.getElementById("nps-override-id-input");
-      const refreshBtn = document.getElementById("nps-refresh-btn");
-      const inboxCountEl = document.getElementById("nps-inbox-count");
-      const sentCountEl = document.getElementById("nps-sent-count");
-      const inboxListEl = document.getElementById("nps-inbox-list");
-      const inboxDetailEl = document.getElementById("nps-inbox-detail");
+      if (!startBtn || !stageEl) return;
 
-      const sentSearchInput = document.getElementById("nps-sent-search-input");
-      const sentSearchBtn = document.getElementById("nps-sent-search-btn");
-      const sentShowAllBtn = document.getElementById("nps-sent-show-all-btn");
-      const sentListEl = document.getElementById("nps-sent-list");
-      const sentDetailEl = document.getElementById("nps-sent-detail");
+      let idx = 0, currentVendor = BM_VENDORS[0], selectedId = null, cash = 300;
+      let lockInterval = null, lockPos = 0, lockDir = 1, pendingTheftItem = null, chatHistory = [];
+      let playerBag = [
+        { ...BM_ITEMS[0], qty: 2 }, { ...BM_ITEMS[1], qty: 2 }, { ...BM_ITEMS[2], qty: 2 },
+        { ...BM_ITEMS[7], qty: 1 }, { ...BM_ITEMS[6], qty: 2 }
+      ];
+      let vendorBag = BM_ITEMS.slice(0, 10).map((it, i) => ({ ...it, qty: (i % 3) + 1 }));
 
-      function getActiveDiscordId() {
-        const typed = (overrideIdInput && overrideIdInput.value.trim()) || "";
-        if (typed) {
-          localStorage.setItem("wf_discord_user_id", typed);
-          return typed;
-        }
-        return window.wfGetUserIdentity().id;
+      function addMsg(who, txt) {
+        const m = document.createElement("div");
+        m.className = `bm-msg ${who}`;
+        m.textContent = txt;
+        chatBoxEl.appendChild(m);
+        chatBoxEl.scrollTop = chatBoxEl.scrollHeight;
+        chatHistory.push({ who, text: txt });
       }
 
-      function generateNextTelegramCode() {
-        let current = parseInt(localStorage.getItem(COUNTER_KEY) || "1000", 10);
-        if (isNaN(current) || current < 1000) current = 1000;
-        current += 1;
-        localStorage.setItem(COUNTER_KEY, String(current));
-        const code = `NP-${current}`;
-        if (codeInput) codeInput.value = code;
-        if (autoCodeBadge) autoCodeBadge.textContent = code;
-        return code;
+      function syncDeliverBtn() { deliverBtn.disabled = !selectedId; }
+
+      function fallbackReply(text, item = null) {
+        const clean = text.trim();
+        if (item) return `${item.name} متوفر عندي بحدود $${item.price}، تبي تتفاوض عليه؟`;
+        return `فهمت قصدك بخصوص "${clean}"، وش تحب نسوي الحين؟`;
       }
 
-      function loadAllPostal() {
+      async function getSmartVendorReply(text, item = null) {
         try {
-          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-          return Array.isArray(parsed) ? parsed : [];
-        } catch {
-          return [];
-        }
-      }
-
-      function saveAllPostal(list) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      }
-
-      function switchPostalTab(tab) {
-        if (panelCompose) panelCompose.classList.toggle("hidden", tab !== "compose");
-        if (panelInbox) panelInbox.classList.toggle("hidden", tab !== "inbox");
-        if (panelSent) panelSent.classList.toggle("hidden", tab !== "sent");
-
-        if (tabComposeBtn) tabComposeBtn.classList.toggle("active-tab", tab === "compose");
-        if (tabInboxBtn) tabInboxBtn.classList.toggle("active-tab", tab === "inbox");
-        if (tabSentBtn) tabSentBtn.classList.toggle("active-tab", tab === "sent");
-
-        if (tab === "compose" && codeInput && !codeInput.value) {
-          generateNextTelegramCode();
-        }
-        if (tab === "inbox") renderInbox();
-        if (tab === "sent") renderSent(sentSearchInput ? sentSearchInput.value.trim() : "");
-      }
-
-      function renderDetailBox(container, msg) {
-        if (!container || !msg) return;
-        container.classList.remove("hidden");
-        container.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <strong style="color:#f0c855;font-size:16px;">برقية تلغراف — ${msg.code}</strong>
-            <span class="nps-code-pill">${msg.city || "وينترفيل"} • ${msg.createdAt || ""}</span>
-          </div>
-          <div style="font-size:13px;color:#e6decb;line-height:1.9;">
-            <div><strong>المرسل:</strong> ${msg.senderName} <span style="color:#94a3b8;font-family:monospace;">(${msg.senderDiscordId})</span></div>
-            <div><strong>العنوان / المستلم:</strong> ${msg.titleOrRecipient || "—"} <span style="color:#94a3b8;font-family:monospace;">(${msg.recipientDiscordId})</span></div>
-            <div><strong>المدينة:</strong> ${msg.city || "—"}</div>
-            <div><strong>الموضوع:</strong> ${msg.subject || "—"}</div>
-            <div style="margin-top:8px;padding:12px;background:#120f0a;border-radius:8px;border:1px solid #493c1d;white-space:pre-wrap;">${msg.body}</div>
-          </div>
-        `;
-      }
-
-      function renderInbox() {
-        const myId = getActiveDiscordId();
-        if (myIdLabel) myIdLabel.textContent = myId;
-        const all = loadAllPostal();
-        const mineInbox = all.filter((m) => String(m.recipientDiscordId).trim() === String(myId).trim());
-        const mineSent = all.filter((m) => String(m.senderDiscordId).trim() === String(myId).trim());
-        if (inboxCountEl) inboxCountEl.textContent = String(mineInbox.length);
-        if (sentCountEl) sentCountEl.textContent = String(mineSent.length);
-        if (inboxDetailEl) inboxDetailEl.classList.add("hidden");
-
-        if (!inboxListEl) return;
-        if (!mineInbox.length) {
-          inboxListEl.innerHTML = `<div class="hint" style="padding:12px;">لا توجد رسائل واردة إلى حسابك (${myId}) حتى الآن.</div>`;
-          return;
-        }
-        inboxListEl.innerHTML = "";
-        mineInbox.slice().reverse().forEach((msg) => {
-          const card = document.createElement("div");
-          card.className = "nps-msg-card";
-          card.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="color:#f0c855;">${msg.subject || msg.titleOrRecipient}</strong>
-              <span class="nps-code-pill">${msg.code}</span>
-            </div>
-            <div class="hint" style="margin-top:4px;">من: ${msg.senderName} • المدينة: ${msg.city || "—"} • ${msg.createdAt || ""}</div>
-          `;
-          card.addEventListener("click", () => renderDetailBox(inboxDetailEl, msg));
-          inboxListEl.appendChild(card);
-        });
-      }
-
-      function renderSent(queryText = "") {
-        const myId = getActiveDiscordId();
-        if (myIdLabel) myIdLabel.textContent = myId;
-        const all = loadAllPostal();
-        const mineInbox = all.filter((m) => String(m.recipientDiscordId).trim() === String(myId).trim());
-        let mineSent = all.filter((m) => String(m.senderDiscordId).trim() === String(myId).trim());
-        if (inboxCountEl) inboxCountEl.textContent = String(mineInbox.length);
-        if (sentCountEl) sentCountEl.textContent = String(mineSent.length);
-        if (sentDetailEl) sentDetailEl.classList.add("hidden");
-
-        const q = (queryText || "").trim().toLowerCase();
-        if (q) {
-          mineSent = mineSent.filter((m) =>
-            String(m.code || "").toLowerCase().includes(q) ||
-            String(m.titleOrRecipient || "").toLowerCase().includes(q) ||
-            String(m.subject || "").toLowerCase().includes(q) ||
-            String(m.city || "").toLowerCase().includes(q) ||
-            String(m.recipientDiscordId || "").toLowerCase().includes(q)
-          );
-        }
-
-        if (!sentListEl) return;
-        if (!mineSent.length) {
-          sentListEl.innerHTML = `<div class="hint" style="padding:12px;">${q ? "لا توجد رسالة مرسلة مطابقة لبحثك." : "لم تقم بإرسال أي رسائل تلغراف بعد."}</div>`;
-          return;
-        }
-        sentListEl.innerHTML = "";
-        mineSent.slice().reverse().forEach((msg) => {
-          const card = document.createElement("div");
-          card.className = "nps-msg-card";
-          card.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="color:#f0c855;">${msg.subject || msg.titleOrRecipient}</strong>
-              <span class="nps-code-pill">${msg.code}</span>
-            </div>
-            <div class="hint" style="margin-top:4px;">إلى: ${msg.titleOrRecipient} (${msg.recipientDiscordId}) • المدينة: ${msg.city || "—"} • ${msg.createdAt || ""}</div>
-          `;
-          card.addEventListener("click", () => renderDetailBox(sentDetailEl, msg));
-          sentListEl.appendChild(card);
-        });
-      }
-
-      if (tabComposeBtn) tabComposeBtn.addEventListener("click", () => switchPostalTab("compose"));
-      if (tabInboxBtn) tabInboxBtn.addEventListener("click", () => switchPostalTab("inbox"));
-      if (tabSentBtn) tabSentBtn.addEventListener("click", () => switchPostalTab("sent"));
-      if (newCodeBtn) newCodeBtn.addEventListener("click", () => generateNextTelegramCode());
-
-      if (refreshBtn) {
-        refreshBtn.addEventListener("click", () => {
-          const typed = (overrideIdInput && overrideIdInput.value.trim()) || "";
-          if (typed) localStorage.setItem("wf_discord_user_id", typed);
-          renderInbox();
-          renderSent(sentSearchInput ? sentSearchInput.value.trim() : "");
-        });
-      }
-      if (sentSearchBtn) {
-        sentSearchBtn.addEventListener("click", () => renderSent(sentSearchInput ? sentSearchInput.value : ""));
-      }
-      if (sentShowAllBtn) {
-        sentShowAllBtn.addEventListener("click", () => {
-          if (sentSearchInput) sentSearchInput.value = "";
-          renderSent("");
-        });
-      }
-
-      if (composeForm) {
-        composeForm.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const sender = window.wfGetUserIdentity();
-          const code = (codeInput && codeInput.value.trim()) || generateNextTelegramCode();
-          const senderName = document.getElementById("nps-sender-name").value.trim();
-          const titleOrRecipient = document.getElementById("nps-title-or-recipient").value.trim();
-          const recipientDiscordId = document.getElementById("nps-recipient-id").value.trim();
-          const city = document.getElementById("nps-city-name").value.trim();
-          const subject = document.getElementById("nps-subject-line").value.trim();
-          const body = document.getElementById("nps-message-body").value.trim();
-
-          if (!senderName || !titleOrRecipient || !recipientDiscordId || !city || !subject || !body) {
-            if (composeFeedback) composeFeedback.innerHTML = `<span class="err-text">يرجى تعبئة جميع الحقول المطلوبة داخل القالب ومعرّف المستلم.</span>`;
-            return;
+          const res = await fetch("/api/vendor/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              message: item ? `يسأل اللاعب عن الغرض: ${item.name} (${text})` : text,
+              history: chatHistory,
+              vendor: { name: currentVendor.name, archetype: currentVendor.archetype, label: currentVendor.label, bio: currentVendor.bio }
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.reply) return data.reply;
           }
-
-          const record = {
-            code,
-            senderDiscordId: sender.id,
-            senderName,
-            recipientDiscordId,
-            titleOrRecipient,
-            city,
-            subject,
-            body,
-            createdAt: new Date().toLocaleString("ar-EG")
-          };
-
-          const list = loadAllPostal();
-          list.push(record);
-          saveAllPostal(list);
-
-          let dmSent = false;
-          try {
-            const resp = await fetch("/api/postal/send", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                ...record,
-                discordMessage: `📡 **برقية تلغراف جديدة (${code})**\n• **المرسل:** ${senderName}\n• **العنوان / المستلم:** ${titleOrRecipient}\n• **المدينة:** ${city}\n• **الموضوع:** ${subject}\n• **الرسالة:**\n${body}`
-              })
-            });
-            if (resp.ok) dmSent = true;
-          } catch (_) {}
-
-          if (composeFeedback) {
-            composeFeedback.innerHTML = `
-              <span class="ok-text">✅ تم إرسال التلغراف وحفظه برقم <strong>${code}</strong>${dmSent ? " وتم إرساله إلى الخاص عبر البوت" : ""}.</span>
-            `;
-          }
-
-          document.getElementById("nps-sender-name").value = "";
-          document.getElementById("nps-title-or-recipient").value = "";
-          document.getElementById("nps-city-name").value = "";
-          document.getElementById("nps-subject-line").value = "";
-          document.getElementById("nps-message-body").value = "";
-          generateNextTelegramCode();
-          renderInbox();
-          renderSent(sentSearchInput ? sentSearchInput.value.trim() : "");
-        });
+        } catch (_) {}
+        return fallbackReply(text, item);
       }
 
-      window.wfRefreshPostal = function () {
-        const uid = getActiveDiscordId();
-        if (myIdLabel) myIdLabel.textContent = uid;
-        if (codeInput && !codeInput.value) generateNextTelegramCode();
-        renderInbox();
-        renderSent(sentSearchInput ? sentSearchInput.value.trim() : "");
+      async function sendPlayerTalk(text, item = null) {
+        addMsg("player", text);
+        const typingEl = document.createElement("div");
+        typingEl.className = "bm-msg vendor";
+        typingEl.textContent = "يكتب...";
+        chatBoxEl.appendChild(typingEl);
+        const reply = await getSmartVendorReply(text, item);
+        typingEl.remove();
+        addMsg("vendor", reply);
+      }
+
+      function renderBags() {
+        playerBagEl.innerHTML = "";
+        playerBag.forEach((it) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `bm-item-btn ${selectedId === it.id ? "selected" : ""}`;
+          b.textContent = `${it.name} (${it.qty}) — $${it.price}`;
+          b.onclick = () => { selectedId = selectedId === it.id ? null : it.id; syncDeliverBtn(); renderBags(); };
+          playerBagEl.appendChild(b);
+        });
+        vendorBagEl.innerHTML = "";
+        vendorBag.forEach((it) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "bm-item-btn";
+          b.textContent = `${it.name} (${it.qty}) — $${it.price}`;
+          b.onclick = () => sendPlayerTalk(`كم سعر ${it.name}؟`, it);
+          vendorBagEl.appendChild(b);
+        });
+        summaryEl.textContent = `رصيدك: $${cash} | الأصناف: ${BM_ITEMS.length}`;
+      }
+
+      function openSession() {
+        currentVendor = BM_VENDORS[idx % BM_VENDORS.length];
+        photoEl.src = currentVendor.photo;
+        badgeEl.textContent = currentVendor.label;
+        nameEl.textContent = currentVendor.name;
+        bioEl.textContent = currentVendor.bio;
+        document.body.classList.add("vendor-focus-mode");
+        stageEl.classList.remove("hidden");
+        stageEl.style.display = "flex";
+        theftBox.classList.add("hidden");
+        selectedId = null;
+        syncDeliverBtn();
+        renderBags();
+        chatHistory = [];
+        chatBoxEl.innerHTML = "";
+        addMsg("vendor", "أهلا بك ماذا تريد");
+      }
+
+      function stopLock() { if (lockInterval) { clearInterval(lockInterval); lockInterval = null; } }
+
+      function startLockMinigame(item) {
+        pendingTheftItem = item;
+        lockPos = 0; lockDir = 1;
+        theftBox.classList.remove("hidden");
+        stopLock();
+        lockInterval = setInterval(() => {
+          lockPos += lockDir * 3.5;
+          if (lockPos >= 96) { lockPos = 96; lockDir = -1; }
+          else if (lockPos <= 0) { lockPos = 0; lockDir = 1; }
+          lockCursor.style.left = `${lockPos}%`;
+        }, 22);
+      }
+
+      stopLockBtn.addEventListener("click", () => {
+        if (!lockInterval || !pendingTheftItem) return;
+        stopLock();
+        const item = pendingTheftItem; pendingTheftItem = null;
+        const center = lockPos + 1.5;
+        if (center >= 38 && center <= 62) {
+          const pay = Math.round(item.price * 1.15);
+          cash += pay; vendorBag.push({ ...item, qty: 1 });
+          lockResult.textContent = `منعت السرقة وحصلت على $${pay}.`;
+        } else {
+          vendorBag.push({ ...item, qty: 1 });
+          lockResult.textContent = `تأخرت! التاجر خطف ${item.name}.`;
+        }
+        renderBags();
+        setTimeout(() => theftBox.classList.add("hidden"), 1500);
+      });
+
+      deliverBtn.addEventListener("click", () => {
+        if (!selectedId) return;
+        const foundIdx = playerBag.findIndex((x) => x.id === selectedId);
+        if (foundIdx === -1) return;
+        const chosen = { ...playerBag[foundIdx], qty: 1 };
+        playerBag[foundIdx].qty -= 1;
+        if (playerBag[foundIdx].qty <= 0) { playerBag.splice(foundIdx, 1); selectedId = null; }
+        syncDeliverBtn(); renderBags();
+        addMsg("player", `سلّمتك ${chosen.name}`);
+        if (currentVendor.archetype === "thief") { startLockMinigame(chosen); return; }
+        cash += chosen.price; vendorBag.push(chosen); renderBags();
+        addMsg("vendor", `استلمت ${chosen.name} وهذي $${chosen.price}.`);
+      });
+
+      chatFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const txt = chatInputEl.value.trim();
+        if (!txt) return;
+        chatInputEl.value = "";
+        sendPlayerTalk(txt);
+      });
+
+      startBtn.addEventListener("click", (e) => { e.preventDefault(); openSession(); });
+      const cycleVendor = (e) => { e.preventDefault(); idx = (idx + 1) % BM_VENDORS.length; openSession(); };
+      switchBtn.addEventListener("click", cycleVendor);
+      if (stageSwitchBtn) stageSwitchBtn.addEventListener("click", cycleVendor);
+      if (exitFocusBtn) {
+        exitFocusBtn.addEventListener("click", () => {
+          stopLock();
+          document.body.classList.remove("vendor-focus-mode");
+          stageEl.classList.add("hidden");
+          stageEl.style.display = "none";
+        });
+      }
+    })();
+
+    // =========================================================================
+    // 3. نظام وزارة الصحة (تسجيل الدخول بالإيميل والباسورد + اليونت + التقارير + المناوبة + الإنعاش والجراحة)
+    // =========================================================================
+    (function () {
+      const loginView = document.getElementById("moh-login-view");
+      const dashboardView = document.getElementById("moh-dashboard-view");
+      const loginForm = document.getElementById("moh-login-form");
+      const loginEmailInput = document.getElementById("moh-login-email");
+      const loginPassInput = document.getElementById("moh-login-password");
+      const loginMsg = document.getElementById("moh-login-msg");
+      const quickEnterBtn = document.getElementById("btn-moh-quick-enter");
+      const logoutBtn = document.getElementById("btn-moh-logout");
+
+      const mohTabs = document.querySelectorAll(".moh-tab-btn[data-moh-tab]");
+      const mohPanels = document.querySelectorAll(".moh-panel");
+      const profileBadge = document.getElementById("moh-active-profile");
+      const repMedicInput = document.getElementById("rep-medic");
+      const nextMrPreview = document.getElementById("next-mr-preview");
+      const unitModal = document.getElementById("unit-modal-backdrop");
+      const openUnitModalBtn = document.getElementById("btn-open-unit-modal");
+      const cancelUnitModalBtn = document.getElementById("btn-cancel-unit-modal");
+      const unitForm = document.getElementById("unit-registration-form");
+      const modalNameInput = document.getElementById("modal-medic-name");
+      const modalUnitInput = document.getElementById("modal-medic-unit");
+
+      const searchInput = document.getElementById("search-report-input");
+      const searchBtn = document.getElementById("btn-search-report");
+      const searchMsg = document.getElementById("search-report-msg");
+
+      const dutyEnterBtn = document.getElementById("btn-duty-enter");
+      const dutyLeaveBtn = document.getElementById("btn-duty-leave");
+      const dutyActionMsg = document.getElementById("duty-action-msg");
+      const dutyListContainer = document.getElementById("duty-list-container");
+
+      const simTraumaBtn = document.getElementById("btn-simulate-trauma");
+      const revivePatientBtn = document.getElementById("btn-revive-patient");
+      const vitalsBar = document.getElementById("patient-vitals-bar");
+      const bodyPartsListEl = document.getElementById("body-parts-list");
+      const patientLogEl = document.getElementById("patient-medical-log");
+      const surgeryPanel = document.getElementById("surgery-minigame-panel");
+      const surgeryTitle = document.getElementById("surgery-title");
+      const surgeryInstruction = document.getElementById("surgery-instruction");
+      const surgeryContainer = document.getElementById("surgery-stage-container");
+      const surgeryFeedback = document.getElementById("surgery-feedback");
+      const closeSurgeryBtn = document.getElementById("btn-close-surgery");
+
+      let mohState = {
+        authenticated: false,
+        email: "",
+        medicName: "",
+        medicUnit: "",
+        onDuty: false,
+        reportCounter: 1,
+        reports: [],
+        dutyRoster: [
+          { name: "د. طارق المنصور", unit: "EMS-01", status: "في الخدمة" }
+        ],
+        injuries: [
+          { id: "chest", label: "الصدر والقلب", status: "injured", issue: "نزيف داخلي وطلق ناري", surgery: "vessel" },
+          { id: "abdomen", label: "البطن والأحشاء", status: "injured", issue: "جرح قطعي عميق يحتاج تقطيب", surgery: "suture" },
+          { id: "head", label: "الرأس والوعي", status: "healthy", issue: "مستقر", surgery: null },
+          { id: "left_arm", label: "الذراع الأيسر", status: "healthy", issue: "مستقر", surgery: "suture" },
+          { id: "right_arm", label: "الذراع الأيمن", status: "healthy", issue: "مستقر", surgery: null },
+          { id: "left_leg", label: "الساق اليسرى", status: "healthy", issue: "مستقر", surgery: "vessel" },
+          { id: "right_leg", label: "الساق اليمنى", status: "healthy", issue: "مستقر", surgery: null }
+        ],
+        patientLogs: ["تم استقبال الحالة في غرفة الطوارئ."]
       };
 
-      generateNextTelegramCode();
-    })();
-
-    // =========================================================================
-    // 3. نظام إنشاء الهوية — مكتب الأحوال المدنية (Civil Registry Office)
-    // =========================================================================
-    (function () {
-      const CRO_KEY = "wf_cro_identity_requests_v1";
-      const modal = document.getElementById("cro-create-modal");
-      const openBtn = document.getElementById("cro-btn-open-modal");
-      const openFromNewsBtn = document.getElementById("news-cro-open-modal");
-      const cancelBtn = document.getElementById("cro-cancel-modal");
-      const form = document.getElementById("cro-identity-form");
-      const photoFileInput = document.getElementById("cro-photo-file");
-      const photoUrlInput = document.getElementById("cro-photo-url");
-      const photoPreview = document.getElementById("cro-photo-preview");
-      const feedbackEl = document.getElementById("cro-form-feedback");
-      const myRequestsList = document.getElementById("cro-my-requests-list");
-      const newsRequestsMirror = document.getElementById("news-cro-requests-mirror");
-
-      let uploadedPhotoDataUrl = "";
-
-      function loadCroRequests() {
-        try {
-          const raw = JSON.parse(localStorage.getItem(CRO_KEY) || "[]");
-          return Array.isArray(raw) ? raw : [];
-        } catch {
-          return [];
-        }
+      function enterHealthPortal(emailVal) {
+        mohState.authenticated = true;
+        mohState.email = emailVal || "medic@winterfell.gov";
+        loginView.classList.add("hidden");
+        dashboardView.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        refreshProfileUI();
+        renderReportsList();
+        renderDutyRoster();
+        renderBodySystem();
       }
 
-      function saveCroRequests(arr) {
-        localStorage.setItem(CRO_KEY, JSON.stringify(arr));
-      }
-
-      function openModal() {
-        if (feedbackEl) feedbackEl.innerHTML = "";
-        if (modal) modal.classList.add("open");
-      }
-
-      function closeModal() {
-        if (modal) modal.classList.remove("open");
-      }
-
-      if (openBtn) openBtn.addEventListener("click", openModal);
-      if (openFromNewsBtn) openFromNewsBtn.addEventListener("click", openModal);
-      if (cancelBtn) cancelBtn.addEventListener("click", closeModal);
-      if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-
-      if (photoFileInput) {
-        photoFileInput.addEventListener("change", () => {
-          const file = photoFileInput.files && photoFileInput.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            uploadedPhotoDataUrl = String(reader.result || "");
-            if (photoPreview) {
-              photoPreview.src = uploadedPhotoDataUrl;
-              photoPreview.classList.remove("hidden");
-            }
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      if (photoUrlInput) {
-        photoUrlInput.addEventListener("input", () => {
-          const url = photoUrlInput.value.trim();
-          if (url && photoPreview) {
-            photoPreview.src = url;
-            photoPreview.classList.remove("hidden");
-          }
-        });
-      }
-
-      function renderMyRequests() {
-        const user = window.wfGetUserIdentity();
-        const all = loadCroRequests();
-        const mine = all.filter((r) => String(r.ownerDiscordId) === String(user.id));
-
-        const buildHtml = (items) => {
-          if (!items.length) {
-            return `<div class="hint" style="padding:12px;background:#171c26;border-radius:10px;">لا توجد طلبات هوية مسجلة لحسابك (${user.id}) حتى الآن.</div>`;
-          }
-          return items.slice().reverse().map((r) => `
-            <div class="cro-id-card">
-              ${r.photoSrc ? `<img src="${r.photoSrc}" alt="${r.fullName}" class="cro-avatar-preview" />` : `<div class="cro-avatar-preview" style="display:flex;align-items:center;justify-content:center;font-size:26px;">🪪</div>`}
-              <div style="flex:1;min-width:210px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <strong style="color:#f0c855;font-size:15px;">${r.fullName}</strong>
-                  <span class="nps-code-pill">${r.requestCode} • ${r.status || "قيد المراجعة"}</span>
-                </div>
-                <div class="hint" style="margin-top:6px;line-height:1.8;">
-                  الرقم التعريفي: <strong>${r.charId}</strong> | الميلاد: <strong>${r.birthDate}</strong> | الجنس: <strong>${r.gender}</strong><br/>
-                  الجنسية: <strong>${r.nationality}</strong> | مكان الميلاد: <strong>${r.birthplace}</strong>
-                </div>
-              </div>
-            </div>
-          `).join("");
-        };
-
-        const html = buildHtml(mine);
-        if (myRequestsList) myRequestsList.innerHTML = html;
-        if (newsRequestsMirror) newsRequestsMirror.innerHTML = html;
-      }
-
-      if (form) {
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const user = window.wfGetUserIdentity();
-          const charId = document.getElementById("cro-char-id").value.trim();
-          const fullName = document.getElementById("cro-full-name").value.trim();
-          const birthDate = document.getElementById("cro-birth-date").value.trim();
-          const gender = document.getElementById("cro-gender").value.trim();
-          const nationality = document.getElementById("cro-nationality").value.trim();
-          const birthplace = document.getElementById("cro-birthplace").value.trim();
-          const photoUrl = (photoUrlInput && photoUrlInput.value.trim()) || "";
-          const photoSrc = uploadedPhotoDataUrl || photoUrl || "";
-
-          if (!charId || !fullName || !birthDate || !gender || !nationality || !birthplace) {
-            if (feedbackEl) feedbackEl.innerHTML = `<span class="err-text">يرجى تعبئة جميع حقول الهوية المطلوبة.</span>`;
-            return;
-          }
-
-          const reqCode = `ID-${Math.floor(1000 + Math.random() * 9000)}`;
-          const newReq = {
-            requestCode: reqCode,
-            ownerDiscordId: user.id,
-            charId,
-            fullName,
-            birthDate,
-            gender,
-            nationality,
-            birthplace,
-            photoSrc,
-            status: "تم الإرسال للمراجعة",
-            createdAt: new Date().toLocaleString("ar-EG")
-          };
-
-          const all = loadCroRequests();
-          all.push(newReq);
-          saveCroRequests(all);
-
-          try {
-            await fetch("/api/identity/requests", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                ...newReq,
-                discordEmbedText: `🪪 **طلب إنشاء هوية جديدة (${reqCode})**\n• **الرقم التعريفي للشخصية:** ${charId}\n• **الاسم الكامل:** ${fullName}\n• **تاريخ الميلاد:** ${birthDate}\n• **الجنس:** ${gender}\n• **الجنسية:** ${nationality}\n• **مكان الميلاد:** ${birthplace}`
-              })
-            });
-          } catch (_) {}
-
-          if (feedbackEl) {
-            feedbackEl.innerHTML = `<span class="ok-text">✅ تم تسجيل طلب الهوية (${reqCode}) وإرساله إلى روم المراجعة عبر البوت.</span>`;
-          }
-
-          form.reset();
-          uploadedPhotoDataUrl = "";
-          if (photoPreview) {
-            photoPreview.src = "";
-            photoPreview.classList.add("hidden");
-          }
-          renderMyRequests();
-          setTimeout(closeModal, 700);
-        });
-      }
-
-      window.wfRefreshIdentity = renderMyRequests;
-      renderMyRequests();
-    })();
-
-    // =========================================================================
-    // 4. نظام الصحف وأخبار البلدة (Newspaper & Town News)
-    // =========================================================================
-    (function () {
-      const NEWS_KEY = "wf_town_newspaper_posts_v1";
-      const tabFeedBtn = document.getElementById("news-tab-feed-btn");
-      const tabIdentityBtn = document.getElementById("news-tab-identity-btn");
-      const openPublishBtn = document.getElementById("news-btn-open-publish");
-      const panelFeed = document.getElementById("news-panel-feed");
-      const panelIdentity = document.getElementById("news-panel-identity");
-      const countBadge = document.getElementById("news-count-badge");
-      const feedContainer = document.getElementById("news-feed-container");
-
-      const publishModal = document.getElementById("news-publish-modal");
-      const cancelPublishBtn = document.getElementById("news-cancel-publish");
-      const publishForm = document.getElementById("news-publish-form");
-      const photoFileInput = document.getElementById("news-photo-file");
-      const photoUrlInput = document.getElementById("news-photo-url");
-      const photoPreview = document.getElementById("news-photo-preview");
-      const publishFeedback = document.getElementById("news-publish-feedback");
-
-      let newsPhotoDataUrl = "";
-
-      function loadNews() {
-        try {
-          const parsed = JSON.parse(localStorage.getItem(NEWS_KEY) || "[]");
-          if (Array.isArray(parsed) && parsed.length) return parsed;
-        } catch {}
-        const initial = [
-          {
-            id: "NEWS-101",
-            sender: "صحيفة وينترفيل الرسمية",
-            target: "سكان البلدة والولايات المجاورة",
-            content: "افتتاح مكتب البريد والتلغراف الوطني ومكتب الأحوال المدنية لتوثيق هويات السكان وإرسال البرقيات الرسمية.",
-            photoSrc: "",
-            createdAt: "1899 • الإصدار الافتتاحي"
-          }
-        ];
-        localStorage.setItem(NEWS_KEY, JSON.stringify(initial));
-        return initial;
-      }
-
-      function saveNews(items) {
-        localStorage.setItem(NEWS_KEY, JSON.stringify(items));
-      }
-
-      function switchNewsSubTab(sub) {
-        if (panelFeed) panelFeed.classList.toggle("hidden", sub !== "feed");
-        if (panelIdentity) panelIdentity.classList.toggle("hidden", sub !== "identity");
-        if (tabFeedBtn) tabFeedBtn.classList.toggle("active-tab", sub === "feed");
-        if (tabIdentityBtn) tabIdentityBtn.classList.toggle("active-tab", sub === "identity");
-        if (sub === "identity" && typeof window.wfRefreshIdentity === "function") window.wfRefreshIdentity();
-      }
-
-      if (tabFeedBtn) tabFeedBtn.addEventListener("click", () => switchNewsSubTab("feed"));
-      if (tabIdentityBtn) tabIdentityBtn.addEventListener("click", () => switchNewsSubTab("identity"));
-      if (openPublishBtn) {
-        openPublishBtn.addEventListener("click", () => {
-          if (publishFeedback) publishFeedback.innerHTML = "";
-          if (publishModal) publishModal.classList.add("open");
-        });
-      }
-      if (cancelPublishBtn) cancelPublishBtn.addEventListener("click", () => publishModal && publishModal.classList.remove("open"));
-      if (publishModal) publishModal.addEventListener("click", (e) => { if (e.target === publishModal) publishModal.classList.remove("open"); });
-
-      if (photoFileInput) {
-        photoFileInput.addEventListener("change", () => {
-          const file = photoFileInput.files && photoFileInput.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            newsPhotoDataUrl = String(reader.result || "");
-            if (photoPreview) {
-              photoPreview.src = newsPhotoDataUrl;
-              photoPreview.classList.remove("hidden");
-            }
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      function renderFeed() {
-        const posts = loadNews();
-        if (countBadge) countBadge.textContent = `${posts.length} منشور`;
-        if (!feedContainer) return;
-
-        if (!posts.length) {
-          feedContainer.innerHTML = `<div class="hint">لا توجد صحف منشورة حالياً.</div>`;
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = loginEmailInput.value.trim();
+        const pass = loginPassInput.value.trim();
+        if (!email || !pass) {
+          loginMsg.className = "mini-feedback err-text";
+          loginMsg.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور.";
           return;
         }
-        feedContainer.innerHTML = "";
-        posts.slice().reverse().forEach((post) => {
-          const card = document.createElement("article");
-          card.className = "news-article-card";
-          card.innerHTML = `
-            ${post.photoSrc ? `<img src="${post.photoSrc}" alt="صورة الصحيفة" class="news-article-img" />` : ""}
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="color:#f0c855;font-size:15px;">المرسل: ${post.sender}</strong>
-              <span class="nps-code-pill">${post.id}</span>
-            </div>
-            <div style="font-size:12px;color:#9fb3c8;">إلى: <strong>${post.target}</strong> • ${post.createdAt || ""}</div>
-            <p style="margin:0;font-size:13px;color:#e6decb;line-height:1.75;white-space:pre-wrap;">${post.content}</p>
-          `;
-          feedContainer.appendChild(card);
+        enterHealthPortal(email);
+      });
+
+      quickEnterBtn.addEventListener("click", () => {
+        enterHealthPortal(loginEmailInput.value.trim() || "medic@winterfell.gov");
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        mohState.authenticated = false;
+        dashboardView.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      });
+
+      const formatReportCode = (num) => `MR-${String(num).padStart(4, "0")}`;
+
+      function appendPatientLog(msg) {
+        mohState.patientLogs.unshift(`[${new Date().toLocaleTimeString("ar-EG")}] ${msg}`);
+        if (mohState.patientLogs.length > 30) mohState.patientLogs.length = 30;
+        renderBodySystem();
+      }
+
+      function refreshProfileUI() {
+        nextMrPreview.textContent = formatReportCode(mohState.reportCounter);
+        if (mohState.medicName) {
+          const stateText = mohState.onDuty ? "في الخدمة" : "خارج الخدمة";
+          profileBadge.textContent = `المسعف: ${mohState.medicName} | اليونت: ${mohState.medicUnit || "—"} (${stateText})`;
+          profileBadge.classList.toggle("off", !mohState.onDuty);
+          repMedicInput.value = `${mohState.medicName} (${mohState.medicUnit || "بدون يونت"})`;
+        } else {
+          profileBadge.textContent = "المسعف: غير مسجل | اليونت: — (خارج الخدمة)";
+          profileBadge.classList.add("off");
+        }
+      }
+
+      mohTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          mohTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          const targetId = tab.dataset.mohTab;
+          mohPanels.forEach((p) => p.classList.toggle("hidden", p.id !== targetId));
+          if (targetId === "tab-reports-log") renderReportsList();
+          if (targetId === "tab-duty-list") renderDutyRoster();
+          if (targetId === "tab-revive") renderBodySystem();
+        });
+      });
+
+      openUnitModalBtn.addEventListener("click", () => {
+        modalNameInput.value = mohState.medicName;
+        modalUnitInput.value = mohState.medicUnit;
+        unitModal.classList.add("open");
+      });
+      cancelUnitModalBtn.addEventListener("click", () => unitModal.classList.remove("open"));
+
+      unitForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        mohState.medicName = modalNameInput.value.trim();
+        mohState.medicUnit = modalUnitInput.value.trim();
+        mohState.onDuty = true;
+
+        const existingIdx = mohState.dutyRoster.findIndex((d) => d.name === mohState.medicName);
+        if (existingIdx !== -1) {
+          mohState.dutyRoster[existingIdx].unit = mohState.medicUnit;
+          mohState.dutyRoster[existingIdx].status = "في الخدمة";
+        } else {
+          mohState.dutyRoster.unshift({ name: mohState.medicName, unit: mohState.medicUnit, status: "في الخدمة" });
+        }
+
+        refreshProfileUI();
+        renderDutyRoster();
+        unitModal.classList.remove("open");
+      });
+
+      const reportForm = document.getElementById("moh-report-form");
+      const repSubmitMsg = document.getElementById("rep-submit-msg");
+      reportForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = formatReportCode(mohState.reportCounter++);
+        mohState.reports.unshift({
+          code,
+          title: document.getElementById("rep-title").value.trim(),
+          patient: document.getElementById("rep-patient").value.trim(),
+          type: document.getElementById("rep-type").value,
+          medic: document.getElementById("rep-medic").value.trim(),
+          details: document.getElementById("rep-details").value.trim(),
+          createdAt: new Date().toLocaleString("ar-EG")
+        });
+        refreshProfileUI();
+        reportForm.reset();
+        refreshProfileUI();
+        repSubmitMsg.className = "mini-feedback ok-text";
+        repSubmitMsg.textContent = `تم اعتماد التقرير برقم: ${code}`;
+      });
+
+      const reportsListContainer = document.getElementById("reports-list-container");
+      const viewerBox = document.getElementById("report-readonly-viewer");
+
+      function openReportReadonly(rep) {
+        viewerBox.classList.remove("hidden");
+        document.getElementById("view-rep-code").textContent = rep.code;
+        document.getElementById("view-rep-title").value = rep.title;
+        document.getElementById("view-rep-patient").value = rep.patient;
+        document.getElementById("view-rep-type").value = rep.type;
+        document.getElementById("view-rep-meta").value = `${rep.medic} — ${rep.createdAt}`;
+        document.getElementById("view-rep-details").value = rep.details;
+      }
+
+      function renderReportsList(filterCode = "") {
+        const cleanFilter = filterCode.trim().toUpperCase();
+        const list = cleanFilter
+          ? mohState.reports.filter((r) => r.code.toUpperCase().includes(cleanFilter) || r.title.includes(filterCode.trim()))
+          : mohState.reports;
+
+        reportsListContainer.innerHTML = list.length
+          ? list.map((r) => `
+              <div class="report-list-item" data-code="${r.code}">
+                <div>
+                  <strong>${r.title}</strong>
+                  <div style="font-size:12px;color:#a0aec0;">${r.patient} | ${r.medic} | ${r.createdAt}</div>
+                </div>
+                <span class="report-code-tag">${r.code}</span>
+              </div>
+            `).join("")
+          : `<p style="color:#a0aec0;margin-top:12px;">لا توجد تقارير مطابقة.</p>`;
+
+        reportsListContainer.querySelectorAll(".report-list-item").forEach((row) => {
+          row.addEventListener("click", () => {
+            const found = mohState.reports.find((item) => item.code === row.dataset.code);
+            if (found) openReportReadonly(found);
+          });
         });
       }
 
-      if (publishForm) {
-        publishForm.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const sender = document.getElementById("news-sender").value.trim();
-          const target = document.getElementById("news-target").value.trim();
-          const content = document.getElementById("news-content").value.trim();
-          const photoUrl = (photoUrlInput && photoUrlInput.value.trim()) || "";
-          const photoSrc = newsPhotoDataUrl || photoUrl || "";
+      searchBtn.addEventListener("click", () => {
+        const q = searchInput.value.trim();
+        renderReportsList(q);
+        const exact = mohState.reports.find((r) => r.code.toUpperCase() === q.toUpperCase());
+        if (exact) {
+          openReportReadonly(exact);
+          searchMsg.className = "mini-feedback ok-text";
+          searchMsg.textContent = `تم العثور على التقرير ${exact.code}`;
+        } else {
+          searchMsg.className = "mini-feedback warn-text";
+          searchMsg.textContent = q ? "تمت تصفية النتائج حسب البحث." : "عرض جميع التقارير.";
+        }
+      });
 
-          if (!sender || !target || !content) {
-            if (publishFeedback) publishFeedback.innerHTML = `<span class="err-text">يرجى تعبئة المرسل والجهة المستهدفة ومحتوى الصحيفة.</span>`;
-            return;
-          }
+      function renderDutyRoster() {
+        dutyListContainer.innerHTML = mohState.dutyRoster.map((d) => `
+          <div class="duty-row">
+            <strong>${d.name}</strong>
+            <span class="moh-unit-badge ${d.status === "خارج الخدمة" ? "off" : ""}">${d.unit} • ${d.status}</span>
+          </div>
+        `).join("");
+      }
 
-          const newPost = {
-            id: `NEWS-${Math.floor(1000 + Math.random() * 9000)}`,
-            sender,
-            target,
-            content,
-            photoSrc,
-            createdAt: new Date().toLocaleString("ar-EG")
-          };
+      function ensureMedicRegisteredForDuty() {
+        if (!mohState.medicName) {
+          unitModal.classList.add("open");
+          return false;
+        }
+        return true;
+      }
 
-          const posts = loadNews();
-          posts.push(newPost);
-          saveNews(posts);
+      dutyEnterBtn.addEventListener("click", () => {
+        if (!ensureMedicRegisteredForDuty()) return;
+        mohState.onDuty = true;
+        const idx = mohState.dutyRoster.findIndex((d) => d.name === mohState.medicName);
+        if (idx !== -1) {
+          mohState.dutyRoster[idx].status = "في الخدمة";
+          mohState.dutyRoster[idx].unit = mohState.medicUnit || mohState.dutyRoster[idx].unit;
+        } else {
+          mohState.dutyRoster.unshift({ name: mohState.medicName, unit: mohState.medicUnit || "EMS-01", status: "في الخدمة" });
+        }
+        refreshProfileUI();
+        renderDutyRoster();
+        dutyActionMsg.className = "mini-feedback ok-text";
+        dutyActionMsg.textContent = `تم تسجيل دخولك في الخدمة (${mohState.medicName}).`;
+      });
 
-          try {
-            await fetch("/api/newspaper/publish", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(newPost)
+      dutyLeaveBtn.addEventListener("click", () => {
+        if (!ensureMedicRegisteredForDuty()) return;
+        mohState.onDuty = false;
+        const idx = mohState.dutyRoster.findIndex((d) => d.name === mohState.medicName);
+        if (idx !== -1) {
+          mohState.dutyRoster[idx].status = "خارج الخدمة";
+        }
+        refreshProfileUI();
+        renderDutyRoster();
+        dutyActionMsg.className = "mini-feedback warn-text";
+        dutyActionMsg.textContent = `تم تسجيل خروجك من الخدمة (${mohState.medicName}).`;
+      });
+
+      function openPartTreatment(partId) {
+        const part = mohState.injuries.find((p) => p.id === partId);
+        if (!part) return;
+
+        if (part.status !== "injured") {
+          appendPatientLog(`فحص ${part.label}: الحالة مستقرة ولا تحتاج تدخلاً.`);
+          return;
+        }
+
+        surgeryPanel.classList.remove("hidden");
+        surgeryFeedback.textContent = "";
+        surgeryContainer.innerHTML = "";
+
+        if (part.surgery === "vessel") {
+          surgeryTitle.textContent = `إيقاف النزيف وربط الأوعية — ${part.label}`;
+          surgeryInstruction.textContent = "اضغط على المشابك الطبية (3 مشابك) لإيقاف النزيف في المنطقة المصابة.";
+          let clamped = 0;
+          for (let i = 1; i <= 3; i++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-med";
+            btn.textContent = `مشبك وعائي #${i}`;
+            btn.addEventListener("click", () => {
+              if (btn.disabled) return;
+              btn.disabled = true;
+              btn.className = "btn-med-green";
+              btn.textContent = `تم الإغلاق #${i}`;
+              clamped += 1;
+              if (clamped >= 3) {
+                part.status = "treated";
+                part.issue = "تم إيقاف النزيف وتثبيت الحالة";
+                surgeryFeedback.className = "mini-feedback ok-text";
+                surgeryFeedback.textContent = `تم علاج ${part.label} بنجاح!`;
+                appendPatientLog(`علاج ${part.label}: تم إيقاف النزيف بالكامل.`);
+                renderBodySystem();
+              }
             });
-          } catch (_) {}
-
-          if (publishFeedback) publishFeedback.innerHTML = `<span class="ok-text">✅ تم نشر الصحيفة في أخبار البلدة بنجاح.</span>`;
-          publishForm.reset();
-          newsPhotoDataUrl = "";
-          if (photoPreview) {
-            photoPreview.src = "";
-            photoPreview.classList.add("hidden");
+            surgeryContainer.appendChild(btn);
           }
-          renderFeed();
-          setTimeout(() => publishModal && publishModal.classList.remove("open"), 600);
-        });
+        } else {
+          surgeryTitle.textContent = `تقطيب الجرح والتضميد — ${part.label}`;
+          surgeryInstruction.textContent = "اضغط على غرز التقطيب (3 غرز) لإغلاق الجرح وتضميده.";
+          let stitched = 0;
+          for (let i = 1; i <= 3; i++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-med-ghost";
+            btn.textContent = `غرزة #${i}`;
+            btn.addEventListener("click", () => {
+              if (btn.disabled) return;
+              btn.disabled = true;
+              btn.className = "btn-med-green";
+              btn.textContent = `غرزة مكتملة #${i}`;
+              stitched += 1;
+              if (stitched >= 3) {
+                part.status = "treated";
+                part.issue = "تم تقطيب الجرح وتضميده";
+                surgeryFeedback.className = "mini-feedback ok-text";
+                surgeryFeedback.textContent = `تم تقطيب وتضميد ${part.label} بنجاح!`;
+                appendPatientLog(`علاج ${part.label}: تم إغلاق الجرح وتضميده.`);
+                renderBodySystem();
+              }
+            });
+            surgeryContainer.appendChild(btn);
+          }
+        }
       }
 
-      window.wfRefreshNewspaper = renderFeed;
-      renderFeed();
+      closeSurgeryBtn.addEventListener("click", () => {
+        surgeryPanel.classList.add("hidden");
+      });
+
+      simTraumaBtn.addEventListener("click", () => {
+        const scenarios = [
+          { id: "head", issue: "ارتجاج حاد وفقدان وعي مؤقت", surgery: "suture" },
+          { id: "chest", issue: "نزيف صدري حاد يحتاج مشابك", surgery: "vessel" },
+          { id: "left_arm", issue: "جرح قطعي عميق في الذراع", surgery: "suture" },
+          { id: "left_leg", issue: "تمزق وعائي في الساق اليسرى", surgery: "vessel" }
+        ];
+        const chosen = scenarios[Math.floor(Math.random() * scenarios.length)];
+        const target = mohState.injuries.find((p) => p.id === chosen.id);
+        if (target) {
+          target.status = "injured";
+          target.issue = chosen.issue;
+          target.surgery = chosen.surgery;
+          appendPatientLog(`بلاغ إصابة جديدة في (${target.label}): ${chosen.issue}`);
+          renderBodySystem();
+        }
+      });
+
+      revivePatientBtn.addEventListener("click", () => {
+        mohState.injuries.forEach((p) => {
+          p.status = "treated";
+          p.issue = "مستقر — تم الإنعاش والعلاج";
+        });
+        surgeryPanel.classList.add("hidden");
+        appendPatientLog("تم إنعاش المصاب وإفاقته بنجاح — النبض والتنفس منتظمان.");
+        renderBodySystem();
+      });
+
+      function renderBodySystem() {
+        const activeInjuries = mohState.injuries.filter((p) => p.status === "injured");
+        if (activeInjuries.length > 0) {
+          vitalsBar.style.color = "#fc8181";
+          vitalsBar.textContent = `الحالة الحيوية: يوجد (${activeInjuries.length}) إصابة نشطة — يحتاج فحص وتدخل طبي`;
+        } else {
+          vitalsBar.style.color = "#68d391";
+          vitalsBar.textContent = "الحالة الحيوية: المصاب مستقر ومُنعش — النبض طبيعي (78 BPM)";
+        }
+
+        bodyPartsListEl.innerHTML = mohState.injuries.map((part) => `
+          <div class="body-part-card ${part.status === "injured" ? "has-injury" : "treated"}" data-part="${part.id}">
+            <strong>${part.label}</strong> — <span>${part.issue}</span>
+          </div>
+        `).join("");
+
+        bodyPartsListEl.querySelectorAll(".body-part-card").forEach((card) => {
+          card.addEventListener("click", () => openPartTreatment(card.dataset.part));
+        });
+
+        mohState.injuries.forEach((part) => {
+          const z = document.getElementById(`zone-${part.id}`);
+          if (z) {
+            z.setAttribute("fill", part.status === "injured" ? "#c53030" : "#2f855a");
+            z.onclick = () => openPartTreatment(part.id);
+          }
+        });
+
+        patientLogEl.innerHTML = mohState.patientLogs.map((l) => `<div>• ${l}</div>`).join("");
+      }
+
+      refreshProfileUI();
+      renderReportsList();
+      renderDutyRoster();
+      renderBodySystem();
     })();
 
     // =========================================================================
-    // 5. نظام البنك الوطني (National Bank)
+    // 4. نظام السرقات ووضع التجربة التفاعلي الكامل
     // =========================================================================
     (function () {
-      const BANK_KEY = "wf_national_bank_state_v1";
-      const charSelect = document.getElementById("nb-char-select");
-      const charStatusText = document.getElementById("nb-char-status-text");
-      const btnBalances = document.getElementById("nb-btn-balances");
-      const btnWithdraw = document.getElementById("nb-btn-withdraw");
-      const btnDeposit = document.getElementById("nb-btn-deposit");
-      const btnTransfer = document.getElementById("nb-btn-transfer");
-      const btnReports = document.getElementById("nb-btn-reports");
+      const heistsGridEl = document.getElementById("heistsGrid");
+      const selectEl = document.getElementById("trial-heist-select");
+      const startBtn = document.getElementById("btn-start-trial");
+      const nextBtn = document.getElementById("btn-next-trial-step");
+      const finishBtn = document.getElementById("btn-finish-trial");
+      const statusEl = document.getElementById("trial-status");
+      const arenaEl = document.getElementById("trial-arena");
+      const fillEl = document.getElementById("trial-progress-fill");
+      const gameContentEl = document.getElementById("trial-minigame-content");
 
-      const panelBalances = document.getElementById("nb-panel-balances");
-      const panelReports = document.getElementById("nb-panel-reports");
-      const valCash = document.getElementById("nb-val-cash");
-      const valBank = document.getElementById("nb-val-bank");
-      const valTotal = document.getElementById("nb-val-total");
-      const valIdNum = document.getElementById("nb-val-id-num");
-      const txListEl = document.getElementById("nb-tx-list");
-      const txOwnerLabel = document.getElementById("nb-tx-owner-label");
-      const bannerEl = document.getElementById("nb-feedback-banner");
+      if (!selectEl || !startBtn || !nextBtn || !finishBtn || !statusEl || !arenaEl || !gameContentEl) return;
 
-      const modal = document.getElementById("nb-tx-modal");
-      const modalTitle = document.getElementById("nb-modal-title");
-      const modalDesc = document.getElementById("nb-modal-desc");
-      const transferTargetWrap = document.getElementById("nb-transfer-target-wrap");
-      const recipientIdInput = document.getElementById("nb-recipient-discord-id");
-      const amountLabel = document.getElementById("nb-amount-label");
-      const amountInput = document.getElementById("nb-tx-amount");
-      const modalFeedback = document.getElementById("nb-modal-feedback");
-      const cancelModalBtn = document.getElementById("nb-cancel-modal");
-      const txForm = document.getElementById("nb-tx-form");
+      let activeRun = null;
+      let activeCleanup = null;
 
-      let currentMode = "withdraw";
+      const HEIST_PLANS = {
+        "valentine-bank": {
+          heistName: "سرقة بنك فالنتين",
+          simulatedLoot: 1500,
+          desc: "اقتحام الخزنة الرئيسية لبنك فالنتين وتجاوز أنظمة الأمان المتعددة.",
+          steps: [
+            { key: "ropes", label: "توصيل وتحريك الأحبال عبر الدوائر (شبكة خماسية — 5 حبال)" },
+            { key: "code_search", label: "تهكير البحث عن الكود المطلوب وسط 30 رمزاً منوّعاً" },
+            { key: "wire_extend", label: "توصيل الأسلاك الملونة بأسلوب Among Us (10 ثوانٍ)" },
+            { key: "brute_force", label: "التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)" },
+            { key: "data_crack", label: "المستطيلات المتحركة والخط الأحمر (15ث + حد 4 أخطاء)" },
+            { key: "breach_grid", label: "شبكة الرموز والتسلسلات 5×5 / 7×7 (15ث + حد 4 أخطاء)" },
+            { key: "fingerprint", label: "تهكير واستنساخ البصمة" },
+            { key: "vault_ring", label: "قفل الخزنة الدائري (180°)" },
+            { key: "lockpick", label: "فك القفل المتحرك" },
+            { key: "numbers", label: "ترتيب الأرقام (1 إلى 16)" },
+            { key: "memory", label: "ذاكرة المربعات الخضراء" }
+          ]
+        },
+        "armadillo-train": {
+          heistName: "سطو قطار أرماديلو",
+          simulatedLoot: 2800,
+          desc: "إيقاف قطار أرماديلو المدرع وفتح عربة الذهب قبل وصول التعزيزات.",
+          steps: [
+            { key: "ropes_hex", label: "توصيل وتحريك الأحبال عبر الدوائر (شبكة سداسية — 6 حبال)" },
+            { key: "code_search", label: "تهكير البحث عن الكود المطلوب وسط 30 رمزاً منوّعاً" },
+            { key: "breach_grid", label: "شبكة الرموز والتسلسلات 5×5 / 7×7 (15ث + حد 4 أخطاء)" },
+            { key: "wire_extend", label: "توصيل الأسلاك الملونة بأسلوب Among Us (10 ثوانٍ)" },
+            { key: "data_crack", label: "المستطيلات المتحركة والخط الأحمر (15ث + حد 4 أخطاء)" },
+            { key: "brute_force", label: "التقاط الحرف الأحمر المتحرك (حد 4 أخطاء)" },
+            { key: "vault_ring", label: "قفل عربة الذهب الدائري (180°)" },
+            { key: "lockpick", label: "فك القفل المتحرك" },
+            { key: "numbers", label: "ترتيب أرقام الفرامل" },
+            { key: "breach", label: "كسر الباب والهروب" }
+          ]
+        }
+      };
 
-      function loadBankStore() {
-        try {
-          const parsed = JSON.parse(localStorage.getItem(BANK_KEY) || "{}");
-          return parsed && typeof parsed === "object" ? parsed : {};
-        } catch {
-          return {};
+      // تعبئة بطاقات السرقات في الأعلى بأزرارها التفاعلية
+      if (heistsGridEl && !heistsGridEl.children.length) {
+        Object.entries(HEIST_PLANS).forEach(([id, plan]) => {
+          const card = document.createElement("div");
+          card.className = "heist-card";
+          card.innerHTML = `
+            <div>
+              <h3>${plan.heistName}</h3>
+              <p>${plan.desc}</p>
+            </div>
+            <div>
+              <div class="heist-meta" style="margin-bottom:10px;">
+                <span>المراحل: ${plan.steps.length}</span>
+                <span style="color:#4ade80;">الغنائم: $${plan.simulatedLoot}</span>
+              </div>
+              <button type="button" class="btn-gold" style="width:100%;" data-launch-heist="${id}">بدء العملية الآن</button>
+            </div>
+          `;
+          heistsGridEl.appendChild(card);
+        });
+
+        heistsGridEl.querySelectorAll("[data-launch-heist]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectEl.value = btn.dataset.launchHeist;
+            startBtn.click();
+            document.getElementById("trial-heist-box").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      function clearCurrentGame() {
+        if (typeof activeCleanup === "function") {
+          activeCleanup();
+          activeCleanup = null;
+        }
+        gameContentEl.innerHTML = "";
+      }
+
+      function updateProgressBar() {
+        if (!activeRun) { fillEl.style.width = "0%"; return; }
+        fillEl.style.width = `${Math.round(((activeRun.currentStep + 1) / activeRun.totalSteps) * 100)}%`;
+      }
+
+      function renderStatus(extraMessage = "") {
+        if (!activeRun) {
+          statusEl.textContent = extraMessage || "الحالة: انتهت التجربة.";
+          nextBtn.disabled = true; finishBtn.disabled = true;
+          arenaEl.style.display = "none";
+          clearCurrentGame(); updateProgressBar();
+          return;
+        }
+        const stepObj = activeRun.steps[activeRun.currentStep];
+        statusEl.innerHTML = `
+          <strong>${activeRun.heistName}</strong> — المرحلة ${activeRun.currentStep + 1} من ${activeRun.totalSteps}: <span>${stepObj.label}</span><br/>
+          <small>غنائم تقديرية (غير محفوظة): $${activeRun.simulatedLoot}</small>
+          ${extraMessage ? `<br/><small>${extraMessage}</small>` : ""}
+        `;
+        nextBtn.disabled = false; finishBtn.disabled = false;
+        arenaEl.style.display = "block";
+        updateProgressBar();
+        launchStepMinigame(stepObj.key);
+      }
+
+      function completeCurrentStep(successMsg) {
+        if (!activeRun) return;
+        if (activeRun.currentStep < activeRun.totalSteps - 1) {
+          activeRun.currentStep += 1;
+          renderStatus(`تم اجتياز المرحلة بنجاح! ${successMsg || ""}`);
+        } else {
+          renderStatus(`أنهيت جميع مراحل "${activeRun.heistName}" بنجاح! اضغط "إنهاء التجربة".`);
         }
       }
 
-      function saveBankStore(store) {
-        localStorage.setItem(BANK_KEY, JSON.stringify(store));
+      function launchStepMinigame(key) {
+        clearCurrentGame();
+        if (key === "ropes") renderRopesNetworkGame(5);
+        else if (key === "ropes_hex") renderRopesNetworkGame(6);
+        else if (key === "code_search") renderVariedCodeSearchGame();
+        else if (key === "wire_extend" || key === "amongus_wires") renderAmongUsWires10sGame();
+        else if (key === "brute_force") renderBruteForceFallingGame();
+        else if (key === "data_crack") renderDataCrackBarsGame();
+        else if (key === "breach_grid") renderBreachMatrixGame();
+        else if (key === "fingerprint") renderFingerprintGame();
+        else if (key === "lockpick") renderLockpickGame();
+        else if (key === "vault_ring") renderVaultRingGame();
+        else if (key === "numbers") renderNumbersGame();
+        else if (key === "memory") renderMemoryGame();
+        else renderBreachGame();
       }
 
-      function getAccount(discordId, charIdx) {
-        const store = loadBankStore();
-        const key = `${discordId}__char_${charIdx}`;
-        if (!store[key]) {
-          store[key] = {
-            cash: 1500,
-            bank: 5000,
-            idNumber: `${1000 + Number(charIdx) * 111}`,
-            transactions: []
-          };
-          saveBankStore(store);
+      // =========================================================================
+      // لعبة توصيل وتحريك الأحبال عبر الدوائر (الشبكة الخماسية / السداسية - 20 ثانية)
+      // =========================================================================
+      function renderRopesNetworkGame(nodeCount = 5) {
+        const shapeLabel = nodeCount === 6 ? "شبكة سداسية (6 حبال)" : "شبكة خماسية (5 حبال)";
+        let timeLeft = 20.0;
+        let finished = false;
+        let selectedNode = null;
+        let draggingNode = null;
+
+        // توزيع الدوائر عشوائياً داخل اللوحة
+        const initialCoords = nodeCount === 6
+          ? [
+              { x: 24, y: 34 }, { x: 64, y: 20 }, { x: 75, y: 55 },
+              { x: 54, y: 78 }, { x: 35, y: 76 }, { x: 45, y: 48 }
+            ]
+          : [
+              { x: 26, y: 40 }, { x: 65, y: 18 }, { x: 74, y: 55 },
+              { x: 38, y: 79 }, { x: 56, y: 72 }
+            ];
+
+        const nodes = initialCoords.map((pt, i) => ({ id: i, x: pt.x, y: pt.y }));
+        // حبال ابتدائية متشابكة تماماً مثل الصورة
+        const edges = nodeCount === 6
+          ? [[0, 3], [1, 2], [2, 5], [4, 5]]
+          : [[0, 3], [1, 2], [2, 4]];
+
+        gameContentEl.innerHTML = `
+          <div class="mini-title">توصيل وتحريك الأحبال عبر الدوائر</div>
+          <div class="mini-sub">حرّك الدوائر أو صلها لتكوين الشكل المطلوب خلال 20 ثانية فقط قبل قفل النظام.</div>
+          <div class="rope-hud-bar">
+            <span class="rope-pill-shape">الشكل المطلوب: ${shapeLabel}</span>
+            <span class="rope-pill-timer">الوقت المتبقي: <strong id="rope-time">20.0</strong> ثانية</span>
+          </div>
+          <div class="rope-canvas-wrap" id="rope-board">
+            <svg class="rope-svg-layer" id="rope-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            ${nodes.map((n) => `<div class="rope-node" id="rope-node-${n.id}" data-id="${n.id}" style="left:${n.x}%;top:${n.y}%;"></div>`).join("")}
+          </div>
+          <div class="rope-actions-row">
+            <button type="button" class="btn-gold" id="rope-confirm-btn">تأكيد الشكل</button>
+            <button type="button" class="btn-rope-reset" id="rope-reset-btn">إعادة ترتيب الأحبال</button>
+          </div>
+          <div style="text-align:center;font-size:12px;color:#f0c855;margin-top:8px;">اسحب الدوائر أو اضغط دائرتين لتوصيل حبل بينهما — لديك 20 ثانية فقط!</div>
+          <div class="mini-feedback" id="rope-fb" style="text-align:center;"></div>
+        `;
+
+        const board = document.getElementById("rope-board");
+        const svg = document.getElementById("rope-svg");
+        const timeEl = document.getElementById("rope-time");
+        const fbEl = document.getElementById("rope-fb");
+        const confirmBtn = document.getElementById("rope-confirm-btn");
+        const resetBtn = document.getElementById("rope-reset-btn");
+
+        function edgeExists(a, b) {
+          return edges.some(([u, v]) => (u === a && v === b) || (u === b && v === a));
         }
-        return store[key];
-      }
 
-      function setAccount(discordId, charIdx, acc) {
-        const store = loadBankStore();
-        store[`${discordId}__char_${charIdx}`] = acc;
-        saveBankStore(store);
-      }
-
-      function formatMoney(n) {
-        return `$${Number(n || 0).toLocaleString("en-US")}`;
-      }
-
-      function renderBank() {
-        const user = window.wfGetUserIdentity();
-        const charIdx = charSelect ? charSelect.value : "0";
-        const acc = getAccount(user.id, charIdx);
-
-        if (charStatusText) {
-          charStatusText.textContent = `الحساب: ${user.id} • الشخصية #${Number(charIdx) + 1} • حالة الحساب: نشط`;
-        }
-        if (valCash) valCash.textContent = formatMoney(acc.cash);
-        if (valBank) valBank.textContent = formatMoney(acc.bank);
-        if (valTotal) valTotal.textContent = formatMoney(Number(acc.cash) + Number(acc.bank));
-        if (valIdNum) valIdNum.textContent = acc.idNumber;
-        if (txOwnerLabel) txOwnerLabel.textContent = `السجل الخاص بـ: ${user.id} (شخصية #${Number(charIdx) + 1})`;
-
-        if (txListEl) {
-          if (!acc.transactions.length) {
-            txListEl.innerHTML = `<div class="hint" style="margin-top:10px;">لا توجد معاملات مالية مسجلة لهذا الحساب بعد.</div>`;
+        function toggleEdge(a, b) {
+          if (a === b) return;
+          const idx = edges.findIndex(([u, v]) => (u === a && v === b) || (u === b && v === a));
+          if (idx !== -1) {
+            edges.splice(idx, 1);
           } else {
-            txListEl.innerHTML = acc.transactions.slice().reverse().map((tx) => `
-              <div class="nb-tx-item">
-                <div>
-                  <strong style="color:#f0c855;">${tx.typeLabel}</strong>
-                  <div class="hint">${tx.detail}</div>
+            edges.push([a, b]);
+          }
+          renderLines();
+        }
+
+        function renderLines() {
+          if (!svg) return;
+          svg.innerHTML = edges.map(([u, v]) => {
+            const n1 = nodes[u];
+            const n2 = nodes[v];
+            return `
+              <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="rgba(74,222,128,0.35)" stroke-width="1.6" />
+              <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="#4ade80" stroke-width="0.65" />
+            `;
+          }).join("");
+        }
+
+        function checkClosedPolygon() {
+          if (edges.length !== nodeCount) return false;
+          const adj = Array.from({ length: nodeCount }, () => []);
+          edges.forEach(([u, v]) => {
+            adj[u].push(v);
+            adj[v].push(u);
+          });
+          if (adj.some((list) => list.length !== 2)) return false;
+
+          const visited = new Set([0]);
+          let curr = 0;
+          let prev = -1;
+          for (let step = 0; step < nodeCount; step++) {
+            const next = adj[curr].find((x) => x !== prev);
+            if (next === undefined) return false;
+            prev = curr;
+            curr = next;
+            visited.add(curr);
+          }
+          return visited.size === nodeCount && curr === 0;
+        }
+
+        let movedDuringDrag = false;
+
+        nodes.forEach((n) => {
+          const el = document.getElementById(`rope-node-${n.id}`);
+          el.addEventListener("pointerdown", (e) => {
+            if (finished) return;
+            e.preventDefault();
+            draggingNode = n.id;
+            movedDuringDrag = false;
+          });
+
+          el.addEventListener("click", () => {
+            if (finished || movedDuringDrag) return;
+            if (selectedNode === null) {
+              selectedNode = n.id;
+              el.classList.add("selected");
+            } else if (selectedNode === n.id) {
+              selectedNode = null;
+              el.classList.remove("selected");
+            } else {
+              toggleEdge(selectedNode, n.id);
+              board.querySelectorAll(".rope-node").forEach((nd) => nd.classList.remove("selected"));
+              selectedNode = null;
+            }
+          });
+        });
+
+        function onPointerMove(e) {
+          if (draggingNode === null || finished) return;
+          movedDuringDrag = true;
+          const rect = board.getBoundingClientRect();
+          const nx = Math.max(6, Math.min(94, ((e.clientX - rect.left) / rect.width) * 100));
+          const ny = Math.max(8, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+          nodes[draggingNode].x = nx;
+          nodes[draggingNode].y = ny;
+          const el = document.getElementById(`rope-node-${draggingNode}`);
+          if (el) {
+            el.style.left = `${nx}%`;
+            el.style.top = `${ny}%`;
+          }
+          renderLines();
+        }
+
+        function onPointerUp() {
+          draggingNode = null;
+        }
+
+        window.addEventListener("pointermove", onPointerMove);
+        window.addEventListener("pointerup", onPointerUp);
+
+        confirmBtn.addEventListener("click", () => {
+          if (finished) return;
+          if (checkClosedPolygon()) {
+            finished = true;
+            cleanupRopes();
+            completeCurrentStep(`تم تكوين ${shapeLabel} بنجاح!`);
+          } else if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = `الشكل غير مكتمل بعد! المطلوب ${shapeLabel} مغلقة بـ ${nodeCount} حبال متصلة (الحالي: ${edges.length} حبال).`;
+          }
+        });
+
+        resetBtn.addEventListener("click", () => {
+          cleanupRopes();
+          renderRopesNetworkGame(nodeCount);
+        });
+
+        const timer = setInterval(() => {
+          if (finished) return;
+          timeLeft = Math.max(0, timeLeft - 0.1);
+          if (timeEl) timeEl.textContent = timeLeft.toFixed(1);
+          if (timeLeft <= 0) {
+            finished = true;
+            clearInterval(timer);
+            if (fbEl) {
+              fbEl.className = "mini-feedback err-text";
+              fbEl.textContent = "انتهت 20 ثانية! اضغط إعادة ترتيب الأحبال للمحاولة مرة أخرى.";
+            }
+          }
+        }, 100);
+
+        function cleanupRopes() {
+          clearInterval(timer);
+          window.removeEventListener("pointermove", onPointerMove);
+          window.removeEventListener("pointerup", onPointerUp);
+        }
+
+        renderLines();
+        activeCleanup = cleanupRopes;
+      }
+
+      // =========================================================================
+      // لعبة البحث عن كود منوّع (غير RDR) وسط 30 رمزاً
+      // =========================================================================
+      function renderVariedCodeSearchGame() {
+        const prefixes = ["WF", "BLK", "VLT", "HEX", "SYS", "GHOST", "IRON", "OUT", "ARC", "CRYPT"];
+        const chosenPrefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+        const targetNum = String(100 + Math.floor(Math.random() * 899));
+        const targetCode = `${chosenPrefix}-${targetNum}`;
+
+        const totalPool = 30;
+        const used = new Set([targetCode]);
+        const codes = [targetCode];
+
+        while (codes.length < totalPool) {
+          const p = Math.random() < 0.65 ? chosenPrefix : prefixes[Math.floor(Math.random() * prefixes.length)];
+          const n = String(100 + Math.floor(Math.random() * 899));
+          const candidate = `${p}-${n}`;
+          if (!used.has(candidate)) {
+            used.add(candidate);
+            codes.push(candidate);
+          }
+        }
+        codes.sort(() => Math.random() - 0.5);
+
+        let timeLeft = 15.0;
+        let mistakes = 0;
+        const maxMistakes = 4;
+        let locked = false;
+
+        gameContentEl.innerHTML = `
+          <div class="rdr-box">
+            <div class="rdr-top">
+              <span style="color:#fbbf24;">تهكير البحث عن الكود المطلوب</span>
+              <span class="rdr-target-pill">ابحث عن: ${targetCode}</span>
+              <span>الأخطاء: <strong id="rdr-err" style="color:#ff6b5b;">0</strong>/${maxMistakes} | الوقت: <strong id="rdr-time" style="color:#facc15;">15.0s</strong></span>
+            </div>
+            <div class="mini-sub">ابحث عن الكود <strong>${targetCode}</strong> بين 30 رمزاً واضغط عليه خلال <strong>15 ثانية</strong> (4 أخطاء تقفل المرحلة).</div>
+            <div class="rdr-grid" id="rdr-grid">
+              ${codes.map((c) => `<button type="button" class="rdr-code-btn" data-code="${c}">${c}</button>`).join("")}
+            </div>
+            <button type="button" class="btn-med-ghost hidden" id="rdr-retry-btn" style="margin-top:12px;">إعادة المحاولة</button>
+            <div class="mini-feedback" id="rdr-fb"></div>
+          </div>
+        `;
+
+        const errEl = document.getElementById("rdr-err");
+        const timeEl = document.getElementById("rdr-time");
+        const fbEl = document.getElementById("rdr-fb");
+        const retryBtn = document.getElementById("rdr-retry-btn");
+
+        function lockSearch(msg) {
+          locked = true;
+          clearInterval(timer);
+          retryBtn.classList.remove("hidden");
+          if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = msg;
+          }
+        }
+
+        const timer = setInterval(() => {
+          if (locked) return;
+          timeLeft = Math.max(0, timeLeft - 0.1);
+          if (timeEl) timeEl.textContent = `${timeLeft.toFixed(1)}s`;
+          if (timeLeft <= 0) {
+            lockSearch(`انتهى الوقت ولم يتم العثور على ${targetCode}!`);
+          }
+        }, 100);
+
+        gameContentEl.querySelectorAll(".rdr-code-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (locked) return;
+            if (btn.dataset.code === targetCode) {
+              clearInterval(timer);
+              completeCurrentStep(`تم العثور على الكود ${targetCode} وتجاوز التهكير!`);
+            } else {
+              mistakes += 1;
+              btn.style.opacity = "0.35";
+              if (errEl) errEl.textContent = String(mistakes);
+              if (mistakes >= maxMistakes) {
+                lockSearch("تم قفل المرحلة بسبب 4 أخطاء!");
+              } else if (fbEl) {
+                fbEl.className = "mini-feedback err-text";
+                fbEl.textContent = `الكود (${btn.dataset.code}) غير صحيح! أخطاء: ${mistakes}/${maxMistakes}`;
+              }
+            }
+          });
+        });
+
+        retryBtn.addEventListener("click", () => { clearInterval(timer); renderVariedCodeSearchGame(); });
+        activeCleanup = () => clearInterval(timer);
+      }
+
+      // =========================================================================
+      // توصيل الأسلاك الملونة بأسلوب Among Us خلال 10 ثوانٍ (سحب + نقر)
+      // =========================================================================
+      function renderAmongUsWires10sGame() {
+        const palette = [
+          { id: "red", color: "#ef4444", name: "أحمر" },
+          { id: "blue", color: "#3b82f6", name: "أزرق" },
+          { id: "yellow", color: "#eab308", name: "أصفر" },
+          { id: "pink", color: "#ec4899", name: "وردي" }
+        ];
+
+        const leftOrder = [...palette].sort(() => Math.random() - 0.5);
+        const rightOrder = [...palette].sort(() => Math.random() - 0.5);
+
+        let timeLeft = 10.0;
+        let finished = false;
+        let selectedLeft = null;
+        let draggingLeft = null;
+        let pointerPos = null;
+        const connectedMap = {};
+
+        gameContentEl.innerHTML = `
+          <div class="am-wires-box">
+            <div class="am-wires-top">
+              <span style="color:#f0c855;">توصيل الأسلاك الملونة (Among Us)</span>
+              <span>الموصول: <strong id="am-done">0</strong> / ${palette.length} | الوقت: <strong id="am-time" style="color:#ff5c5c;">10.0s</strong></span>
+            </div>
+            <div class="mini-sub">اسحب كل لون من اليمين إلى اللون المطابق له على اليسار (أو اضغط على اللون ثم على المطابق له) خلال <strong>10 ثوانٍ</strong>.</div>
+            <div class="am-wires-board" id="am-board">
+              <svg class="am-wires-svg" id="am-svg"></svg>
+              <div class="am-col-side am-col-left" id="am-left">
+                ${leftOrder.map((p) => `<button type="button" class="am-socket-btn" data-side="left" data-id="${p.id}" style="background:${p.color};" title="${p.name}"></button>`).join("")}
+              </div>
+              <div class="am-col-side am-col-right" id="am-right">
+                ${rightOrder.map((p) => `<button type="button" class="am-socket-btn" data-side="right" data-id="${p.id}" style="background:${p.color};" title="${p.name}"></button>`).join("")}
+              </div>
+            </div>
+            <button type="button" class="btn-med-ghost hidden" id="am-retry-btn">إعادة المحاولة</button>
+            <div class="mini-feedback" id="am-fb"></div>
+          </div>
+        `;
+
+        const board = document.getElementById("am-board");
+        const svg = document.getElementById("am-svg");
+        const doneEl = document.getElementById("am-done");
+        const timeEl = document.getElementById("am-time");
+        const fbEl = document.getElementById("am-fb");
+        const retryBtn = document.getElementById("am-retry-btn");
+
+        function getCenter(el) {
+          const bRect = board.getBoundingClientRect();
+          const r = el.getBoundingClientRect();
+          return {
+            x: r.left - bRect.left + r.width / 2,
+            y: r.top - bRect.top + r.height / 2
+          };
+        }
+
+        function redrawWires() {
+          if (!svg) return;
+          let paths = "";
+          Object.entries(connectedMap).forEach(([lId, rId]) => {
+            const lBtn = board.querySelector(`[data-side="left"][data-id="${lId}"]`);
+            const rBtn = board.querySelector(`[data-side="right"][data-id="${rId}"]`);
+            const colObj = palette.find((x) => x.id === lId);
+            if (lBtn && rBtn && colObj) {
+              const p1 = getCenter(lBtn);
+              const p2 = getCenter(rBtn);
+              paths += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${colObj.color}" stroke-width="6" stroke-linecap="round" />`;
+            }
+          });
+
+          const activeId = draggingLeft || selectedLeft;
+          if (activeId && pointerPos) {
+            const lBtn = board.querySelector(`[data-side="left"][data-id="${activeId}"]`);
+            const colObj = palette.find((x) => x.id === activeId);
+            if (lBtn && colObj) {
+              const p1 = getCenter(lBtn);
+              paths += `<line x1="${p1.x}" y1="${p1.y}" x2="${pointerPos.x}" y2="${pointerPos.y}" stroke="${colObj.color}" stroke-width="5" stroke-dasharray="6 4" stroke-linecap="round" />`;
+            }
+          }
+          svg.innerHTML = paths;
+        }
+
+        function tryMatch(leftId, rightId) {
+          if (finished) return;
+          if (leftId === rightId) {
+            connectedMap[leftId] = rightId;
+            selectedLeft = null;
+            draggingLeft = null;
+            pointerPos = null;
+
+            board.querySelectorAll(".am-socket-btn").forEach((b) => b.classList.remove("selected"));
+            const lBtn = board.querySelector(`[data-side="left"][data-id="${leftId}"]`);
+            const rBtn = board.querySelector(`[data-side="right"][data-id="${rightId}"]`);
+            if (lBtn) lBtn.classList.add("matched");
+            if (rBtn) rBtn.classList.add("matched");
+
+            const count = Object.keys(connectedMap).length;
+            if (doneEl) doneEl.textContent = String(count);
+            redrawWires();
+
+            if (count >= palette.length) {
+              finished = true;
+              clearInterval(timer);
+              completeCurrentStep("تم توصيل جميع الألوان بنجاح قبل انتهاء 10 ثوانٍ!");
+            } else if (fbEl) {
+              fbEl.className = "mini-feedback ok-text";
+              fbEl.textContent = `تم التوصيل (${count}/${palette.length})`;
+            }
+          } else if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = "اللون غير مطابق! وصّل كل لون باللون نفسه.";
+          }
+        }
+
+        board.querySelectorAll(`[data-side="left"]`).forEach((btn) => {
+          const id = btn.dataset.id;
+          btn.addEventListener("pointerdown", (e) => {
+            if (finished || connectedMap[id]) return;
+            e.preventDefault();
+            draggingLeft = id;
+            selectedLeft = id;
+            board.querySelectorAll(".am-socket-btn").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            const bRect = board.getBoundingClientRect();
+            pointerPos = { x: e.clientX - bRect.left, y: e.clientY - bRect.top };
+            redrawWires();
+          });
+        });
+
+        board.addEventListener("pointermove", (e) => {
+          if (!draggingLeft || finished) return;
+          const bRect = board.getBoundingClientRect();
+          pointerPos = { x: e.clientX - bRect.left, y: e.clientY - bRect.top };
+          redrawWires();
+        });
+
+        function onWindowPointerUp(e) {
+          if (!draggingLeft || finished) return;
+          const bRect = board.getBoundingClientRect();
+          const px = e.clientX - bRect.left;
+          const py = e.clientY - bRect.top;
+
+          let matchedRight = null;
+          board.querySelectorAll(`[data-side="right"]`).forEach((rBtn) => {
+            const rect = rBtn.getBoundingClientRect();
+            const rx1 = rect.left - bRect.left - 14;
+            const rx2 = rect.right - bRect.left + 14;
+            const ry1 = rect.top - bRect.top - 14;
+            const ry2 = rect.bottom - bRect.top + 14;
+            if (px >= rx1 && px <= rx2 && py >= ry1 && py <= ry2) {
+              matchedRight = rBtn.dataset.id;
+            }
+          });
+
+          const currentDrag = draggingLeft;
+          draggingLeft = null;
+          pointerPos = null;
+          if (matchedRight) {
+            tryMatch(currentDrag, matchedRight);
+          } else {
+            redrawWires();
+          }
+        }
+        window.addEventListener("pointerup", onWindowPointerUp);
+
+        board.querySelectorAll(`[data-side="right"]`).forEach((rBtn) => {
+          rBtn.addEventListener("click", () => {
+            if (finished || !selectedLeft) return;
+            tryMatch(selectedLeft, rBtn.dataset.id);
+          });
+        });
+
+        const timer = setInterval(() => {
+          if (finished) return;
+          timeLeft = Math.max(0, timeLeft - 0.1);
+          if (timeEl) timeEl.textContent = `${timeLeft.toFixed(1)}s`;
+          if (timeLeft <= 0) {
+            finished = true;
+            clearInterval(timer);
+            retryBtn.classList.remove("hidden");
+            if (fbEl) {
+              fbEl.className = "mini-feedback err-text";
+              fbEl.textContent = "انتهت 10 ثوانٍ قبل إكمال توصيل الألوان! أعد المحاولة.";
+            }
+          }
+        }, 100);
+
+        retryBtn.addEventListener("click", () => {
+          window.removeEventListener("pointerup", onWindowPointerUp);
+          clearInterval(timer);
+          renderAmongUsWires10sGame();
+        });
+
+        activeCleanup = () => {
+          window.removeEventListener("pointerup", onWindowPointerUp);
+          clearInterval(timer);
+        };
+      }
+
+      // التقاط الحرف الأحمر المتحرك (يتقفل إذا غلط 4 مرات)
+      function renderBruteForceFallingGame() {
+        const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+        let caught = 0;
+        const needed = 4;
+        let mistakes = 0;
+        const maxMistakes = 4;
+        let timeLeft = 20;
+        let locked = false;
+        const items = [];
+        let keyHandler = null;
+
+        gameContentEl.innerHTML = `
+          <div class="bf-box">
+            <div class="bf-header">
+              <span class="bf-title-ar">اختراق النظام — التقاط الحرف الأحمر</span>
+              <span>الهدف: <strong id="bf-caught">0</strong>/${needed} | الأخطاء: <strong id="bf-err" style="color:#ff6b5b;">0</strong>/${maxMistakes} | الوقت: <strong id="bf-time">${timeLeft}s</strong></span>
+            </div>
+            <div class="mini-sub">اضغط على <strong>الحرف الأحمر</strong> أو <strong>Enter</strong>. تنبيه: <strong>4 أخطاء تقفل المرحلة</strong>.</div>
+            <div class="bf-stage" id="bf-stage">
+              <div class="bf-scan-line"></div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" id="bf-enter-btn">التقاط الحرف الأحمر (Enter)</button>
+              <button type="button" class="btn-med-ghost hidden" id="bf-retry-btn">إعادة المحاولة</button>
+            </div>
+            <div class="mini-feedback" id="bf-fb"></div>
+          </div>
+        `;
+
+        const stage = document.getElementById("bf-stage");
+        const caughtEl = document.getElementById("bf-caught");
+        const errEl = document.getElementById("bf-err");
+        const timeEl = document.getElementById("bf-time");
+        const fbEl = document.getElementById("bf-fb");
+        const enterBtn = document.getElementById("bf-enter-btn");
+        const retryBtn = document.getElementById("bf-retry-btn");
+
+        function lockStage(msg) {
+          locked = true;
+          clearInterval(spawnTimer);
+          clearInterval(moveTimer);
+          clearInterval(clockTimer);
+          enterBtn.disabled = true;
+          retryBtn.classList.remove("hidden");
+          if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = msg;
+          }
+        }
+
+        function registerMistake(msg) {
+          if (locked) return;
+          mistakes += 1;
+          if (errEl) errEl.textContent = String(mistakes);
+          if (mistakes >= maxMistakes) {
+            lockStage("تم قفل المرحلة بسبب ارتكاب 4 أخطاء!");
+          } else if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = `${msg} (${mistakes}/${maxMistakes})`;
+          }
+        }
+
+        function spawnLetter(forceRed = false) {
+          if (!stage || locked) return;
+          const el = document.createElement("div");
+          const isRed = forceRed || items.filter((x) => x.isRed).length === 0;
+          const ch = letters[Math.floor(Math.random() * letters.length)];
+          const xPct = 8 + Math.random() * 82;
+          const speed = isRed ? 2.7 + Math.random() * 1.1 : 3.2 + Math.random() * 1.6;
+
+          el.className = `bf-falling-char ${isRed ? "red-target" : ""}`;
+          el.textContent = ch;
+          el.style.left = `${xPct}%`;
+          el.style.top = `-36px`;
+
+          const obj = { el, y: -36, speed, isRed, hit: false };
+
+          function handleHit(e) {
+            if (e) e.stopPropagation();
+            if (locked || obj.hit) return;
+            if (obj.isRed) {
+              obj.hit = true;
+              caught += 1;
+              if (caughtEl) caughtEl.textContent = String(caught);
+              el.remove();
+              const idx = items.indexOf(obj);
+              if (idx !== -1) items.splice(idx, 1);
+
+              if (caught >= needed) {
+                cleanupAll();
+                completeCurrentStep("تم التقاط جميع الأحرف الحمراء بنجاح!");
+              } else if (fbEl) {
+                fbEl.className = "mini-feedback ok-text";
+                fbEl.textContent = `ممتاز! تم التقاط حرف أحمر (${caught}/${needed}).`;
+              }
+            } else {
+              registerMistake("خطأ! هذا ليس الحرف الأحمر.");
+            }
+          }
+
+          el.addEventListener("click", handleHit);
+          obj.triggerHit = handleHit;
+          stage.appendChild(el);
+          items.push(obj);
+        }
+
+        function captureCurrentRed() {
+          if (locked) return;
+          const redObj = items.find((x) => x.isRed && !x.hit);
+          if (redObj && redObj.triggerHit) redObj.triggerHit();
+        }
+
+        enterBtn.addEventListener("click", captureCurrentRed);
+        retryBtn.addEventListener("click", () => { cleanupAll(); renderBruteForceFallingGame(); });
+
+        keyHandler = (e) => {
+          if (e.key === "Enter" && document.getElementById("bf-stage")) {
+            e.preventDefault();
+            captureCurrentRed();
+          }
+        };
+        document.addEventListener("keydown", keyHandler);
+
+        spawnLetter(true);
+        const spawnTimer = setInterval(() => spawnLetter(false), 680);
+
+        const moveTimer = setInterval(() => {
+          if (locked) return;
+          for (let i = items.length - 1; i >= 0; i--) {
+            const it = items[i];
+            it.y += it.speed * 2.2;
+            it.el.style.top = `${it.y}px`;
+            if (it.y > 235) {
+              const missedRed = it.isRed && !it.hit;
+              it.el.remove();
+              items.splice(i, 1);
+              if (missedRed) {
+                registerMistake("فاتك الحرف الأحمر قبل التقاطه!");
+                if (locked) return;
+              }
+            }
+          }
+          if (!items.some((x) => x.isRed)) spawnLetter(true);
+        }, 24);
+
+        const clockTimer = setInterval(() => {
+          timeLeft -= 1;
+          if (timeEl) timeEl.textContent = `${timeLeft}s`;
+          if (timeLeft <= 0 && !locked) {
+            lockStage("انتهى الوقت وتم قفل المرحلة!");
+          }
+        }, 1000);
+
+        function cleanupAll() {
+          clearInterval(spawnTimer); clearInterval(moveTimer); clearInterval(clockTimer);
+          if (keyHandler) document.removeEventListener("keydown", keyHandler);
+          items.forEach((x) => x.el.remove());
+          items.length = 0;
+        }
+        activeCleanup = cleanupAll;
+      }
+
+      // المستطيلات المتحركة والخط الأحمر الثابت (15 ثانية + حد 4 أخطاء)
+      function renderDataCrackBarsGame() {
+        const colsCount = 7;
+        let activeCol = 0;
+        let lockedCount = 0;
+        let mistakes = 0;
+        const maxMistakes = 4;
+        let timeLeft = 15.0;
+        let stageLocked = false;
+        let keyHandler = null;
+
+        gameContentEl.innerHTML = `
+          <div class="dc-box">
+            <div class="dc-title-ar">كسر البيانات — إيقاف المستطيلات على الخط الأحمر</div>
+            <div class="mini-sub">أوقف المستطيلات على <strong>الخط الأحمر الثابت</strong> خلال <strong>15 ثانية</strong> (4 أخطاء تقفل المرحلة).</div>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:800;font-size:13px;">
+              <span>المثبّت: <strong id="dc-count">0</strong>/${colsCount}</span>
+              <span>الأخطاء: <strong id="dc-err" style="color:#ff6b5b;">0</strong>/${maxMistakes}</span>
+              <span>الوقت: <strong id="dc-time" style="color:#facc15;">15.0s</strong></span>
+            </div>
+            <div class="dc-arena">
+              <div class="dc-red-line"></div>
+              <div class="dc-bars-row" id="dc-bars-row">
+                ${Array.from({ length: colsCount }, (_, idx) => `
+                  <div class="dc-bar-col">
+                    <div class="dc-mover ${idx === 0 ? "active-col" : ""}" id="dc-mover-${idx}" data-col="${idx}"></div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" id="dc-stop-btn">تثبيت المستطيل (Enter)</button>
+              <button type="button" class="btn-med-ghost hidden" id="dc-retry-btn">إعادة المحاولة</button>
+            </div>
+            <div class="mini-feedback" id="dc-fb"></div>
+          </div>
+        `;
+
+        const fbEl = document.getElementById("dc-fb");
+        const countEl = document.getElementById("dc-count");
+        const errEl = document.getElementById("dc-err");
+        const timeEl = document.getElementById("dc-time");
+        const stopBtn = document.getElementById("dc-stop-btn");
+        const retryBtn = document.getElementById("dc-retry-btn");
+
+        const movers = Array.from({ length: colsCount }, (_, idx) => ({
+          idx,
+          el: document.getElementById(`dc-mover-${idx}`),
+          y: 25 + ((idx * 23) % 120),
+          dir: idx % 2 === 0 ? 1 : -1,
+          speed: 2.3 + (idx % 3) * 0.65,
+          locked: false
+        }));
+
+        function lockBarsStage(msg) {
+          stageLocked = true;
+          clearInterval(moveTimer);
+          clearInterval(clockTimer);
+          stopBtn.disabled = true;
+          retryBtn.classList.remove("hidden");
+          if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = msg;
+          }
+        }
+
+        const moveTimer = setInterval(() => {
+          if (stageLocked) return;
+          movers.forEach((m) => {
+            if (m.locked || !m.el) return;
+            m.y += m.dir * m.speed;
+            if (m.y >= 152) { m.y = 152; m.dir = -1; }
+            else if (m.y <= 8) { m.y = 8; m.dir = 1; }
+            m.el.style.top = `${m.y}px`;
+          });
+        }, 20);
+
+        const clockTimer = setInterval(() => {
+          if (stageLocked) return;
+          timeLeft = Math.max(0, timeLeft - 0.1);
+          if (timeEl) timeEl.textContent = `${timeLeft.toFixed(1)}s`;
+          if (timeLeft <= 0) {
+            lockBarsStage("انتهت 15 ثانية وتم قفل المرحلة!");
+          }
+        }, 100);
+
+        function tryLockCol(colIndex) {
+          if (stageLocked) return;
+          const target = movers[colIndex];
+          if (!target || target.locked) return;
+
+          const diff = Math.abs(target.y - 81);
+          if (diff <= 24) {
+            target.locked = true;
+            target.y = 81;
+            target.el.style.top = "81px";
+            target.el.classList.remove("active-col");
+            target.el.classList.add("locked-ok");
+            lockedCount += 1;
+            if (countEl) countEl.textContent = String(lockedCount);
+
+            if (lockedCount >= colsCount) {
+              cleanupAll();
+              completeCurrentStep("تم تثبيت جميع المستطيلات على الخط الأحمر بنجاح!");
+              return;
+            }
+            const nextFree = movers.find((x) => !x.locked);
+            if (nextFree) {
+              activeCol = nextFree.idx;
+              nextFree.el.classList.add("active-col");
+            }
+          } else {
+            mistakes += 1;
+            if (errEl) errEl.textContent = String(mistakes);
+            if (mistakes >= maxMistakes) {
+              lockBarsStage("تم قفل المرحلة بسبب 4 أخطاء!");
+            } else if (fbEl) {
+              fbEl.className = "mini-feedback err-text";
+              fbEl.textContent = `خطأ (${mistakes}/${maxMistakes})! أوقف المستطيل عند الخط الأحمر.`;
+            }
+          }
+        }
+
+        movers.forEach((m) => m.el.addEventListener("click", () => tryLockCol(m.idx)));
+        stopBtn.addEventListener("click", () => tryLockCol(activeCol));
+        retryBtn.addEventListener("click", () => { cleanupAll(); renderDataCrackBarsGame(); });
+
+        keyHandler = (e) => {
+          if (e.key === "Enter" && document.getElementById("dc-bars-row")) {
+            e.preventDefault();
+            tryLockCol(activeCol);
+          }
+        };
+        document.addEventListener("keydown", keyHandler);
+
+        function cleanupAll() {
+          clearInterval(moveTimer); clearInterval(clockTimer);
+          if (keyHandler) document.removeEventListener("keydown", keyHandler);
+        }
+        activeCleanup = cleanupAll;
+      }
+
+      // شبكة الرموز والتسلسلات (متغيرة 5×5 و 7×7 + 15 ثانية + حد 4 أخطاء)
+      function renderBreachMatrixGame() {
+        const gridSize = Math.random() < 0.5 ? 5 : 7;
+        const totalCells = gridSize * gridSize;
+        const pool = ["55", "E9", "1C", "7A", "BD", "3F", "92", "C4"];
+        const matrix = Array.from({ length: totalCells }, () => pool[Math.floor(Math.random() * pool.length)]);
+        const seqLen = gridSize === 7 ? 4 : 3;
+        const targetSeq = Array.from({ length: seqLen }, () => pool[Math.floor(Math.random() * pool.length)]);
+
+        let stepIdx = 0;
+        let mistakes = 0;
+        const maxMistakes = 4;
+        let timeLeft = 15.0;
+        let locked = false;
+
+        gameContentEl.innerHTML = `
+          <div class="bg-box">
+            <div class="bg-top">
+              <span style="color:#60a5fa;">اختراق شبكة الرموز (${gridSize}×${gridSize})</span>
+              <span>الأخطاء: <strong id="bg-err" style="color:#ff6b5b;">0</strong>/${maxMistakes} | الوقت: <strong id="bg-time" style="color:#facc15;">15.0s</strong></span>
+            </div>
+            <div class="mini-sub">اضغط على الرموز المطلوبة بالترتيب الموضح خلال <strong>15 ثانية</strong> (4 أخطاء تقفل المرحلة).</div>
+            <div class="bg-layout">
+              <div class="bg-matrix" id="bg-matrix" style="grid-template-columns: repeat(${gridSize}, 1fr);">
+                ${matrix.map((code, i) => `<button type="button" class="bg-cell-btn" data-idx="${i}" data-code="${code}" style="padding:${gridSize === 7 ? "8px 4px" : "12px 6px"};font-size:${gridSize === 7 ? "13px" : "16px"};">${code}</button>`).join("")}
+              </div>
+              <div class="bg-side-panel">
+                <div style="font-size:13px;font-weight:800;color:#93c5fd;">التسلسل المطلوب (${gridSize}×${gridSize}):</div>
+                <div class="bg-seq-chips" id="bg-seq-chips">
+                  ${targetSeq.map((c, i) => `<span class="bg-chip" id="bg-chip-${i}">${c}</span>`).join("")}
                 </div>
-                <div style="text-align:left;">
-                  <div style="font-family:monospace;font-weight:800;color:#68d391;">${formatMoney(tx.amount)}</div>
-                  <div class="hint" style="font-size:11px;">${tx.date}</div>
+                <button type="button" class="btn-med-ghost hidden" id="bg-retry-btn" style="margin-top:14px;width:100%;">إعادة المحاولة</button>
+              </div>
+            </div>
+            <div class="mini-feedback" id="bg-fb"></div>
+          </div>
+        `;
+
+        const errEl = document.getElementById("bg-err");
+        const timeEl = document.getElementById("bg-time");
+        const fbEl = document.getElementById("bg-fb");
+        const retryBtn = document.getElementById("bg-retry-btn");
+
+        function lockBreach(msg) {
+          locked = true;
+          clearInterval(clockTimer);
+          retryBtn.classList.remove("hidden");
+          if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = msg;
+          }
+        }
+
+        const clockTimer = setInterval(() => {
+          if (locked) return;
+          timeLeft = Math.max(0, timeLeft - 0.1);
+          if (timeEl) timeEl.textContent = `${timeLeft.toFixed(1)}s`;
+          if (timeLeft <= 0) {
+            lockBreach("انتهت 15 ثانية وتم قفل المرحلة!");
+          }
+        }, 100);
+
+        gameContentEl.querySelectorAll(".bg-cell-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (locked || btn.classList.contains("picked")) return;
+            const pickedCode = btn.dataset.code;
+            const expectedCode = targetSeq[stepIdx];
+
+            if (pickedCode === expectedCode) {
+              btn.classList.add("picked");
+              const chip = document.getElementById(`bg-chip-${stepIdx}`);
+              if (chip) chip.classList.add("done");
+              stepIdx += 1;
+
+              if (stepIdx >= targetSeq.length) {
+                clearInterval(clockTimer);
+                completeCurrentStep(`تم إكمال تسلسل شبكة ${gridSize}×${gridSize} بنجاح!`);
+              } else if (fbEl) {
+                fbEl.className = "mini-feedback ok-text";
+                fbEl.textContent = `تم التقاط الرمز ${pickedCode} (${stepIdx}/${targetSeq.length})`;
+              }
+            } else {
+              mistakes += 1;
+              if (errEl) errEl.textContent = String(mistakes);
+              if (mistakes >= maxMistakes) {
+                lockBreach("تم قفل المرحلة بسبب 4 أخطاء!");
+              } else if (fbEl) {
+                fbEl.className = "mini-feedback err-text";
+                fbEl.textContent = `رمز خاطئ! المطلوب الآن: ${expectedCode} (أخطاء ${mistakes}/${maxMistakes})`;
+              }
+            }
+          });
+        });
+
+        retryBtn.addEventListener("click", () => { clearInterval(clockTimer); renderBreachMatrixGame(); });
+        activeCleanup = () => clearInterval(clockTimer);
+      }
+
+      function renderFingerprintGame() {
+        const patterns = [
+          `<path d="M35 80 C35 35, 125 35, 125 80 C125 125, 45 135, 45 90" fill="none" stroke="#9be7c4" stroke-width="4"/>`,
+          `<circle cx="80" cy="85" r="34" fill="none" stroke="#9be7c4" stroke-width="4"/>`,
+          `<path d="M30 55 Q80 25 130 55 M30 85 Q80 55 130 85" fill="none" stroke="#9be7c4" stroke-width="4"/>`,
+          `<path d="M55 35 L105 135 M105 35 L55 135" fill="none" stroke="#9be7c4" stroke-width="4"/>`
+        ];
+        const targetIdx = Math.floor(Math.random() * patterns.length);
+        let picked = [];
+        let timeLeft = 25;
+
+        gameContentEl.innerHTML = `
+          <div class="mini-title">تهكير واستنساخ البصمة</div>
+          <div class="fp-terminal">
+            <div class="fp-topbar"><span>FINGERPRINT HACKER</span><span class="fp-clock" id="fp-timer">${timeLeft}s</span></div>
+            <div class="fp-workspace">
+              <div class="fp-panel-box">
+                <div class="fp-panel-label">TARGET</div>
+                <div class="fp-target-view"><svg class="fp-target-svg" viewBox="0 0 160 190">${patterns[targetIdx]}</svg></div>
+              </div>
+              <div class="fp-panel-box">
+                <div class="fp-panel-label">PATTERNS</div>
+                <div class="fp-components-grid">
+                  ${patterns.map((p, i) => `<button type="button" class="fp-comp-btn" data-fp="${i}"><svg viewBox="0 0 160 190" style="width:100%;height:100%;">${p}</svg></button>`).join("")}
                 </div>
               </div>
-            `).join("");
+            </div>
+            <div class="fp-actions"><button type="button" class="btn btn-gold" id="fp-verify-btn">مطابقة البصمة</button></div>
+          </div>
+          <div class="mini-feedback" id="fp-fb"></div>
+        `;
+
+        const timerEl = document.getElementById("fp-timer");
+        const fbEl = document.getElementById("fp-fb");
+        const interval = setInterval(() => {
+          timeLeft -= 1;
+          if (timerEl) timerEl.textContent = `${timeLeft}s`;
+          if (timeLeft <= 0) clearInterval(interval);
+        }, 1000);
+
+        gameContentEl.querySelectorAll(".fp-comp-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.fp);
+            btn.classList.toggle("picked");
+            if (picked.includes(idx)) picked = picked.filter((x) => x !== idx);
+            else picked.push(idx);
+          });
+        });
+
+        document.getElementById("fp-verify-btn").addEventListener("click", () => {
+          if (picked.includes(targetIdx)) { clearInterval(interval); completeCurrentStep("تمت مطابقة البصمة."); }
+          else if (fbEl) { fbEl.className = "mini-feedback err-text"; fbEl.textContent = "البصمة غير مطابقة."; }
+        });
+
+        activeCleanup = () => clearInterval(interval);
+      }
+
+      function renderLockpickGame() {
+        let pos = 0, dir = 1;
+        gameContentEl.innerHTML = `<div class="mini-title">فك القفل المتحرك</div><div class="lockpick-track"><div class="lock-zone"></div><div class="lock-pin" id="lp-pin"></div></div><button type="button" class="btn btn-gold" id="lp-stop-btn">تثبيت القفل</button><div class="mini-feedback" id="lp-fb"></div>`;
+        const pin = document.getElementById("lp-pin");
+        const fb = document.getElementById("lp-fb");
+        const timer = setInterval(() => {
+          pos += dir * 2.5;
+          if (pos >= 94) { pos = 94; dir = -1; } else if (pos <= 0) { pos = 0; dir = 1; }
+          if (pin) pin.style.left = `${pos}%`;
+        }, 20);
+        document.getElementById("lp-stop-btn").addEventListener("click", () => {
+          if (pos >= 39 && pos <= 54) { clearInterval(timer); completeCurrentStep("تم فتح القفل المتحرك."); }
+          else if (fb) { fb.className = "mini-feedback err-text"; fb.textContent = "خارج المنطقة الخضراء!"; }
+        });
+        activeCleanup = () => clearInterval(timer);
+      }
+
+      // قفل الخزنة الدائري (180°)
+      function renderVaultRingGame() {
+        let angle = 0;
+        let progress = 0;
+        let hits = 0;
+        const neededHits = 3;
+        const targetAngle = 180;
+        const tolerance = 42;
+        let finished = false;
+        let keyHandler = null;
+
+        gameContentEl.innerHTML = `
+          <div class="mini-title">قفل الخزنة الدائري (180°)</div>
+          <div class="mini-sub">اضغط زر <strong>تثبيت المؤشر (Space / Enter)</strong> عندما يصل المؤشر الأبيض إلى العلامة الخضراء بالأسفل (حول 180°).</div>
+          <div class="vault-lock-panel">
+            <div class="vault-lock-header">
+              <span>الزاوية الحالية: <strong id="vr-angle" style="color:#f0c855;">0°</strong></span>
+              <span>المثبّت: <strong id="vr-hits" style="color:#2ecc71;">0</strong> / ${neededHits}</span>
+            </div>
+            <div class="vault-lock-stage">
+              <div class="vault-target-marker"></div>
+              <div class="vault-cylinder-core"></div>
+              <div class="vault-pick-line" id="vr-line" style="transform:rotate(0deg);">
+                <div class="vault-pick-tip"></div>
+              </div>
+              <div class="vault-center-cap"></div>
+            </div>
+            <div class="vault-meter-bar"><div class="vault-meter-fill" id="vr-bar"></div></div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="btn btn-gold" id="vr-btn">تثبيت المؤشر (Space / Enter)</button>
+              <button type="button" class="btn-med-ghost hidden" id="vr-retry-btn">إعادة المحاولة</button>
+            </div>
+            <div class="mini-feedback" id="vr-fb"></div>
+          </div>
+        `;
+
+        const lineEl = document.getElementById("vr-line");
+        const barEl = document.getElementById("vr-bar");
+        const angleEl = document.getElementById("vr-angle");
+        const hitsEl = document.getElementById("vr-hits");
+        const fbEl = document.getElementById("vr-fb");
+        const fixBtn = document.getElementById("vr-btn");
+        const retryBtn = document.getElementById("vr-retry-btn");
+
+        const timer = setInterval(() => {
+          if (finished) return;
+          angle = (angle + 3.0) % 360;
+          if (lineEl) lineEl.style.transform = `rotate(${angle.toFixed(0)}deg)`;
+          if (angleEl) angleEl.textContent = `${Math.round(angle)}°`;
+        }, 25);
+
+        function triggerLock() {
+          if (finished) return;
+          const diff = Math.abs(angle - targetAngle);
+          if (diff <= tolerance) {
+            hits += 1;
+            progress = Math.min(100, Math.round((hits / neededHits) * 100));
+            if (hitsEl) hitsEl.textContent = String(hits);
+            if (barEl) barEl.style.width = `${progress}%`;
+
+            if (hits >= neededHits) {
+              finished = true;
+              clearInterval(timer);
+              if (keyHandler) document.removeEventListener("keydown", keyHandler);
+              completeCurrentStep("تم فتح قفل الخزنة الدائري بنجاح!");
+            } else if (fbEl) {
+              fbEl.className = "mini-feedback ok-text";
+              fbEl.textContent = `تم التثبيت (${hits}/${neededHits})! انتظر الدورة القادمة عند 180°.`;
+            }
+          } else if (fbEl) {
+            fbEl.className = "mini-feedback err-text";
+            fbEl.textContent = `الزاوية الآن ${Math.round(angle)}° — اضغط عندما يكون المؤشر عند العلامة الخضراء بالأسفل (180°).`;
           }
         }
+
+        fixBtn.addEventListener("click", triggerLock);
+        retryBtn.addEventListener("click", () => {
+          clearInterval(timer);
+          if (keyHandler) document.removeEventListener("keydown", keyHandler);
+          renderVaultRingGame();
+        });
+
+        keyHandler = (e) => {
+          if ((e.key === " " || e.key === "Enter") && document.getElementById("vr-btn")) {
+            e.preventDefault();
+            triggerLock();
+          }
+        };
+        document.addEventListener("keydown", keyHandler);
+
+        activeCleanup = () => {
+          clearInterval(timer);
+          if (keyHandler) document.removeEventListener("keydown", keyHandler);
+        };
       }
 
-      function openTxModal(mode) {
-        currentMode = mode;
-        if (modalFeedback) modalFeedback.innerHTML = "";
-        if (amountInput) amountInput.value = "";
-        if (recipientIdInput) recipientIdInput.value = "";
+      function renderNumbersGame() {
+        let nextNum = 1, timeLeft = 12;
+        const nums = Array.from({ length: 16 }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+        gameContentEl.innerHTML = `<div class="mini-title">ترتيب الأرقام (1 إلى 16)</div><div class="num-game-wrap"><div class="num-hud"><span>التالي: <strong id="num-next">1</strong></span><span>الوقت: <strong id="num-time">12s</strong></span></div><div class="num-grid">${nums.map((n) => `<button type="button" class="num-tile" data-n="${n}">${n}</button>`).join("")}</div></div>`;
+        const nextEl = document.getElementById("num-next"), timeEl = document.getElementById("num-time");
+        const timer = setInterval(() => { timeLeft -= 0.2; if (timeEl) timeEl.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`; if (timeLeft <= 0) clearInterval(timer); }, 200);
+        gameContentEl.querySelectorAll(".num-tile").forEach((tile) => {
+          tile.addEventListener("click", () => {
+            if (Number(tile.dataset.n) === nextNum) {
+              tile.classList.add("done"); nextNum += 1;
+              if (nextEl) nextEl.textContent = String(nextNum);
+              if (nextNum > 16) { clearInterval(timer); completeCurrentStep("تم ترتيب جميع الأرقام."); }
+            }
+          });
+        });
+        activeCleanup = () => clearInterval(timer);
+      }
 
-        if (mode === "withdraw") {
-          if (modalTitle) modalTitle.textContent = "سحب أموال من البنك (Withdraw)";
-          if (modalDesc) modalDesc.textContent = "سيتم خصم المبلغ من رصيدك البنكي وإضافته إلى المبلغ النقدي (Cash).";
-          if (amountLabel) amountLabel.textContent = "المبلغ المراد سحبه ($)";
-          if (transferTargetWrap) transferTargetWrap.classList.add("hidden");
-        } else if (mode === "deposit") {
-          if (modalTitle) modalTitle.textContent = "إيداع أموال في البنك (Deposit)";
-          if (modalDesc) modalDesc.textContent = "سيتم خصم المبلغ من المبلغ النقدي (Cash) وإضافته إلى رصيدك البنكي.";
-          if (amountLabel) amountLabel.textContent = "المبلغ المراد إيداعه ($)";
-          if (transferTargetWrap) transferTargetWrap.classList.add("hidden");
-        } else if (mode === "transfer") {
-          if (modalTitle) modalTitle.textContent = "تحويل أموال إلى عضو آخر (Transfer)";
-          if (modalDesc) modalDesc.textContent = "أدخل Discord User ID الخاص بالعضو المستلم والمبلغ المراد تحويله.";
-          if (amountLabel) amountLabel.textContent = "المبلغ المراد تحويله ($)";
-          if (transferTargetWrap) transferTargetWrap.classList.remove("hidden");
+      function renderMemoryGame() {
+        const greenSet = new Set([0, 5, 10, 15]), foundSet = new Set();
+        gameContentEl.innerHTML = `<div class="mini-title">ذاكرة المربعات الخضراء</div><div class="mem-grid" style="grid-template-columns:repeat(4,1fr);">${Array.from({ length: 16 }, (_, i) => `<div class="mem-cell ${greenSet.has(i) ? "green-reveal" : ""}" data-m="${i}"></div>`).join("")}</div>`;
+        const cells = gameContentEl.querySelectorAll(".mem-cell");
+        const t = setTimeout(() => cells.forEach((c) => c.classList.remove("green-reveal")), 1800);
+        cells.forEach((cell) => {
+          cell.addEventListener("click", () => {
+            const idx = Number(cell.dataset.m);
+            if (greenSet.has(idx)) { cell.classList.add("green-found"); foundSet.add(idx); if (foundSet.size === greenSet.size) { clearTimeout(t); completeCurrentStep("تم اجتياز الذاكرة."); } }
+          });
+        });
+        activeCleanup = () => clearTimeout(t);
+      }
+
+      function renderBreachGame() {
+        let pct = 0;
+        gameContentEl.innerHTML = `<div class="mini-title">كسر الباب</div><div class="breach-bar-wrap"><div class="breach-bar-fill" id="br-fill"></div></div><button type="button" class="btn btn-gold" id="br-btn">كسر القفل</button>`;
+        const fill = document.getElementById("br-fill");
+        document.getElementById("br-btn").addEventListener("click", () => { pct = Math.min(100, pct + 25); if (fill) fill.style.width = `${pct}%`; if (pct >= 100) completeCurrentStep("تم كسر الباب!"); });
+      }
+
+      startBtn.addEventListener("click", async () => {
+        const heistId = selectEl.value;
+        const plan = HEIST_PLANS[heistId] || HEIST_PLANS["valentine-bank"];
+        activeRun = { heistId, heistName: plan.heistName, currentStep: 0, totalSteps: plan.steps.length, steps: plan.steps, simulatedLoot: plan.simulatedLoot };
+        renderStatus(`تم بدء "${plan.heistName}" في وضع التجربة بدون أدوات.`);
+        try { await fetch(`/api/heists/${heistId}/trial/start`, { method: "POST", headers: { "Content-Type": "application/json" } }); } catch (_) {}
+      });
+
+      nextBtn.addEventListener("click", async () => {
+        if (!activeRun) return;
+        if (activeRun.currentStep < activeRun.totalSteps - 1) { activeRun.currentStep += 1; renderStatus(); }
+        else renderStatus("وصلت إلى المرحلة الأخيرة في التجربة.");
+        try { await fetch("/api/heists/trial/next-step", { method: "POST", headers: { "Content-Type": "application/json" } }); } catch (_) {}
+      });
+
+(function () {
+    const passSection = document.getElementById("wtp-pass-section");
+    const mainContainer = document.querySelector(".wf-container");
+    if (passSection && mainContainer && passSection.parentElement !== mainContainer) {
+      mainContainer.appendChild(passSection);
+    }
+
+    const dropdown = document.getElementById("wf-dropdown-menu");
+    const labelEl = document.getElementById("wf-current-section-label");
+
+    if (dropdown && !dropdown.querySelector('[data-nav="winterfell_pass"]')) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wf-drop-item";
+      btn.dataset.nav = "winterfell_pass";
+      btn.innerHTML = "<span>وينترفيل باس</span><span>🎟️</span>";
+      const healthItem = dropdown.querySelector('[data-nav="health"]');
+      if (healthItem) {
+        dropdown.insertBefore(btn, healthItem);
+      } else {
+        dropdown.appendChild(btn);
+      }
+
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#wf-dropdown-menu .wf-drop-item").forEach((el) => {
+          el.classList.toggle("active", el === btn);
+        });
+        document.querySelectorAll(".view-section").forEach((sec) => {
+          sec.classList.toggle("hidden", sec.id !== "wtp-pass-section");
+        });
+        if (labelEl) {
+          labelEl.textContent = "القسم الحالي: وينترفيل باس (30 Tier)";
         }
+        dropdown.classList.remove("open");
+      });
 
-        if (modal) modal.classList.add("open");
-      }
-
-      if (btnBalances) {
-        btnBalances.addEventListener("click", () => {
-          btnBalances.classList.add("active");
-          if (btnReports) btnReports.classList.remove("active");
-          if (panelBalances) panelBalances.classList.remove("hidden");
-          if (panelReports) panelReports.classList.add("hidden");
-          renderBank();
+      document.querySelectorAll('#wf-dropdown-menu .wf-drop-item:not([data-nav="winterfell_pass"])').forEach((otherBtn) => {
+        otherBtn.addEventListener("click", () => {
+          if (passSection) passSection.classList.add("hidden");
+          btn.classList.remove("active");
         });
+      });
+    }
+
+    const TOTAL_TIERS = 30;
+    const XP_PER_TIER = 250;
+    const REWARD_ITEMS = [
+      { icon: "🎟️", name: "تذكرة مالية (100 كريديت)", desc: "تذكرة نقدية من خزينة السيرفر", free: true },
+      { icon: "✨", name: "نقاط خبرة إضافية", desc: "دعم نقاط الخبرة المكتسبة", free: false },
+      { icon: "🔫", name: "سلاح حصري — ريفرلفر وينترفيل", desc: "سلاح بنقش خاص بصبغة السيرفر", free: false },
+      { icon: "💰", name: "زيادة في الرصيد المالي", desc: "المبلغ يحدده فريق الإدارة العليا", free: true },
+      { icon: "🔥", name: "وصفة تصنيع الطلق الناري", desc: "لإنتاج ذخيرة مخصصة في السيرفر", free: false },
+      { icon: "🎟️", name: "تذكرة مالية (300 كريديت)", desc: "الإدارة تحدد وأنت تختار", free: false },
+      { icon: "🐎", name: "تذكرة حصان مميز", desc: "الإدارة تحدد الأنواع وأنت تختار", free: false },
+      { icon: "💵", name: "زيادة في الرصيد المالي", desc: "مكافأة مالية تحددها الإدارة العليا", free: true },
+      { icon: "🧨", name: "وصفة ذخيرة متفجرة / خاصة", desc: "تصنيع طلقات مخصصة للعمليات", free: false },
+      { icon: "🎟️", name: "تذكرة مالية (500 كريديت)", desc: "تذكرة كريديت ضمن الخيارات المتاحة", free: false },
+      { icon: "🏠", name: "إمكانية فتح منزل أو حانة", desc: "لإدارة مشاريعك الخاصة داخل السيرفر", free: false },
+      { icon: "✨", name: "نقاط خبرة إضافية", desc: "إضافة XP للتقدم في المستويات", free: true },
+      { icon: "🏪", name: "متجر أسلحة شخصي", desc: "لبيع وشراء الأسلحة داخل السيرفر", free: false },
+      { icon: "🎟️", name: "تذكرة مالية (1,000 كريديت)", desc: "تذكرة كريديت عالية الفئة", free: false },
+      { icon: "🗺️", name: "ملكية أرض في وينترفيل", desc: "للاستثمار أو البناء عليها", free: true }
+    ];
+
+    const tiers = Array.from({ length: TOTAL_TIERS }, (_, idx) => {
+      const tier = idx + 1;
+      if (tier === TOTAL_TIERS) {
+        return {
+          tier,
+          icon: "👑",
+          name: "تذكرة Winterfell Pass القادم مجاناً + مكافأة كبرى",
+          desc: "الجائزة الختامية للمستوى الثلاثين في وينترفيل باس",
+          free: false,
+          requiredXp: tier * XP_PER_TIER
+        };
       }
-      if (btnReports) {
-        btnReports.addEventListener("click", () => {
-          btnReports.classList.add("active");
-          if (btnBalances) btnBalances.classList.remove("active");
-          if (panelReports) panelReports.classList.remove("hidden");
-          if (panelBalances) panelBalances.classList.add("hidden");
-          renderBank();
-        });
-      }
-      if (btnWithdraw) btnWithdraw.addEventListener("click", () => openTxModal("withdraw"));
-      if (btnDeposit) btnDeposit.addEventListener("click", () => openTxModal("deposit"));
-      if (btnTransfer) btnTransfer.addEventListener("click", () => openTxModal("transfer"));
-      if (charSelect) charSelect.addEventListener("change", renderBank);
-      if (cancelModalBtn) cancelModalBtn.addEventListener("click", () => modal && modal.classList.remove("open"));
-      if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+      const tpl = REWARD_ITEMS[idx % REWARD_ITEMS.length];
+      return {
+        tier,
+        icon: tpl.icon,
+        name: tpl.name,
+        desc: tpl.desc,
+        free: tpl.free,
+        requiredXp: tier * XP_PER_TIER
+      };
+    });
 
-      if (txForm) {
-        txForm.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const amount = Math.floor(Number(amountInput && amountInput.value));
-          if (!amount || amount <= 0) {
-            if (modalFeedback) modalFeedback.innerHTML = `<span class="err-text">يرجى إدخال مبلغ صحيح أكبر من صفر.</span>`;
-            return;
-          }
+    const tiersContainer = document.getElementById("wtp-tiers-container");
+    const tierLabel = document.getElementById("wtp-tier-label");
+    const xpLabel = document.getElementById("wtp-xp-label");
+    const xpBar = document.getElementById("wtp-xp-bar");
+    const buyBtn = document.getElementById("wtp-buy-btn");
+    const buyState = document.getElementById("wtp-buy-state");
 
-          const user = window.wfGetUserIdentity();
-          const charIdx = charSelect ? charSelect.value : "0";
-          const acc = getAccount(user.id, charIdx);
-          const nowStr = new Date().toLocaleString("ar-EG");
+    let taskXp = 0;
+    let visualBuySelected = false;
 
-          if (currentMode === "withdraw") {
-            if (acc.bank < amount) {
-              if (modalFeedback) modalFeedback.innerHTML = `<span class="err-text">رصيدك البنكي غير كافٍ لإتمام عملية السحب.</span>`;
-              return;
-            }
-            acc.bank -= amount;
-            acc.cash += amount;
-            acc.transactions.push({ typeLabel: "سحب من البنك", detail: `تم سحب ${formatMoney(amount)} إلى الكاش`, amount, date: nowStr });
-            setAccount(user.id, charIdx, acc);
-            if (bannerEl) bannerEl.innerHTML = `<span class="ok-text">✅ تم سحب ${formatMoney(amount)} بنجاح.</span>`;
-          } else if (currentMode === "deposit") {
-            if (acc.cash < amount) {
-              if (modalFeedback) modalFeedback.innerHTML = `<span class="err-text">المبلغ النقدي (Cash) غير كافٍ لإتمام الإيداع.</span>`;
-              return;
-            }
-            acc.cash -= amount;
-            acc.bank += amount;
-            acc.transactions.push({ typeLabel: "إيداع في البنك", detail: `تم إيداع ${formatMoney(amount)} في الحساب البنكي`, amount, date: nowStr });
-            setAccount(user.id, charIdx, acc);
-            if (bannerEl) bannerEl.innerHTML = `<span class="ok-text">✅ تم إيداع ${formatMoney(amount)} بنجاح.</span>`;
-          } else if (currentMode === "transfer") {
-            const targetId = (recipientIdInput && recipientIdInput.value.trim()) || "";
-            if (!targetId) {
-              if (modalFeedback) modalFeedback.innerHTML = `<span class="err-text">يرجى إدخال Discord User ID الخاص بالعضو المستلم.</span>`;
-              return;
-            }
-            if (acc.bank < amount) {
-              if (modalFeedback) modalFeedback.innerHTML = `<span class="err-text">رصيدك البنكي غير كافٍ لإتمام التحويل.</span>`;
-              return;
-            }
-            acc.bank -= amount;
-            acc.transactions.push({ typeLabel: "تحويل مالي صادر", detail: `إلى المستلم: ${targetId}`, amount, date: nowStr });
-            setAccount(user.id, charIdx, acc);
+    function renderWinterfellPass() {
+      if (!tiersContainer) return;
+      const unlockedCount = tiers.filter((t) => taskXp >= t.requiredXp).length;
+      const currentTier = Math.min(TOTAL_TIERS, unlockedCount + 1);
+      const pct = Math.min(100, Math.round((taskXp / (TOTAL_TIERS * XP_PER_TIER)) * 100));
 
-            const targetAcc = getAccount(targetId, "0");
-            targetAcc.bank += amount;
-            targetAcc.transactions.push({ typeLabel: "تحويل مالي وارد", detail: `من المرسل: ${user.id}`, amount, date: nowStr });
-            setAccount(targetId, "0", targetAcc);
+      if (tierLabel) tierLabel.textContent = `Tier ${currentTier} / ${TOTAL_TIERS}`;
+      if (xpLabel) xpLabel.textContent = `${taskXp} XP`;
+      if (xpBar) xpBar.style.width = `${pct}%`;
 
-            try {
-              await fetch("/api/bank/transfer", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  fromDiscordId: user.id,
-                  toDiscordId: targetId,
-                  amount,
-                  discordDmText: `🏦 **إشعار تحويل بنكي**\nتم تحويل مبلغ **${formatMoney(amount)}** إلى حسابك البنكي من العضو \`${user.id}\`.`
-                })
-              });
-            } catch (_) {}
-
-            if (bannerEl) bannerEl.innerHTML = `<span class="ok-text">✅ تم تحويل ${formatMoney(amount)} إلى (${targetId}) وتسجيله في التقارير المالية.</span>`;
-          }
-
-          renderBank();
-          if (modal) modal.classList.remove("open");
-        });
+      if (buyBtn && buyState) {
+        buyBtn.textContent = visualBuySelected
+          ? "تم تحديد الشراء ($15) — معاينة فقط"
+          : "شراء Winterfell Pass ($15)";
+        buyState.textContent = visualBuySelected
+          ? "وضع معاينة شكلية فقط (لم يتم تفعيل الدفع الحقيقي)"
+          : "النسخة المجانية متاحة • الشراء حالياً مظهر فقط";
       }
 
-      window.wfRefreshBank = renderBank;
-      renderBank();
-    })();
-  </script>
-</body>
-</html>
+      tiersContainer.innerHTML = tiers
+        .map((item) => {
+          const unlocked = taskXp >= item.requiredXp;
+          return `
+            <div class="wtp-card ${unlocked ? "unlocked" : ""}">
+              <div>
+                <div class="wtp-card-head">
+                  <span>TIER ${item.tier}</span>
+                  <span>${item.icon}</span>
+                </div>
+                <div class="wtp-card-name">${item.name}</div>
+                <div class="wtp-card-desc">${item.desc}</div>
+              </div>
+              <div class="wtp-card-foot">
+                <span>${item.requiredXp} XP • ${item.free ? "مجاني" : "Pass ($15)"}</span>
+                <span style="color:${unlocked ? "#68d391" : "#a0aec0"};font-weight:800;">
+                  ${unlocked ? "مفتوح" : "مقفل"}
+                </span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    if (buyBtn) {
+      buyBtn.addEventListener("click", () => {
+        visualBuySelected = !visualBuySelected;
+        renderWinterfellPass();
+      });
+    }
+
+    window.setWinterfellPassTaskXp = function (xpValue) {
+      taskXp = Math.max(0, Number(xpValue) || 0);
+      renderWinterfellPass();
+    };
+
+    renderWinterfellPass();
+  })();
+})();
