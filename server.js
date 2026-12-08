@@ -21,16 +21,38 @@ app.use(
   })
 );
 
-const publicDir = path.join(__dirname, "public");
-app.use(express.static(publicDir));
+function findIndexHtmlPath() {
+  const candidates = [
+    path.join(__dirname, "public", "index.html"),
+    path.join(__dirname, "index.html"),
+    path.join(__dirname, "client", "index.html"),
+    path.join(__dirname, "dist", "index.html")
+  ];
+  for (const candidatePath of candidates) {
+    if (fs.existsSync(candidatePath)) {
+      return candidatePath;
+    }
+  }
+  return null;
+}
 
-// الصفحة الرئيسية
+const resolvedIndexPath = findIndexHtmlPath();
+const staticRoot = resolvedIndexPath
+  ? path.dirname(resolvedIndexPath)
+  : path.join(__dirname, "public");
+
+app.use(express.static(staticRoot));
+
 app.get("/", (req, res) => {
-  const indexPath = path.join(publicDir, "index.html");
-  if (fs.existsSync(indexPath)) {
+  const indexPath = findIndexHtmlPath();
+  if (indexPath) {
     return res.sendFile(indexPath);
   }
-  return res.status(404).send("ملف public/index.html غير موجود.");
+  return res
+    .status(404)
+    .send(
+      `ملف index.html غير موجود. المسار المتوقع: ${path.join(__dirname, "public", "index.html")}`
+    );
 });
 
 // ==========================================
@@ -138,7 +160,7 @@ app.post("/api/heists/trial/finish", (req, res) => {
 });
 
 // ==========================================
-// مسارات البريد والهوية والصحف والبنك (مع ربط اختياري بـ Discord Bot Webhook)
+// مسارات البريد والهوية والصحف والبنك
 // ==========================================
 async function sendDiscordWebhookIfConfigured(content) {
   const webhookUrl = (process.env.DISCORD_WEBHOOK_URL || "").trim();
@@ -272,7 +294,6 @@ app.post("/api/vendor/chat", async (req, res) => {
   }
 });
 
-// معالجة أي خطأ غير متوقع
 app.use((err, req, res, next) => {
   console.error("[Server Error]:", err);
   res.status(500).json({ ok: false, error: "حدث خطأ داخلي في الخادم" });
